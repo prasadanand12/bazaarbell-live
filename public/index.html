@@ -115,6 +115,49 @@
 
   <!-- Main Content -->
   <main id="main-content" tabindex="-1" class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5 outline-none">
+    <!-- Universal Indian Stocks & Commodities Live Search -->
+    <section aria-label="Search Indian stocks and commodities" class="rounded-2xl bg-white border border-[#D99B26]/50 p-3.5 sm:p-4 shadow-sm relative z-20">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="w-6 h-6 rounded-lg bg-[#0F1D2F] text-[#D99B26] inline-flex items-center justify-center shrink-0" aria-hidden="true">
+            <i data-lucide="search" class="w-3.5 h-3.5"></i>
+          </span>
+          <h2 class="text-xs sm:text-sm font-extrabold text-[#0F1D2F] tracking-tight">Search Indian Stocks &amp; Commodities</h2>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F7F5F0] text-[#0F1D2F]/70 border border-[#E4DFD3]">NSE • BSE • COMEX • NYMEX • Commodity ETFs</span>
+        </div>
+        <div class="flex items-center gap-1 bg-[#F7F5F0] p-1 rounded-xl border border-[#E4DFD3]" role="group" aria-label="Filter search by asset class">
+          <button type="button" data-search-scope="ALL" aria-pressed="true" class="global-search-scope-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition bg-[#0F1D2F] text-[#F7F5F0]">All Markets</button>
+          <button type="button" data-search-scope="INDIA" aria-pressed="false" class="global-search-scope-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]">India (NSE/BSE)</button>
+          <button type="button" data-search-scope="COMMODITY" aria-pressed="false" class="global-search-scope-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]">Commodities</button>
+        </div>
+      </div>
+
+      <search class="relative">
+        <label for="global-search-input" class="sr-only">Search any Indian NSE or BSE stock or commodity</label>
+        <i data-lucide="search" class="w-4 h-4 text-[#0F1D2F]/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+        <input id="global-search-input" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="global-search-results" aria-autocomplete="list" placeholder="Type any NSE/BSE stock or commodity (e.g. RELIANCE, MARUTI, HAL, Zomato, Gold, Silver, Crude Oil, Copper, Gold BeES)..." class="w-full bg-[#F7F5F0] border border-[#E4DFD3] focus:bg-white rounded-xl pl-10 pr-24 py-2.5 text-xs sm:text-sm font-medium text-[#0F1D2F] placeholder-[#0F1D2F]/45 focus:outline-none focus:border-[#D99B26] transition" />
+        <div class="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
+          <span id="global-search-spinner" class="hidden text-[10px] font-bold text-[#B47D18] px-1.5">Searching...</span>
+          <button id="global-search-clear" type="button" aria-label="Clear search" class="hidden px-2 py-1 rounded-md text-[11px] font-bold bg-[#EFECE4] text-[#0F1D2F]/75 hover:bg-[#0F1D2F] hover:text-[#F7F5F0] transition">Clear</button>
+        </div>
+        <div id="global-search-results" role="listbox" aria-label="Search matches" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-[#D99B26]/60 rounded-xl shadow-2xl max-h-80 overflow-y-auto scrollbar-thin divide-y divide-[#EFECE4] z-50"></div>
+      </search>
+
+      <div class="mt-2.5 flex items-center gap-1.5 flex-wrap text-[11px]">
+        <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#0F1D2F]/50 mr-0.5">Quick Search:</span>
+        <button type="button" data-quick-pick='{"symbol":"GOLD","yahoo":"GC=F","name":"Gold Futures (COMEX • $/oz)","exchange":"COMEX","market":"COMMODITY","currency":"USD","unit":"$/oz"}' class="px-2 py-0.5 rounded-full bg-[#D99B26]/15 hover:bg-[#D99B26] text-[#0F1D2F] font-bold transition border border-[#D99B26]/30">Gold</button>
+        <button type="button" data-quick-pick='{"symbol":"SILVER","yahoo":"SI=F","name":"Silver Futures (COMEX • $/oz)","exchange":"COMEX","market":"COMMODITY","currency":"USD","unit":"$/oz"}' class="px-2 py-0.5 rounded-full bg-[#D99B26]/15 hover:bg-[#D99B26] text-[#0F1D2F] font-bold transition border border-[#D99B26]/30">Silver</button>
+        <button type="button" data-quick-pick='{"symbol":"CRUDEOIL","yahoo":"CL=F","name":"Crude Oil WTI Futures (NYMEX • $/bbl)","exchange":"NYMEX","market":"COMMODITY","currency":"USD","unit":"$/bbl"}' class="px-2 py-0.5 rounded-full bg-[#D99B26]/15 hover:bg-[#D99B26] text-[#0F1D2F] font-bold transition border border-[#D99B26]/30">Crude Oil</button>
+        <button type="button" data-quick-pick='{"symbol":"NATURALGAS","yahoo":"NG=F","name":"Natural Gas Futures (NYMEX • $/MMBtu)","exchange":"NYMEX","market":"COMMODITY","currency":"USD","unit":"$/MMBtu"}' class="px-2 py-0.5 rounded-full bg-[#D99B26]/15 hover:bg-[#D99B26] text-[#0F1D2F] font-bold transition border border-[#D99B26]/30">Natural Gas</button>
+        <button type="button" data-quick-pick='{"symbol":"COPPER","yahoo":"HG=F","name":"Copper Futures (COMEX • $/lb)","exchange":"COMEX","market":"COMMODITY","currency":"USD","unit":"$/lb"}' class="px-2 py-0.5 rounded-full bg-[#D99B26]/15 hover:bg-[#D99B26] text-[#0F1D2F] font-bold transition border border-[#D99B26]/30">Copper</button>
+        <button type="button" data-quick-pick='{"symbol":"GOLDBEES","yahoo":"GOLDBEES.NS","name":"Nippon India Gold BeES ETF (NSE • ₹)","exchange":"NSE","market":"COMMODITY","currency":"INR","unit":"INR ETF"}' class="px-2 py-0.5 rounded-full bg-[#0E9F6E]/12 hover:bg-[#0E9F6E] hover:text-white text-[#065F46] font-bold transition border border-[#0E9F6E]/25">Gold BeES (₹)</button>
+        <button type="button" data-quick-pick='{"symbol":"MARUTI","yahoo":"MARUTI.NS","name":"Maruti Suzuki India Ltd","exchange":"NSE","market":"NSE","currency":"INR"}' class="px-2 py-0.5 rounded-full bg-[#F7F5F0] hover:bg-[#0F1D2F] hover:text-[#F7F5F0] text-[#0F1D2F] font-bold transition border border-[#E4DFD3]">MARUTI</button>
+        <button type="button" data-quick-pick='{"symbol":"HAL","yahoo":"HAL.NS","name":"Hindustan Aeronautics Ltd","exchange":"NSE","market":"NSE","currency":"INR"}' class="px-2 py-0.5 rounded-full bg-[#F7F5F0] hover:bg-[#0F1D2F] hover:text-[#F7F5F0] text-[#0F1D2F] font-bold transition border border-[#E4DFD3]">HAL</button>
+        <button type="button" data-quick-pick='{"symbol":"ETERNAL","yahoo":"ETERNAL.NS","name":"Eternal Ltd (formerly Zomato)","exchange":"NSE","market":"NSE","currency":"INR"}' class="px-2 py-0.5 rounded-full bg-[#F7F5F0] hover:bg-[#0F1D2F] hover:text-[#F7F5F0] text-[#0F1D2F] font-bold transition border border-[#E4DFD3]">Zomato / ETERNAL</button>
+        <button type="button" data-quick-pick='{"symbol":"BANK NIFTY","yahoo":"^NSEBANK","name":"NIFTY Bank Index","exchange":"INDEXNSE","market":"INDEX","currency":"INR"}' class="px-2 py-0.5 rounded-full bg-[#F7F5F0] hover:bg-[#0F1D2F] hover:text-[#F7F5F0] text-[#0F1D2F] font-bold transition border border-[#E4DFD3]">BANK NIFTY</button>
+      </div>
+    </section>
+
     <!-- Benchmark Indices Row -->
     <section aria-label="Featured market indices and leaders" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="indices-grid">
       <!-- Populated dynamically -->
@@ -482,7 +525,8 @@
           </button>
         </div>
         <div class="flex items-center gap-1 bg-white p-1 rounded-xl border border-[#E4DFD3]" role="group" aria-label="Breakout scanner market scope">
-          <button type="button" data-breakout-scope="NSE" aria-pressed="true" class="breakout-scope-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition bg-[#0F1D2F] text-[#F7F5F0]">India (NSE)</button>
+          <button type="button" data-breakout-scope="NSE" aria-pressed="true" class="breakout-scope-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition bg-[#0F1D2F] text-[#F7F5F0]">India (NSE/BSE)</button>
+          <button type="button" data-breakout-scope="COMMODITY" aria-pressed="false" class="breakout-scope-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]">Commodities</button>
           <button type="button" data-breakout-scope="ALL" aria-pressed="false" class="breakout-scope-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]">All Markets</button>
         </div>
       </div>
@@ -582,25 +626,26 @@
     <section aria-labelledby="screener-table-caption" class="rounded-2xl bg-white border border-[#E4DFD3] overflow-hidden shadow-sm">
       <div class="p-4 border-b border-[#EFECE4] flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2 flex-wrap">
-          <div class="flex items-center gap-1 bg-[#F7F5F0] p-1 rounded-xl border border-[#E4DFD3]" role="group" aria-label="Filter screener by exchange or watchlist">
+          <div class="flex items-center gap-1 bg-[#F7F5F0] p-1 rounded-xl border border-[#E4DFD3] flex-wrap" role="group" aria-label="Filter screener by exchange or watchlist">
             <button type="button" data-filter="ALL" aria-pressed="true" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold transition bg-[#0F1D2F] text-[#F7F5F0]">All</button>
-            <button type="button" data-filter="NSE" aria-pressed="false" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]">India (NSE)</button>
+            <button type="button" data-filter="NSE" aria-pressed="false" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]">India (NSE/BSE)</button>
+            <button type="button" data-filter="COMMODITY" aria-pressed="false" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]">Commodities</button>
             <button type="button" data-filter="NASDAQ" aria-pressed="false" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]">US (NASDAQ)</button>
             <button type="button" data-filter="WATCHLIST" aria-pressed="false" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]">Watchlist</button>
           </div>
-          <span class="text-[11px] text-[#0F1D2F]/55 font-medium hidden sm:inline">Click any stock row to view its live chart right below</span>
+          <span class="text-[11px] text-[#0F1D2F]/55 font-medium hidden sm:inline">Click any stock or commodity row to view its live chart right below</span>
         </div>
 
-        <search class="relative flex-1 sm:flex-initial sm:w-56">
-          <label for="search-input" class="sr-only">Search ticker or company name</label>
+        <search class="relative flex-1 sm:flex-initial sm:w-64">
+          <label for="search-input" class="sr-only">Search NSE/BSE stock, commodity, or company name</label>
           <i data-lucide="search" class="w-3.5 h-3.5 text-[#0F1D2F]/50 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
-          <input id="search-input" type="search" placeholder="Search ticker or name..." class="w-full bg-[#F7F5F0] border border-[#E4DFD3] rounded-lg pl-8 pr-3 py-1.5 text-xs text-[#0F1D2F] placeholder-[#0F1D2F]/45 focus:outline-none focus:border-[#D99B26]" />
+          <input id="search-input" type="search" autocomplete="off" placeholder="Search NSE/BSE stock or commodity..." class="w-full bg-[#F7F5F0] border border-[#E4DFD3] rounded-lg pl-8 pr-3 py-1.5 text-xs text-[#0F1D2F] placeholder-[#0F1D2F]/45 focus:outline-none focus:border-[#D99B26]" />
         </search>
       </div>
 
       <div class="overflow-x-auto scrollbar-thin" role="region" aria-labelledby="screener-table-caption" tabindex="0">
         <table id="market-table" class="w-full text-left border-collapse">
-          <caption id="screener-table-caption" class="sr-only">Market Screener and Watchlist Stocks</caption>
+          <caption id="screener-table-caption" class="sr-only">Market Screener and Watchlist Stocks and Commodities</caption>
           <thead>
             <tr class="border-b border-[#EFECE4] text-[11px] uppercase tracking-wider text-[#0F1D2F]/60 bg-[#FAF8F4]">
               <th scope="col" class="py-2.5 pl-4 pr-2 w-8"><span class="sr-only">Watchlist</span></th>
@@ -624,6 +669,7 @@
           </tbody>
         </table>
       </div>
+      <div id="screener-remote-results" class="hidden border-t border-[#EFECE4] bg-[#FAF8F4] px-4 py-3"></div>
     </section>
   </main>
 
@@ -775,6 +821,63 @@
         labels: [...BASE_LABELS_IN],
         history: [1628.90, 1629.30, 1628.30, 1628.50, 1627.30, 1628.60, 1626.30, 1629.30, 1629.90, 1629.60, 1634.70, 1635.70, 1633.00, 1634.50, 1633.10, 1630.00]
       },
+      // Commodities & Indian Commodity ETFs
+      {
+        symbol: 'GOLD', yahoo: 'GC=F', name: 'Gold Futures (COMEX • $/oz)', exchange: 'COMEX', market: 'COMMODITY', currency: 'USD', unit: '$/oz', decimals: 2,
+        price: 3646.70, prevClose: 3618.60, open: 3622.10, high: 3677.60, low: 3621.40,
+        high52: 5586.20, low52: 3425.20, pe: null, divYield: null, volume: 61849,
+        labels: [...BASE_LABELS_US],
+        history: [3621.40, 3626.80, 3631.50, 3629.20, 3634.00, 3638.90, 3645.10, 3641.80, 3648.60, 3655.40, 3651.20, 3649.80, 3644.90, 3647.50, 3645.30, 3646.70]
+      },
+      {
+        symbol: 'SILVER', yahoo: 'SI=F', name: 'Silver Futures (COMEX • $/oz)', exchange: 'COMEX', market: 'COMMODITY', currency: 'USD', unit: '$/oz', decimals: 3,
+        price: 42.753, prevClose: 41.807, open: 41.920, high: 43.065, low: 41.850,
+        high52: 121.300, low52: 40.052, pe: null, divYield: null, volume: 25240,
+        labels: [...BASE_LABELS_US],
+        history: [41.950, 42.020, 42.140, 42.085, 42.260, 42.390, 42.450, 42.410, 42.580, 42.690, 42.620, 42.710, 42.680, 42.740, 42.715, 42.753]
+      },
+      {
+        symbol: 'CRUDEOIL', yahoo: 'CL=F', name: 'Crude Oil WTI Futures (NYMEX • $/bbl)', exchange: 'NYMEX', market: 'COMMODITY', currency: 'USD', unit: '$/bbl', decimals: 2,
+        price: 80.93, prevClose: 81.29, open: 81.18, high: 81.43, low: 80.24,
+        high52: 119.48, low52: 55.76, pe: null, divYield: null, volume: 81783,
+        labels: [...BASE_LABELS_US],
+        history: [81.25, 81.10, 80.98, 80.82, 80.65, 80.44, 80.38, 80.56, 80.72, 80.68, 80.84, 80.79, 80.91, 80.88, 80.90, 80.93]
+      },
+      {
+        symbol: 'BRENT', yahoo: 'BZ=F', name: 'Brent Crude Oil Futures (ICE • $/bbl)', exchange: 'ICE', market: 'COMMODITY', currency: 'USD', unit: '$/bbl', decimals: 2,
+        price: 88.22, prevClose: 88.45, open: 88.36, high: 88.51, low: 87.41,
+        high52: 126.10, low52: 59.45, pe: null, divYield: null, volume: 18920,
+        labels: [...BASE_LABELS_US],
+        history: [88.40, 88.28, 88.15, 87.98, 87.84, 87.71, 87.66, 87.88, 88.01, 88.09, 88.14, 88.19, 88.16, 88.21, 88.18, 88.22]
+      },
+      {
+        symbol: 'NATURALGAS', yahoo: 'NG=F', name: 'Natural Gas Futures (NYMEX • $/MMBtu)', exchange: 'NYMEX', market: 'COMMODITY', currency: 'USD', unit: '$/MMBtu', decimals: 3,
+        price: 3.125, prevClose: 3.181, open: 3.175, high: 3.192, low: 3.056,
+        high52: 7.827, low52: 2.483, pe: null, divYield: null, volume: 76581,
+        labels: [...BASE_LABELS_US],
+        history: [3.178, 3.164, 3.152, 3.140, 3.118, 3.092, 3.084, 3.098, 3.110, 3.105, 3.119, 3.114, 3.122, 3.128, 3.121, 3.125]
+      },
+      {
+        symbol: 'COPPER', yahoo: 'HG=F', name: 'Copper Futures (COMEX • $/lb)', exchange: 'COMEX', market: 'COMMODITY', currency: 'USD', unit: '$/lb', decimals: 4,
+        price: 5.5135, prevClose: 5.4715, open: 5.4790, high: 5.5475, low: 5.4730,
+        high52: 6.8300, low52: 5.1910, pe: null, divYield: null, volume: 19811,
+        labels: [...BASE_LABELS_US],
+        history: [5.4780, 5.4825, 5.4890, 5.4915, 5.4980, 5.5020, 5.5110, 5.5065, 5.5180, 5.5240, 5.5190, 5.5150, 5.5115, 5.5160, 5.5120, 5.5135]
+      },
+      {
+        symbol: 'GOLDBEES', yahoo: 'GOLDBEES.NS', name: 'Nippon India Gold BeES ETF (NSE • ₹)', exchange: 'NSE', market: 'COMMODITY', currency: 'INR', unit: 'INR ETF', decimals: 2,
+        price: 102.81, prevClose: 101.66, open: 102.30, high: 103.25, low: 102.28,
+        high52: 148.14, low52: 99.88, pe: null, divYield: null, volume: 20370815,
+        labels: [...BASE_LABELS_IN],
+        history: [102.32, 102.41, 102.38, 102.49, 102.55, 102.60, 102.54, 102.66, 102.71, 102.68, 102.75, 102.79, 102.74, 102.83, 102.78, 102.81]
+      },
+      {
+        symbol: 'SILVERBEES', yahoo: 'SILVERBEES.NS', name: 'Nippon India Silver BeES ETF (NSE • ₹)', exchange: 'NSE', market: 'COMMODITY', currency: 'INR', unit: 'INR ETF', decimals: 2,
+        price: 141.05, prevClose: 137.34, open: 139.40, high: 141.54, low: 139.35,
+        high52: 360.00, low52: 136.25, pe: null, divYield: null, volume: 24466237,
+        labels: [...BASE_LABELS_IN],
+        history: [139.45, 139.68, 139.92, 140.10, 140.25, 140.38, 140.50, 140.62, 140.75, 140.82, 140.91, 140.88, 140.96, 141.02, 141.00, 141.05]
+      },
       // US (NASDAQ)
       {
         symbol: 'MSFT', name: 'Microsoft Corp', exchange: 'NASDAQ', market: 'NASDAQ', currency: 'USD',
@@ -885,6 +988,20 @@
         .replace(/'/g, '&#39;');
     }
 
+    function cssEsc(val) {
+      if (window.CSS && typeof window.CSS.escape === 'function') return window.CSS.escape(String(val));
+      return String(val).replace(/[^a-zA-Z0-9_-]/g, '\\$&');
+    }
+
+    function getAssetYahoo(a) {
+      if (!a) return 'NIFTY 50';
+      if (a.yahoo) return a.yahoo;
+      if (a.symbol === 'NIFTY 50') return '^NSEI';
+      if (a.symbol === 'SENSEX') return '^BSESN';
+      if (a.market === 'NSE') return `${a.symbol}.NS`;
+      return a.symbol;
+    }
+
     function isSafeHttpsUrl(raw) {
       try {
         const u = new URL(String(raw));
@@ -905,15 +1022,6 @@
       }
     }
 
-    function cloneAssets() {
-      return VERIFIED_ASSETS.map(a => ({
-        ...a,
-        labels: [...a.labels],
-        history: [...a.history],
-        lastTickDir: 0
-      }));
-    }
-
     function loadStorage(key, fallback, store = localStorage) {
       try {
         const raw = store.getItem(key);
@@ -927,6 +1035,76 @@
       try {
         store.setItem(key, JSON.stringify(value));
       } catch (e) {}
+    }
+
+    function makePlaceholderAsset(spec, isCustom = true) {
+      const currency = spec.currency || (spec.market === 'NSE' || spec.market === 'BSE' || spec.market === 'INDEX' ? 'INR' : 'USD');
+      const isIn = currency === 'INR';
+      const baseLabels = isIn ? [...BASE_LABELS_IN] : [...BASE_LABELS_US];
+      return {
+        symbol: spec.symbol,
+        yahoo: spec.yahoo || getAssetYahoo(spec),
+        name: spec.name || spec.symbol,
+        exchange: spec.exchange || (spec.market === 'BSE' ? 'BSE' : spec.market === 'NSE' ? 'NSE' : 'MKT'),
+        market: spec.market || 'NSE',
+        currency,
+        unit: spec.unit || null,
+        decimals: Number(spec.decimals) || 2,
+        price: Number(spec.price) || 0,
+        prevClose: Number(spec.prevClose) || 0,
+        open: Number(spec.open) || 0,
+        high: Number(spec.high) || 0,
+        low: Number(spec.low) || 0,
+        high52: spec.high52 ?? null,
+        low52: spec.low52 ?? null,
+        pe: null,
+        divYield: null,
+        volume: Number(spec.volume) || 0,
+        labels: baseLabels,
+        history: Array(baseLabels.length).fill(Number(spec.price) || 0),
+        lastTickDir: 0,
+        isCustom
+      };
+    }
+
+    function cloneAssets(includeCustom = true) {
+      const base = VERIFIED_ASSETS.map(a => ({
+        ...a,
+        yahoo: getAssetYahoo(a),
+        labels: [...a.labels],
+        history: [...a.history],
+        lastTickDir: 0,
+        isCustom: false
+      }));
+      if (includeCustom) {
+        const saved = loadStorage('bb_custom_assets', []);
+        if (Array.isArray(saved)) {
+          saved.forEach(item => {
+            if (!item || !item.symbol) return;
+            const y = (item.yahoo || item.symbol).toUpperCase();
+            if (!base.some(b => b.symbol === item.symbol || (b.yahoo && b.yahoo.toUpperCase() === y))) {
+              base.push(makePlaceholderAsset(item, true));
+            }
+          });
+        }
+      }
+      return base;
+    }
+
+    function saveCustomAssets() {
+      const custom = state.assets
+        .filter(a => a.isCustom)
+        .map(a => ({
+          symbol: a.symbol,
+          yahoo: a.yahoo,
+          name: a.name,
+          exchange: a.exchange,
+          market: a.market,
+          currency: a.currency,
+          unit: a.unit || null,
+          decimals: a.decimals || 2
+        }));
+      saveStorage('bb_custom_assets', custom);
     }
 
     function loadInitialApiConfig() {
@@ -955,7 +1133,7 @@
     const FIXED_TICK_MS = 1000;
 
     const state = {
-      assets: cloneAssets(),
+      assets: cloneAssets(true),
       selectedSymbol: 'NIFTY 50',
       filter: 'ALL',
       breakoutScope: 'NSE',
@@ -966,9 +1144,17 @@
       indicators: loadStorage('bb_indicators', { ema9: true, sma20: false, vwap: true, bb: false, sr: true, rsi: true }),
       rsiChart: null,
       search: '',
+      searchScope: 'ALL',
+      globalSearchResults: [],
+      globalSearchActiveIdx: -1,
+      globalSearchOpen: false,
+      globalSearchReqId: 0,
+      screenerRemoteResults: [],
+      screenerRemoteQuery: '',
+      screenerSearchReqId: 0,
       sortBy: 'symbol',
       sortDir: 1,
-      watchlist: loadStorage('bb_watchlist', ['ADANIENT', 'RELIANCE', 'WIPRO', 'BHARTIARTL', 'NVDA']),
+      watchlist: loadStorage('bb_watchlist', ['ADANIENT', 'RELIANCE', 'WIPRO', 'BHARTIARTL', 'GOLD', 'SILVER', 'NVDA']),
       portfolio: loadStorage('bb_portfolio', []),
       alerts: loadStorage('bb_alerts', []),
       demoSimActive: false,
@@ -1031,7 +1217,7 @@
       return '1Y';
     }
 
-    function fetchChartTimeframe(symbol, rangeKey, rawInterval, targetSlot) {
+    function fetchChartTimeframe(symbol, rangeKey, rawInterval, targetSlot, yahooSymbol) {
       const resolvedInt = resolveIntervalForRange(rangeKey, rawInterval);
       const cacheKey = `${symbol}|${rangeKey}|${resolvedInt}`;
       const cfg = RANGE_INTERVAL_CFG[rangeKey] || RANGE_INTERVAL_CFG['1D'];
@@ -1042,11 +1228,27 @@
       if (state.timeframeInflight[cacheKey]) {
         return state.timeframeInflight[cacheKey];
       }
-      const p = fetch(`/api/chart?symbol=${encodeURIComponent(symbol)}&range=${encodeURIComponent(rangeKey)}&interval=${encodeURIComponent(resolvedInt)}`)
+      const querySym = yahooSymbol || symbol;
+      const p = fetch(`/api/chart?symbol=${encodeURIComponent(querySym)}&range=${encodeURIComponent(rangeKey)}&interval=${encodeURIComponent(resolvedInt)}`)
         .then(r => (r.ok ? r.json() : null))
         .then(payload => {
           if (payload && Array.isArray(payload.history) && payload.history.length >= 2) {
             delete state.timeframeErrors[cacheKey];
+            const asset = state.assets.find(x => x.symbol === symbol);
+            if (asset) {
+              if (payload.name && asset.name === asset.symbol) asset.name = payload.name;
+              if (payload.exchange) asset.exchange = payload.exchange;
+              if (payload.currency) asset.currency = payload.currency;
+              if (payload.decimals) asset.decimals = payload.decimals;
+              if (!asset.price && payload.price) {
+                asset.price = Number(payload.price);
+                asset.prevClose = Number(payload.dayPrevClose || payload.basePrice || payload.price);
+                asset.high = Number(payload.periodHigh || payload.price);
+                asset.low = Number(payload.periodLow || payload.price);
+                asset.open = Number(asset.prevClose || payload.price);
+                asset.volume = Number(payload.volume || 0);
+              }
+            }
             state.timeframeCache[cacheKey] = {
               labels: payload.labels,
               history: payload.history,
@@ -1071,6 +1273,7 @@
           delete state.timeframeInflight[cacheKey];
           if (targetSlot === 'main') {
             if (state.selectedSymbol === symbol && state.chartRange === rangeKey) {
+              renderDetailHeader(false);
               renderChart(false);
             }
           } else if (targetSlot && state.inlineSelections[targetSlot] === symbol) {
@@ -1091,7 +1294,7 @@
       const inCooldown = lastErrAt > 0 && Date.now() - lastErrAt < 10000;
 
       if (isStale && !inCooldown) {
-        fetchChartTimeframe(a.symbol, rangeKey, rawInterval, targetSlot);
+        fetchChartTimeframe(a.symbol, rangeKey, rawInterval, targetSlot, getAssetYahoo(a));
       }
 
       if (cached && Array.isArray(cached.history) && cached.history.length >= 2) {
@@ -1100,7 +1303,7 @@
         if (history.length > 0 && typeof a.price === 'number' && a.price > 0) {
           history[history.length - 1] = a.price;
         }
-        const basePrice = (rangeKey === '1D') ? a.prevClose : (cached.basePrice || history[0] || a.prevClose);
+        const basePrice = (rangeKey === '1D') ? (a.prevClose || cached.basePrice) : (cached.basePrice || history[0] || a.prevClose);
         return {
           labels,
           history,
@@ -1161,26 +1364,26 @@
       return { pivot, r1, r2, s1, s2, zone, zoneCls };
     }
 
-    function calcEMA(series, period) {
+    function calcEMA(series, period, decimals = 2) {
       if (!series.length) return [];
       const k = 2 / (period + 1);
       const out = [series[0]];
       for (let i = 1; i < series.length; i++) {
         out.push(series[i] * k + out[i - 1] * (1 - k));
       }
-      return out.map(v => Number(v.toFixed(2)));
+      return out.map(v => Number(v.toFixed(decimals)));
     }
 
-    function calcSMA(series, period) {
+    function calcSMA(series, period, decimals = 2) {
       return series.map((_, i) => {
         const start = Math.max(0, i - period + 1);
         const slice = series.slice(start, i + 1);
         const avg = slice.reduce((s, v) => s + v, 0) / slice.length;
-        return Number(avg.toFixed(2));
+        return Number(avg.toFixed(decimals));
       });
     }
 
-    function calcVWAP(series, totalVol) {
+    function calcVWAP(series, totalVol, decimals = 2) {
       if (!series.length) return [];
       const baseVol = Math.max(1000, Number(totalVol) || 100000);
       let cumPV = 0;
@@ -1190,11 +1393,11 @@
         const weight = (baseVol / series.length) * (0.7 + move * 90);
         cumPV += price * weight;
         cumV += weight;
-        return Number((cumPV / cumV).toFixed(2));
+        return Number((cumPV / cumV).toFixed(decimals));
       });
     }
 
-    function calcBollinger(series, period, mult) {
+    function calcBollinger(series, period, mult, decimals = 2) {
       const upper = [];
       const lower = [];
       for (let i = 0; i < series.length; i++) {
@@ -1203,8 +1406,8 @@
         const mean = slice.reduce((s, v) => s + v, 0) / slice.length;
         const variance = slice.reduce((s, v) => s + Math.pow(v - mean, 2), 0) / slice.length;
         const std = Math.sqrt(variance);
-        upper.push(Number((mean + mult * std).toFixed(2)));
-        lower.push(Number((mean - mult * std).toFixed(2)));
+        upper.push(Number((mean + mult * std).toFixed(decimals)));
+        lower.push(Number((mean - mult * std).toFixed(decimals)));
       }
       return { upper, lower };
     }
@@ -1236,29 +1439,37 @@
       return rsi;
     }
 
-    function fmtPrice(val, currency, isIndex) {
+    function fmtPrice(val, currency, isIndex, decimals) {
       if (val == null || isNaN(val)) return '—';
-      const num = Number(val).toLocaleString(currency === 'INR' ? 'en-IN' : 'en-US', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
+      const cur = String(currency || 'USD').toUpperCase();
+      const dec = typeof decimals === 'number'
+        ? decimals
+        : (cur === 'USD' && Math.abs(val) > 0 && Math.abs(val) < 10 ? 3 : 2);
+      const num = Number(val).toLocaleString(cur === 'INR' ? 'en-IN' : 'en-US', {
+        minimumFractionDigits: dec,
+        maximumFractionDigits: dec
       });
       if (isIndex) return num;
-      return (currency === 'INR' ? '₹' : '$') + num;
+      if (cur === 'INR') return '₹' + num;
+      if (cur === 'USD') return '$' + num;
+      if (cur === 'USX') return 'US¢ ' + num;
+      return `${cur} ${num}`;
     }
 
-    function fmtSignedPrice(val, currency) {
+    function fmtSignedPrice(val, currency, decimals) {
       const sign = val > 0 ? '+' : val < 0 ? '-' : '';
-      return sign + fmtPrice(Math.abs(val), currency, false);
+      return sign + fmtPrice(Math.abs(val), currency, false, decimals);
     }
 
     function fmtChange(asset) {
+      const dec = typeof asset.decimals === 'number' ? asset.decimals : 2;
       const diff = asset.price - asset.prevClose;
       const pct = asset.prevClose > 0 ? (diff / asset.prevClose) * 100 : 0;
       const sign = diff >= 0 ? '+' : '';
       return {
         diff,
         pct,
-        text: `${sign}${diff.toFixed(2)} (${sign}${pct.toFixed(2)}%)`,
+        text: `${sign}${diff.toFixed(dec)} (${sign}${pct.toFixed(2)}%)`,
         pctText: `${sign}${pct.toFixed(2)}%`,
         isUp: diff >= 0
       };
@@ -1269,6 +1480,239 @@
       if (v >= 1e6) return (v / 1e6).toFixed(2) + 'M';
       if (v >= 1e3) return (v / 1e3).toFixed(1) + 'K';
       return v.toLocaleString('en-US');
+    }
+
+    function marketBadgeClasses(market) {
+      if (market === 'NSE') return 'bg-[#0E9F6E]/12 text-[#065F46] border-[#0E9F6E]/25';
+      if (market === 'BSE') return 'bg-[#2563EB]/12 text-[#1E3A8A] border-[#2563EB]/25';
+      if (market === 'COMMODITY') return 'bg-[#D99B26]/18 text-[#92600A] border-[#D99B26]/35';
+      if (market === 'INDEX') return 'bg-[#0F1D2F] text-[#D99B26] border-[#0F1D2F]';
+      return 'bg-[#F7F5F0] text-[#0F1D2F]/75 border-[#E4DFD3]';
+    }
+
+    async function fetchSingleQuote(asset) {
+      const qSym = getAssetYahoo(asset);
+      try {
+        const res = await fetch(`/api/quotes?symbols=${encodeURIComponent(qSym)}`);
+        const payload = await res.json().catch(() => null);
+        if (res.ok && payload && Array.isArray(payload.quotes) && payload.quotes.length) {
+          const d = payload.quotes[0];
+          if (d.name && (asset.name === asset.symbol || asset.isCustom)) asset.name = d.name;
+          if (d.exchange) asset.exchange = d.exchange;
+          if (d.market) asset.market = d.market;
+          if (d.currency) asset.currency = d.currency;
+          if (d.unit) asset.unit = d.unit;
+          if (typeof d.decimals === 'number') asset.decimals = d.decimals;
+          if (d.high52 != null) asset.high52 = Number(d.high52);
+          if (d.low52 != null) asset.low52 = Number(d.low52);
+          applyQuoteUpdate(
+            asset,
+            Number(d.price),
+            Number(d.prevClose),
+            Number(d.high),
+            Number(d.low),
+            Number(d.open),
+            Number(d.volume),
+            formatISTTime(),
+            d.labels,
+            d.history
+          );
+          if (asset.isCustom) saveCustomAssets();
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    async function addOrSelectSearchedAsset(spec, opts = {}) {
+      if (!spec || (!spec.symbol && !spec.yahoo)) return;
+      const targetYahoo = (spec.yahoo || spec.symbol || '').toUpperCase();
+      let asset = state.assets.find(a =>
+        getAssetYahoo(a).toUpperCase() === targetYahoo || a.symbol.toUpperCase() === String(spec.symbol || '').toUpperCase()
+      );
+      let isNew = false;
+
+      if (!asset) {
+        asset = makePlaceholderAsset(spec, true);
+        state.assets.push(asset);
+        saveCustomAssets();
+        populateDropdowns();
+        renderTickerStrip(false);
+        isNew = true;
+      }
+
+      if (opts.target === 'screener') {
+        if (state.filter === 'NSE' && asset.market !== 'NSE' && asset.market !== 'BSE') state.filter = 'ALL';
+        if (state.filter === 'COMMODITY' && asset.market !== 'COMMODITY') state.filter = 'ALL';
+        if (state.filter === 'NASDAQ' && asset.market !== 'NASDAQ') state.filter = 'ALL';
+        document.querySelectorAll('.filter-tab').forEach(t => {
+          const active = t.getAttribute('data-filter') === state.filter;
+          t.setAttribute('aria-pressed', String(active));
+          t.className = active
+            ? 'filter-tab px-3 py-1.5 rounded-lg text-xs font-bold transition bg-[#0F1D2F] text-[#F7F5F0]'
+            : 'filter-tab px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]';
+        });
+      }
+
+      if (opts.closeDropdown !== false) {
+        closeGlobalSearchDropdown();
+      }
+
+      selectAssetSymbol(asset.symbol, {
+        source: opts.target === 'screener' ? 'screener' : 'indices',
+        scrollToMain: Boolean(opts.scrollToMain)
+      });
+
+      if (isNew || !asset.price) {
+        const ok = await fetchSingleQuote(asset);
+        if (ok) {
+          populateDropdowns();
+          renderTickerStrip(false);
+          renderDetailHeader(false);
+          renderChart(false);
+          renderBreakouts(false);
+          renderMarketTable(false);
+        }
+      }
+      showToast(`Showing live chart for ${asset.symbol} (${asset.exchange})`, 'info');
+    }
+
+    function removeCustomAsset(sym) {
+      const target = state.assets.find(a => a.symbol === sym && a.isCustom);
+      if (!target) return;
+      state.assets = state.assets.filter(a => a.symbol !== sym);
+      saveCustomAssets();
+      if (state.selectedSymbol === sym) state.selectedSymbol = 'NIFTY 50';
+      if (state.inlineSelections.screener === sym) destroyInlineChart('screener');
+      if (state.inlineSelections.sr === sym) destroyInlineChart('sr');
+      if (state.inlineSelections.breakout === sym) destroyInlineChart('breakout');
+      populateDropdowns();
+      renderAll();
+      showToast(`Removed ${sym} from tracked list.`, 'info');
+    }
+
+    function closeGlobalSearchDropdown() {
+      state.globalSearchOpen = false;
+      state.globalSearchActiveIdx = -1;
+      const box = document.getElementById('global-search-results');
+      const inp = document.getElementById('global-search-input');
+      if (box) box.classList.add('hidden');
+      if (inp) inp.setAttribute('aria-expanded', 'false');
+    }
+
+    function renderGlobalSearchDropdown() {
+      const box = document.getElementById('global-search-results');
+      const inp = document.getElementById('global-search-input');
+      if (!box || !inp) return;
+      if (!state.globalSearchOpen) {
+        box.classList.add('hidden');
+        inp.setAttribute('aria-expanded', 'false');
+        return;
+      }
+      const results = state.globalSearchResults || [];
+      inp.setAttribute('aria-expanded', 'true');
+      box.classList.remove('hidden');
+
+      if (!results.length) {
+        const qTxt = (inp.value || '').trim();
+        box.innerHTML = qTxt
+          ? `<div class="px-4 py-4 text-xs text-[#0F1D2F]/60 text-center">No Indian stocks or commodities matched "<strong>${escapeHtml(qTxt)}</strong>". Try an NSE symbol like <code class="font-bold">MARUTI</code>, <code class="font-bold">HAL</code>, or commodity like <code class="font-bold">Gold</code>, <code class="font-bold">Silver</code>, <code class="font-bold">Crude Oil</code>.</div>`
+          : '';
+        return;
+      }
+
+      box.innerHTML = results.map((item, idx) => {
+        const existing = state.assets.find(a =>
+          getAssetYahoo(a).toUpperCase() === (item.yahoo || item.symbol).toUpperCase() || a.symbol.toUpperCase() === item.symbol.toUpperCase()
+        );
+        const isActive = idx === state.globalSearchActiveIdx;
+        const rightHtml = existing
+          ? (() => {
+              const ch = fmtChange(existing);
+              return `<div class="text-right tabular-nums shrink-0">
+                <div class="text-xs font-extrabold text-[#0F1D2F]">${fmtPrice(existing.price, existing.currency, existing.market === 'INDEX', existing.decimals)}</div>
+                <div class="text-[10px] font-bold ${ch.isUp ? 'text-[#0E9F6E]' : 'text-[#DC2626]'}">${ch.pctText}</div>
+              </div>`;
+            })()
+          : `<span class="shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-[#0F1D2F] text-[#F7F5F0]">View Chart →</span>`;
+        const marketLbl = item.market === 'COMMODITY' ? 'COMMODITY' : item.market === 'INDEX' ? 'INDEX' : item.exchange;
+        return `
+          <button type="button" role="option" aria-selected="${isActive}" data-global-idx="${idx}" class="w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-3 transition ${isActive ? 'bg-[#D99B26]/15' : 'hover:bg-[#FAF8F4]'}">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-extrabold text-xs sm:text-sm text-[#0F1D2F]">${escapeHtml(item.symbol)}</span>
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase border ${marketBadgeClasses(item.market)}">${escapeHtml(marketLbl)}</span>
+                <span class="text-[10px] font-semibold text-[#0F1D2F]/50">${escapeHtml(item.exchange)}${item.unit ? ' • ' + escapeHtml(item.unit) : ''}</span>
+              </div>
+              <div class="text-[11px] text-[#0F1D2F]/70 truncate">${escapeHtml(item.name || item.symbol)}</div>
+            </div>
+            ${rightHtml}
+          </button>
+        `;
+      }).join('');
+
+      box.querySelectorAll('[data-global-idx]').forEach(btn => {
+        btn.addEventListener('mousedown', (e) => e.preventDefault());
+        btn.addEventListener('click', () => {
+          const i = Number(btn.getAttribute('data-global-idx'));
+          const picked = state.globalSearchResults[i];
+          if (picked) addOrSelectSearchedAsset(picked, { target: 'main', scrollToMain: true });
+        });
+      });
+    }
+
+    let globalSearchTimer = null;
+    async function runGlobalSearch(rawQuery, immediate = false) {
+      const q = String(rawQuery || '').trim();
+      const scope = state.searchScope || 'ALL';
+      const clearBtn = document.getElementById('global-search-clear');
+      if (clearBtn) clearBtn.classList.toggle('hidden', q.length === 0);
+
+      // Immediate local prefill so typing feels instant
+      const qLow = q.toLowerCase();
+      const localMatches = state.assets
+        .filter(a => {
+          if (scope === 'INDIA' && a.market !== 'NSE' && a.market !== 'BSE' && !(a.market === 'INDEX' && a.currency === 'INR')) return false;
+          if (scope === 'COMMODITY' && a.market !== 'COMMODITY') return false;
+          if (!qLow) return a.market === 'COMMODITY' || a.market === 'NSE' || a.market === 'INDEX';
+          return `${a.symbol} ${a.yahoo || ''} ${a.name}`.toLowerCase().includes(qLow);
+        })
+        .slice(0, 8)
+        .map(a => ({ symbol: a.symbol, yahoo: getAssetYahoo(a), name: a.name, exchange: a.exchange, market: a.market, currency: a.currency, unit: a.unit || null }));
+
+      if (localMatches.length > 0 || !q) {
+        state.globalSearchResults = localMatches;
+        state.globalSearchActiveIdx = localMatches.length ? 0 : -1;
+        state.globalSearchOpen = true;
+        renderGlobalSearchDropdown();
+      }
+
+      if (globalSearchTimer) clearTimeout(globalSearchTimer);
+      const reqId = ++state.globalSearchReqId;
+      const spinner = document.getElementById('global-search-spinner');
+
+      const execFetch = async () => {
+        if (spinner && q) spinner.classList.remove('hidden');
+        try {
+          const res = await fetch(`/api/search?q=${encodeURIComponent(q)}&scope=${encodeURIComponent(scope)}`);
+          if (!res.ok) return;
+          const payload = await res.json().catch(() => null);
+          if (reqId !== state.globalSearchReqId || !payload || !Array.isArray(payload.results)) return;
+          state.globalSearchResults = payload.results;
+          state.globalSearchActiveIdx = payload.results.length ? 0 : -1;
+          state.globalSearchOpen = true;
+          renderGlobalSearchDropdown();
+        } catch (e) {
+        } finally {
+          if (spinner && reqId === state.globalSearchReqId) spinner.classList.add('hidden');
+        }
+      };
+
+      if (immediate || !q) {
+        await execFetch();
+      } else {
+        globalSearchTimer = setTimeout(execFetch, 180);
+      }
     }
 
     function showToast(message, type) {
@@ -1305,14 +1749,14 @@
     let lastHeroSymbol = null;
     let lastHeroPrice = null;
 
-    function animateHeroPrice(el, targetPrice, currency, isIndex, symbol) {
+    function animateHeroPrice(el, targetPrice, currency, isIndex, symbol, decimals) {
       if (heroAnimFrame) {
         cancelAnimationFrame(heroAnimFrame);
         heroAnimFrame = null;
       }
       const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReducedMotion || lastHeroSymbol !== symbol || lastHeroPrice === null || Math.abs(targetPrice - lastHeroPrice) < 0.001) {
-        el.textContent = fmtPrice(targetPrice, currency, isIndex);
+      if (prefersReducedMotion || lastHeroSymbol !== symbol || lastHeroPrice === null || Math.abs(targetPrice - lastHeroPrice) < 0.0001) {
+        el.textContent = fmtPrice(targetPrice, currency, isIndex, decimals);
         lastHeroSymbol = symbol;
         lastHeroPrice = targetPrice;
         return;
@@ -1324,11 +1768,11 @@
         const t = Math.min(1, (now - startTime) / duration);
         const eased = 1 - Math.pow(1 - t, 3);
         const cur = startPrice + (targetPrice - startPrice) * eased;
-        el.textContent = fmtPrice(cur, currency, isIndex);
+        el.textContent = fmtPrice(cur, currency, isIndex, decimals);
         if (t < 1) {
           heroAnimFrame = requestAnimationFrame(step);
         } else {
-          el.textContent = fmtPrice(targetPrice, currency, isIndex);
+          el.textContent = fmtPrice(targetPrice, currency, isIndex, decimals);
           lastHeroPrice = targetPrice;
           heroAnimFrame = null;
         }
@@ -1369,25 +1813,27 @@
 
     function renderTickerStrip(inPlaceOnly) {
       const track = document.getElementById('ticker-track');
-      if ((inPlaceOnly || track.children.length > 0) && track.children.length > 0) {
+      if (inPlaceOnly && track.children.length > 0 && track.dataset.count === String(state.assets.length)) {
         state.assets.forEach(a => {
           const ch = fmtChange(a);
-          const priceText = fmtPrice(a.price, a.currency, a.market === 'INDEX');
+          const priceText = fmtPrice(a.price, a.currency, a.market === 'INDEX', a.decimals);
           const colorCls = ch.isUp ? 'text-[#34D399]' : 'text-[#F87171]';
-          track.querySelectorAll(`[data-tp="${a.symbol}"]`).forEach(el => { el.textContent = priceText; });
-          track.querySelectorAll(`[data-tc="${a.symbol}"]`).forEach(el => {
+          const escSym = cssEsc(a.symbol);
+          track.querySelectorAll(`[data-tp="${escSym}"]`).forEach(el => { el.textContent = priceText; });
+          track.querySelectorAll(`[data-tc="${escSym}"]`).forEach(el => {
             el.textContent = ch.pctText;
             el.className = `font-bold ${colorCls}`;
           });
         });
         return;
       }
+      track.dataset.count = String(state.assets.length);
       const buildChunk = () => state.assets.map(a => {
         const ch = fmtChange(a);
         const color = ch.isUp ? 'text-[#34D399]' : 'text-[#F87171]';
         return `<span class="inline-flex items-center gap-1.5 mx-4">
           <span class="font-bold text-[#F7F5F0]">${escapeHtml(a.symbol)}</span>
-          <span data-tp="${escapeHtml(a.symbol)}" class="text-[#F7F5F0]/90">${fmtPrice(a.price, a.currency, a.market === 'INDEX')}</span>
+          <span data-tp="${escapeHtml(a.symbol)}" class="text-[#F7F5F0]/90">${fmtPrice(a.price, a.currency, a.market === 'INDEX', a.decimals)}</span>
           <span data-tc="${escapeHtml(a.symbol)}" class="font-bold ${color}">${ch.pctText}</span>
         </span>`;
       }).join('<span class="text-[#D99B26]/50" aria-hidden="true">•</span>');
@@ -1397,17 +1843,17 @@
 
     function renderIndices(inPlaceOnly) {
       const grid = document.getElementById('indices-grid');
-      const featured = ['NIFTY 50', 'SENSEX', 'ADANIENT', 'WIPRO'].map(getAsset);
+      const featured = ['NIFTY 50', 'SENSEX', 'GOLD', 'RELIANCE'].map(getAsset);
 
       if (inPlaceOnly && grid.children.length === featured.length) {
         featured.forEach(a => {
-          const card = grid.querySelector(`[data-select="${a.symbol}"]`);
+          const card = grid.querySelector(`[data-select="${cssEsc(a.symbol)}"]`);
           if (!card) return;
           const ch = fmtChange(a);
           const active = state.selectedSymbol === a.symbol;
           const priceEl = card.querySelector('[data-idx-price]');
           const pctEl = card.querySelector('[data-idx-pct]');
-          if (priceEl) priceEl.textContent = fmtPrice(a.price, a.currency, a.market === 'INDEX');
+          if (priceEl) priceEl.textContent = fmtPrice(a.price, a.currency, a.market === 'INDEX', a.decimals);
           if (pctEl) {
             pctEl.textContent = ch.pctText;
             pctEl.className = `text-xs font-bold tabular-nums ${ch.isUp ? (active ? 'text-[#34D399]' : 'text-[#0E9F6E]') : (active ? 'text-[#F87171]' : 'text-[#DC2626]')}`;
@@ -1428,7 +1874,7 @@
               <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${active ? 'bg-[#D99B26] text-[#0F1D2F]' : 'bg-[#F7F5F0] text-[#0F1D2F]/65'}">${active ? 'Chart ↓' : escapeHtml(a.exchange)}</span>
             </div>
             <div class="mt-2 flex items-baseline justify-between gap-2">
-              <span data-idx-price class="text-lg font-extrabold tabular-nums ${active ? 'text-white' : 'text-[#0F1D2F]'}">${fmtPrice(a.price, a.currency, a.market === 'INDEX')}</span>
+              <span data-idx-price class="text-lg font-extrabold tabular-nums ${active ? 'text-white' : 'text-[#0F1D2F]'}">${fmtPrice(a.price, a.currency, a.market === 'INDEX', a.decimals)}</span>
               <span data-idx-pct class="text-xs font-bold tabular-nums ${ch.isUp ? (active ? 'text-[#34D399]' : 'text-[#0E9F6E]') : (active ? 'text-[#F87171]' : 'text-[#DC2626]')}">${ch.pctText}</span>
             </div>
             <div class="text-[11px] mt-0.5 tabular-nums truncate ${active ? 'text-[#F7F5F0]/70' : 'text-[#0F1D2F]/60'}">${escapeHtml(a.name)}</div>
@@ -1450,7 +1896,7 @@
       if (portSel && a.market !== 'INDEX') {
         portSel.value = a.symbol;
         const avgEl = document.getElementById('port-avg');
-        if (avgEl) avgEl.placeholder = a.price.toFixed(2);
+        if (avgEl) avgEl.placeholder = a.price.toFixed(a.decimals || 2);
       }
       if (alertSel) {
         alertSel.value = a.symbol;
@@ -1476,6 +1922,7 @@
     function renderInlineChartInnerHtml(slot, a) {
       const ch = fmtChange(a);
       const isIdx = a.market === 'INDEX';
+      const dec = a.decimals || 2;
       const lv = calcPivotLevels(a);
       const rsiArr = calcRSI(a.history, 14);
       const latestRsi = rsiArr.length ? rsiArr[rsiArr.length - 1] : 50;
@@ -1501,7 +1948,7 @@
               <span class="text-[11px] font-semibold text-[#0F1D2F]/60 truncate">${escapeHtml(a.name)}</span>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
-              <span data-inline-price="${slot}" class="text-sm font-extrabold text-[#0F1D2F] tabular-nums">${fmtPrice(a.price, a.currency, isIdx)}</span>
+              <span data-inline-price="${slot}" class="text-sm font-extrabold text-[#0F1D2F] tabular-nums">${fmtPrice(a.price, a.currency, isIdx, dec)}</span>
               <span data-inline-pct="${slot}" class="px-2 py-0.5 rounded-md text-xs font-bold tabular-nums ${ch.isUp ? 'bg-[#0E9F6E]/12 text-[#0E9F6E]' : 'bg-[#DC2626]/10 text-[#DC2626]'}">${ch.pctText}</span>
               <button type="button" data-focus-main="${symEsc}" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-[#0F1D2F] text-[#F7F5F0] hover:bg-[#1a2e47] transition">Full Analysis ↑</button>
               <button type="button" data-close-inline="${slot}" aria-label="Close ${symEsc} inline chart" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-white border border-[#E4DFD3] text-[#0F1D2F] hover:border-[#DC2626] hover:text-[#DC2626] transition">Close ×</button>
@@ -1527,19 +1974,19 @@
           <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 mt-2.5 text-[11px] tabular-nums">
             <div class="rounded-lg bg-white border border-[#EFECE4] px-2 py-1.5">
               <span class="block text-[9px] font-bold uppercase text-[#DC2626]">S1 Support</span>
-              <span data-inline-s1="${slot}" class="font-extrabold text-[#DC2626]">${fmtPrice(lv.s1, a.currency, isIdx)}</span>
+              <span data-inline-s1="${slot}" class="font-extrabold text-[#DC2626]">${fmtPrice(lv.s1, a.currency, isIdx, dec)}</span>
             </div>
             <div class="rounded-lg bg-white border border-[#EFECE4] px-2 py-1.5">
               <span class="block text-[9px] font-bold uppercase text-[#B47D18]">Pivot (P)</span>
-              <span data-inline-pivot="${slot}" class="font-extrabold text-[#0F1D2F]">${fmtPrice(lv.pivot, a.currency, isIdx)}</span>
+              <span data-inline-pivot="${slot}" class="font-extrabold text-[#0F1D2F]">${fmtPrice(lv.pivot, a.currency, isIdx, dec)}</span>
             </div>
             <div class="rounded-lg bg-white border border-[#EFECE4] px-2 py-1.5">
               <span class="block text-[9px] font-bold uppercase text-[#0E9F6E]">R1 Resist</span>
-              <span data-inline-r1="${slot}" class="font-extrabold text-[#0E9F6E]">${fmtPrice(lv.r1, a.currency, isIdx)}</span>
+              <span data-inline-r1="${slot}" class="font-extrabold text-[#0E9F6E]">${fmtPrice(lv.r1, a.currency, isIdx, dec)}</span>
             </div>
             <div class="rounded-lg bg-white border border-[#EFECE4] px-2 py-1.5">
               <span class="block text-[9px] font-bold uppercase text-[#0F1D2F]/55">Prev Close</span>
-              <span class="font-bold text-[#0F1D2F]">${fmtPrice(a.prevClose, a.currency, isIdx)}</span>
+              <span class="font-bold text-[#0F1D2F]">${fmtPrice(a.prevClose, a.currency, isIdx, dec)}</span>
             </div>
             <div class="rounded-lg bg-white border border-[#EFECE4] px-2 py-1.5">
               <span class="block text-[9px] font-bold uppercase text-[#0F1D2F]/55">RSI (14)</span>
@@ -1642,6 +2089,7 @@
       const a = getAsset(sym);
       const ch = fmtChange(a);
       const isIdx = a.market === 'INDEX';
+      const dec = a.decimals || 2;
       const lv = calcPivotLevels(a);
       const tf = state.inlineTimeframes[slot] || { range: '1D', interval: 'auto' };
       const series = getChartSeriesView(a, tf.range, tf.interval, slot);
@@ -1662,14 +2110,14 @@
         const rsiEl = card.querySelector(`[data-inline-rsi="${slot}"]`);
         const volEl = card.querySelector(`[data-inline-vol="${slot}"]`);
         const rangeStatEl = card.querySelector(`[data-inline-range-stat="${slot}"]`);
-        if (pEl) pEl.textContent = fmtPrice(a.price, a.currency, isIdx);
+        if (pEl) pEl.textContent = fmtPrice(a.price, a.currency, isIdx, dec);
         if (pctEl) {
           pctEl.textContent = ch.pctText;
           pctEl.className = `px-2 py-0.5 rounded-md text-xs font-bold tabular-nums ${ch.isUp ? 'bg-[#0E9F6E]/12 text-[#0E9F6E]' : 'bg-[#DC2626]/10 text-[#DC2626]'}`;
         }
-        if (s1El) s1El.textContent = fmtPrice(lv.s1, a.currency, isIdx);
-        if (pivEl) pivEl.textContent = fmtPrice(lv.pivot, a.currency, isIdx);
-        if (r1El) r1El.textContent = fmtPrice(lv.r1, a.currency, isIdx);
+        if (s1El) s1El.textContent = fmtPrice(lv.s1, a.currency, isIdx, dec);
+        if (pivEl) pivEl.textContent = fmtPrice(lv.pivot, a.currency, isIdx, dec);
+        if (r1El) r1El.textContent = fmtPrice(lv.r1, a.currency, isIdx, dec);
         if (rsiEl) rsiEl.textContent = latestRsi.toFixed(1);
         if (volEl) volEl.textContent = fmtVolume(a.volume);
         if (rangeStatEl) {
@@ -1690,11 +2138,11 @@
       gradient.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
       const lastIdx = series.history.length - 1;
       const pointRadii = series.history.map((_, i) => (i === lastIdx ? 4 : 0));
-      const baseLine = series.history.map(() => Number(baseRef.toFixed(2)));
+      const baseLine = series.history.map(() => Number(baseRef.toFixed(dec)));
       const showSR = series.range === '1D';
-      const r1Line = series.history.map(() => Number(lv.r1.toFixed(2)));
-      const pivotLine = series.history.map(() => Number(lv.pivot.toFixed(2)));
-      const s1Line = series.history.map(() => Number(lv.s1.toFixed(2)));
+      const r1Line = series.history.map(() => Number(lv.r1.toFixed(dec)));
+      const pivotLine = series.history.map(() => Number(lv.pivot.toFixed(dec)));
+      const s1Line = series.history.map(() => Number(lv.s1.toFixed(dec)));
 
       const existing = state.inlineCharts[slot];
       if (existing && existing.canvas === canvas) {
@@ -1800,7 +2248,8 @@
     function renderBreakouts(inPlaceOnly = false) {
       const pool = state.assets.filter(a => {
         if (a.market === 'INDEX') return false;
-        if (state.breakoutScope === 'NSE') return a.market === 'NSE';
+        if (state.breakoutScope === 'NSE') return a.market === 'NSE' || a.market === 'BSE';
+        if (state.breakoutScope === 'COMMODITY') return a.market === 'COMMODITY';
         return true;
       });
 
@@ -1825,9 +2274,10 @@
       const bullEl = document.getElementById('bullish-list');
       if (inPlaceOnly && state.renderedLists.bull === bullKey && bullEl.querySelector('[data-brk]')) {
         bullish.forEach(a => {
-          const btn = bullEl.querySelector(`[data-brk="${a.symbol}"]`);
+          const btn = bullEl.querySelector(`[data-brk="${cssEsc(a.symbol)}"]`);
           if (!btn) return;
           const ch = fmtChange(a);
+          const dec = a.decimals || 2;
           const distToHigh = a.high > 0 ? ((a.high - a.price) / a.high) * 100 : 0;
           const badge = distToHigh <= 0.35 ? 'BREAKOUT ACTIVE' : 'MOMENTUM UP';
           const badgeCls = distToHigh <= 0.35 ? 'bg-[#0E9F6E] text-white' : 'bg-[#0E9F6E]/15 text-[#0E9F6E]';
@@ -1837,8 +2287,8 @@
           const pEl = btn.querySelector('[data-brk-price]');
           const cEl = btn.querySelector('[data-brk-pct]');
           if (bEl) { bEl.textContent = badge; bEl.className = `text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase ${badgeCls}`; }
-          if (sEl) sEl.innerHTML = `Resistance (Day High): <strong class="text-[#0F1D2F]">${fmtPrice(a.high, a.currency, false)}</strong> • Vol ${fmtVolume(a.volume)}`;
-          if (pEl) pEl.innerHTML = `<span class="text-[9px] ${a.lastTickDir >= 0 ? 'text-[#0E9F6E]' : 'text-[#DC2626]'}" aria-hidden="true">${arrow}</span> ${fmtPrice(a.price, a.currency, false)}`;
+          if (sEl) sEl.innerHTML = `Resistance (Day High): <strong class="text-[#0F1D2F]">${fmtPrice(a.high, a.currency, false, dec)}</strong> • Vol ${fmtVolume(a.volume)}`;
+          if (pEl) pEl.innerHTML = `<span class="text-[9px] ${a.lastTickDir >= 0 ? 'text-[#0E9F6E]' : 'text-[#DC2626]'}" aria-hidden="true">${arrow}</span> ${fmtPrice(a.price, a.currency, false, dec)}`;
           if (cEl) cEl.textContent = ch.pctText;
         });
         if (openBullSym) renderInlineChartCanvas('breakout', openBullSym, true);
@@ -1850,6 +2300,7 @@
         } else {
           bullEl.innerHTML = bullish.map(a => {
             const ch = fmtChange(a);
+            const dec = a.decimals || 2;
             const distToHigh = a.high > 0 ? ((a.high - a.price) / a.high) * 100 : 0;
             const badge = distToHigh <= 0.35 ? 'BREAKOUT ACTIVE' : 'MOMENTUM UP';
             const badgeCls = distToHigh <= 0.35 ? 'bg-[#0E9F6E] text-white' : 'bg-[#0E9F6E]/15 text-[#0E9F6E]';
@@ -1863,12 +2314,12 @@
                     <span data-brk-badge class="text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase ${badgeCls}">${badge}</span>
                   </div>
                   <div data-brk-sub class="text-[11px] text-[#0F1D2F]/60 mt-0.5 tabular-nums">
-                    Resistance (Day High): <strong class="text-[#0F1D2F]">${fmtPrice(a.high, a.currency, false)}</strong> • Vol ${fmtVolume(a.volume)}
+                    Resistance (Day High): <strong class="text-[#0F1D2F]">${fmtPrice(a.high, a.currency, false, dec)}</strong> • Vol ${fmtVolume(a.volume)}
                   </div>
                 </div>
                 <div class="text-right shrink-0 tabular-nums">
                   <div data-brk-price class="text-xs sm:text-sm font-extrabold text-[#0F1D2F]">
-                    <span class="text-[9px] ${a.lastTickDir >= 0 ? 'text-[#0E9F6E]' : 'text-[#DC2626]'}" aria-hidden="true">${arrow}</span> ${fmtPrice(a.price, a.currency, false)}
+                    <span class="text-[9px] ${a.lastTickDir >= 0 ? 'text-[#0E9F6E]' : 'text-[#DC2626]'}" aria-hidden="true">${arrow}</span> ${fmtPrice(a.price, a.currency, false, dec)}
                   </div>
                   <div data-brk-pct class="text-xs font-bold text-[#0E9F6E]">${ch.pctText}</div>
                 </div>
@@ -1890,9 +2341,10 @@
       const bearEl = document.getElementById('bearish-list');
       if (inPlaceOnly && state.renderedLists.bear === bearKey && bearEl.querySelector('[data-brk]')) {
         bearish.forEach(a => {
-          const btn = bearEl.querySelector(`[data-brk="${a.symbol}"]`);
+          const btn = bearEl.querySelector(`[data-brk="${cssEsc(a.symbol)}"]`);
           if (!btn) return;
           const ch = fmtChange(a);
+          const dec = a.decimals || 2;
           const distToLow = a.low > 0 ? ((a.price - a.low) / a.low) * 100 : 0;
           const badge = distToLow <= 0.55 ? 'BREAKDOWN ACTIVE' : 'WEAKNESS';
           const badgeCls = distToLow <= 0.55 ? 'bg-[#DC2626] text-white' : 'bg-[#DC2626]/12 text-[#DC2626]';
@@ -1902,8 +2354,8 @@
           const pEl = btn.querySelector('[data-brk-price]');
           const cEl = btn.querySelector('[data-brk-pct]');
           if (bEl) { bEl.textContent = badge; bEl.className = `text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase ${badgeCls}`; }
-          if (sEl) sEl.innerHTML = `Support (Day Low): <strong class="text-[#0F1D2F]">${fmtPrice(a.low, a.currency, false)}</strong> • Vol ${fmtVolume(a.volume)}`;
-          if (pEl) pEl.innerHTML = `<span class="text-[9px] ${a.lastTickDir >= 0 ? 'text-[#0E9F6E]' : 'text-[#DC2626]'}" aria-hidden="true">${arrow}</span> ${fmtPrice(a.price, a.currency, false)}`;
+          if (sEl) sEl.innerHTML = `Support (Day Low): <strong class="text-[#0F1D2F]">${fmtPrice(a.low, a.currency, false, dec)}</strong> • Vol ${fmtVolume(a.volume)}`;
+          if (pEl) pEl.innerHTML = `<span class="text-[9px] ${a.lastTickDir >= 0 ? 'text-[#0E9F6E]' : 'text-[#DC2626]'}" aria-hidden="true">${arrow}</span> ${fmtPrice(a.price, a.currency, false, dec)}`;
           if (cEl) cEl.textContent = ch.pctText;
         });
         if (openBearSym) renderInlineChartCanvas('breakout', openBearSym, true);
@@ -1915,6 +2367,7 @@
         } else {
           bearEl.innerHTML = bearish.map(a => {
             const ch = fmtChange(a);
+            const dec = a.decimals || 2;
             const distToLow = a.low > 0 ? ((a.price - a.low) / a.low) * 100 : 0;
             const badge = distToLow <= 0.55 ? 'BREAKDOWN ACTIVE' : 'WEAKNESS';
             const badgeCls = distToLow <= 0.55 ? 'bg-[#DC2626] text-white' : 'bg-[#DC2626]/12 text-[#DC2626]';
@@ -1928,12 +2381,12 @@
                     <span data-brk-badge class="text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase ${badgeCls}">${badge}</span>
                   </div>
                   <div data-brk-sub class="text-[11px] text-[#0F1D2F]/60 mt-0.5 tabular-nums">
-                    Support (Day Low): <strong class="text-[#0F1D2F]">${fmtPrice(a.low, a.currency, false)}</strong> • Vol ${fmtVolume(a.volume)}
+                    Support (Day Low): <strong class="text-[#0F1D2F]">${fmtPrice(a.low, a.currency, false, dec)}</strong> • Vol ${fmtVolume(a.volume)}
                   </div>
                 </div>
                 <div class="text-right shrink-0 tabular-nums">
                   <div data-brk-price class="text-xs sm:text-sm font-extrabold text-[#0F1D2F]">
-                    <span class="text-[9px] ${a.lastTickDir >= 0 ? 'text-[#0E9F6E]' : 'text-[#DC2626]'}" aria-hidden="true">${arrow}</span> ${fmtPrice(a.price, a.currency, false)}
+                    <span class="text-[9px] ${a.lastTickDir >= 0 ? 'text-[#0E9F6E]' : 'text-[#DC2626]'}" aria-hidden="true">${arrow}</span> ${fmtPrice(a.price, a.currency, false, dec)}
                   </div>
                   <div data-brk-pct class="text-xs font-bold text-[#DC2626]">${ch.pctText}</div>
                 </div>
@@ -1975,31 +2428,33 @@
       const tbody = document.getElementById('sr-levels-tbody');
       if (!tbody) return;
       const pool = state.assets.filter(a => {
-        if (state.breakoutScope === 'NSE') return a.market === 'NSE' || a.symbol === 'NIFTY 50' || a.symbol === 'SENSEX';
+        if (state.breakoutScope === 'NSE') return a.market === 'NSE' || a.market === 'BSE' || a.symbol === 'NIFTY 50' || a.symbol === 'SENSEX';
+        if (state.breakoutScope === 'COMMODITY') return a.market === 'COMMODITY';
         return true;
       });
 
       const openSrSym = state.inlineSelections.sr;
       const inlineExistsCorrectly = openSrSym
-        ? Boolean(tbody.querySelector(`tr[data-inline-chart-row="sr"][data-inline-for="${openSrSym}"]`))
+        ? Boolean(tbody.querySelector(`tr[data-inline-chart-row="sr"][data-inline-for="${cssEsc(openSrSym)}"]`))
         : !tbody.querySelector('tr[data-inline-chart-row="sr"]');
 
       if (inPlaceOnly && inlineExistsCorrectly && tbody.querySelectorAll('tr[data-sr-row]').length === pool.length) {
         pool.forEach(a => {
-          const row = tbody.querySelector(`tr[data-sr-row="${a.symbol}"]`);
+          const row = tbody.querySelector(`tr[data-sr-row="${cssEsc(a.symbol)}"]`);
           if (!row) return;
           const isIdx = a.market === 'INDEX';
+          const dec = a.decimals || 2;
           const lv = calcPivotLevels(a);
           const arrow = a.lastTickDir > 0 ? '<span class="text-[9px] text-[#0E9F6E]" aria-hidden="true">▲</span>' : a.lastTickDir < 0 ? '<span class="text-[9px] text-[#DC2626]" aria-hidden="true">▼</span>' : '';
           row.className = `cursor-pointer transition ${a.symbol === state.selectedSymbol ? 'bg-[#D99B26]/10' : 'hover:bg-[#FAF8F4]'}`;
           const cells = row.querySelectorAll('td');
           if (cells.length >= 7) {
-            cells[0].innerHTML = `${arrow} ${fmtPrice(a.price, a.currency, isIdx)}`;
-            cells[1].textContent = fmtPrice(lv.s2, a.currency, isIdx);
-            cells[2].textContent = fmtPrice(lv.s1, a.currency, isIdx);
-            cells[3].textContent = fmtPrice(lv.pivot, a.currency, isIdx);
-            cells[4].textContent = fmtPrice(lv.r1, a.currency, isIdx);
-            cells[5].textContent = fmtPrice(lv.r2, a.currency, isIdx);
+            cells[0].innerHTML = `${arrow} ${fmtPrice(a.price, a.currency, isIdx, dec)}`;
+            cells[1].textContent = fmtPrice(lv.s2, a.currency, isIdx, dec);
+            cells[2].textContent = fmtPrice(lv.s1, a.currency, isIdx, dec);
+            cells[3].textContent = fmtPrice(lv.pivot, a.currency, isIdx, dec);
+            cells[4].textContent = fmtPrice(lv.r1, a.currency, isIdx, dec);
+            cells[5].textContent = fmtPrice(lv.r2, a.currency, isIdx, dec);
             const zSpan = cells[6].querySelector('span');
             if (zSpan) { zSpan.textContent = lv.zone; zSpan.className = `inline-block px-2 py-0.5 rounded text-[10px] font-extrabold ${lv.zoneCls}`; }
           }
@@ -2011,6 +2466,7 @@
       destroyInlineChart('sr');
       tbody.innerHTML = pool.map(a => {
         const isIdx = a.market === 'INDEX';
+        const dec = a.decimals || 2;
         const lv = calcPivotLevels(a);
         const arrow = a.lastTickDir > 0 ? '<span class="text-[9px] text-[#0E9F6E]" aria-hidden="true">▲</span>' : a.lastTickDir < 0 ? '<span class="text-[9px] text-[#DC2626]" aria-hidden="true">▼</span>' : '';
         const selectedCls = a.symbol === state.selectedSymbol ? 'bg-[#D99B26]/10' : 'hover:bg-[#FAF8F4]';
@@ -2023,12 +2479,12 @@
                 <span class="text-[10px] text-[#0F1D2F]/50">${escapeHtml(a.exchange)}</span>
               </button>
             </th>
-            <td class="py-2.5 px-2 text-right font-extrabold text-[#0F1D2F]">${arrow} ${fmtPrice(a.price, a.currency, isIdx)}</td>
-            <td class="py-2.5 px-2 text-right text-[#DC2626]/80">${fmtPrice(lv.s2, a.currency, isIdx)}</td>
-            <td class="py-2.5 px-2 text-right font-bold text-[#DC2626]">${fmtPrice(lv.s1, a.currency, isIdx)}</td>
-            <td class="py-2.5 px-2 text-right font-bold text-[#B47D18]">${fmtPrice(lv.pivot, a.currency, isIdx)}</td>
-            <td class="py-2.5 px-2 text-right font-bold text-[#0E9F6E]">${fmtPrice(lv.r1, a.currency, isIdx)}</td>
-            <td class="py-2.5 px-2 text-right text-[#0E9F6E]/80">${fmtPrice(lv.r2, a.currency, isIdx)}</td>
+            <td class="py-2.5 px-2 text-right font-extrabold text-[#0F1D2F]">${arrow} ${fmtPrice(a.price, a.currency, isIdx, dec)}</td>
+            <td class="py-2.5 px-2 text-right text-[#DC2626]/80">${fmtPrice(lv.s2, a.currency, isIdx, dec)}</td>
+            <td class="py-2.5 px-2 text-right font-bold text-[#DC2626]">${fmtPrice(lv.s1, a.currency, isIdx, dec)}</td>
+            <td class="py-2.5 px-2 text-right font-bold text-[#B47D18]">${fmtPrice(lv.pivot, a.currency, isIdx, dec)}</td>
+            <td class="py-2.5 px-2 text-right font-bold text-[#0E9F6E]">${fmtPrice(lv.r1, a.currency, isIdx, dec)}</td>
+            <td class="py-2.5 px-2 text-right text-[#0E9F6E]/80">${fmtPrice(lv.r2, a.currency, isIdx, dec)}</td>
             <td class="py-2.5 pl-2 pr-4 text-right">
               <span class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold ${lv.zoneCls}">${lv.zone}</span>
             </td>
@@ -2084,16 +2540,17 @@
       const a = getAsset(state.selectedSymbol);
       const ch = fmtChange(a);
       const isIndex = a.market === 'INDEX';
+      const dec = a.decimals || 2;
       const isWatched = state.watchlist.includes(a.symbol);
 
       document.getElementById('detail-symbol').textContent = a.symbol;
       const chartSel = document.getElementById('chart-stock-select');
       if (chartSel && chartSel.value !== a.symbol) chartSel.value = a.symbol;
-      document.getElementById('detail-exchange').textContent = a.exchange;
+      document.getElementById('detail-exchange').textContent = a.unit ? `${a.exchange} • ${a.unit}` : a.exchange;
       document.getElementById('detail-name').textContent = a.name;
 
       const priceEl = document.getElementById('detail-price');
-      animateHeroPrice(priceEl, a.price, a.currency, isIndex, a.symbol);
+      animateHeroPrice(priceEl, a.price, a.currency, isIndex, a.symbol, dec);
       if (isTick && a.lastTickDir !== 0) {
         pulseClass(priceEl, a.lastTickDir > 0 ? 'tick-up' : 'tick-down');
       }
@@ -2108,9 +2565,9 @@
       starBtn.className = `p-1 min-h-[24px] min-w-[24px] inline-flex items-center justify-center rounded-md transition ${isWatched ? 'text-[#D99B26] [&_svg]:fill-[#D99B26]' : 'text-[#0F1D2F]/35 hover:text-[#D99B26]'}`;
       starBtn.style.display = isIndex ? 'none' : 'inline-flex';
 
-      document.getElementById('stat-open').textContent = fmtPrice(a.open, a.currency, isIndex);
-      document.getElementById('stat-prev').textContent = fmtPrice(a.prevClose, a.currency, isIndex);
-      document.getElementById('stat-day-range').textContent = `${fmtPrice(a.low, a.currency, isIndex)} – ${fmtPrice(a.high, a.currency, isIndex)}`;
+      document.getElementById('stat-open').textContent = fmtPrice(a.open, a.currency, isIndex, dec);
+      document.getElementById('stat-prev').textContent = fmtPrice(a.prevClose, a.currency, isIndex, dec);
+      document.getElementById('stat-day-range').textContent = `${fmtPrice(a.low, a.currency, isIndex, dec)} – ${fmtPrice(a.high, a.currency, isIndex, dec)}`;
       document.getElementById('stat-pe').textContent = a.pe != null ? a.pe.toFixed(2) : '—';
       document.getElementById('stat-div').textContent = a.divYield != null ? a.divYield.toFixed(2) + '%' : '—';
       document.getElementById('stat-vol').textContent = fmtVolume(a.volume);
@@ -2118,8 +2575,8 @@
       const wrap52 = document.getElementById('range-52w-wrap');
       if (a.high52 != null && a.low52 != null && a.high52 > a.low52) {
         wrap52.classList.remove('hidden');
-        document.getElementById('stat-52l').textContent = fmtPrice(a.low52, a.currency, false);
-        document.getElementById('stat-52h').textContent = fmtPrice(a.high52, a.currency, false);
+        document.getElementById('stat-52l').textContent = fmtPrice(a.low52, a.currency, false, dec);
+        document.getElementById('stat-52h').textContent = fmtPrice(a.high52, a.currency, false, dec);
         const pctPos = Math.max(2, Math.min(100, ((a.price - a.low52) / (a.high52 - a.low52)) * 100));
         document.getElementById('stat-52bar').style.width = pctPos.toFixed(1) + '%';
       } else {
@@ -2148,6 +2605,7 @@
       const a = getAsset(state.selectedSymbol);
       const ch = fmtChange(a);
       const isIdx = a.market === 'INDEX';
+      const dec = a.decimals || 2;
       const lv = calcPivotLevels(a);
       const series = getChartSeriesView(a, state.chartRange, state.chartInterval, 'main');
       const chartLabels = series.labels;
@@ -2175,11 +2633,11 @@
 
       const s2El = document.getElementById('detail-s2');
       if (s2El) {
-        s2El.textContent = fmtPrice(lv.s2, a.currency, isIdx);
-        document.getElementById('detail-s1').textContent = fmtPrice(lv.s1, a.currency, isIdx);
-        document.getElementById('detail-pivot').textContent = fmtPrice(lv.pivot, a.currency, isIdx);
-        document.getElementById('detail-r1').textContent = fmtPrice(lv.r1, a.currency, isIdx);
-        document.getElementById('detail-r2').textContent = fmtPrice(lv.r2, a.currency, isIdx);
+        s2El.textContent = fmtPrice(lv.s2, a.currency, isIdx, dec);
+        document.getElementById('detail-s1').textContent = fmtPrice(lv.s1, a.currency, isIdx, dec);
+        document.getElementById('detail-pivot').textContent = fmtPrice(lv.pivot, a.currency, isIdx, dec);
+        document.getElementById('detail-r1').textContent = fmtPrice(lv.r1, a.currency, isIdx, dec);
+        document.getElementById('detail-r2').textContent = fmtPrice(lv.r2, a.currency, isIdx, dec);
       }
 
       const ind = state.indicators;
@@ -2190,14 +2648,14 @@
         renderIndicatorToolbar();
       }
 
-      const prevLine = chartHistory.map(() => Number(baseRef.toFixed(2)));
-      const r1Line = chartHistory.map(() => Number(lv.r1.toFixed(2)));
-      const pivotLine = chartHistory.map(() => Number(lv.pivot.toFixed(2)));
-      const s1Line = chartHistory.map(() => Number(lv.s1.toFixed(2)));
-      const ema9Line = calcEMA(chartHistory, 9);
-      const sma20Line = calcSMA(chartHistory, 20);
-      const vwapLine = calcVWAP(chartHistory, a.volume);
-      const bb = calcBollinger(chartHistory, 20, 2);
+      const prevLine = chartHistory.map(() => Number(baseRef.toFixed(dec)));
+      const r1Line = chartHistory.map(() => Number(lv.r1.toFixed(dec)));
+      const pivotLine = chartHistory.map(() => Number(lv.pivot.toFixed(dec)));
+      const s1Line = chartHistory.map(() => Number(lv.s1.toFixed(dec)));
+      const ema9Line = calcEMA(chartHistory, 9, dec);
+      const sma20Line = calcSMA(chartHistory, 20, dec);
+      const vwapLine = calcVWAP(chartHistory, a.volume, dec);
+      const bb = calcBollinger(chartHistory, 20, 2, dec);
       const rsiLine = calcRSI(chartHistory, 14);
       const lastIdx = chartHistory.length - 1;
 
@@ -2205,11 +2663,11 @@
       const readoutEl = document.getElementById('ind-readout-bar');
       if (readoutEl) {
         const items = [];
-        if (ind.ema9 && ema9Line.length) items.push(`<span><strong class="text-[#B47D18]">EMA 9:</strong> ${fmtPrice(ema9Line[lastIdx], a.currency, isIdx)}</span>`);
-        if (ind.sma20 && sma20Line.length) items.push(`<span><strong class="text-[#2563EB]">SMA 20:</strong> ${fmtPrice(sma20Line[lastIdx], a.currency, isIdx)}</span>`);
-        if (ind.vwap && vwapLine.length) items.push(`<span><strong class="text-[#7C3AED]">VWAP:</strong> ${fmtPrice(vwapLine[lastIdx], a.currency, isIdx)}</span>`);
-        if (ind.bb && bb.upper.length) items.push(`<span><strong class="text-[#475569]">BB(20,2):</strong> ${fmtPrice(bb.lower[lastIdx], a.currency, isIdx)} – ${fmtPrice(bb.upper[lastIdx], a.currency, isIdx)}</span>`);
-        if (showSR) items.push(`<span><strong class="text-[#0E9F6E]">R1:</strong> ${fmtPrice(lv.r1, a.currency, isIdx)} <span class="text-[#0F1D2F]/35">|</span> <strong class="text-[#DC2626]">S1:</strong> ${fmtPrice(lv.s1, a.currency, isIdx)}</span>`);
+        if (ind.ema9 && ema9Line.length) items.push(`<span><strong class="text-[#B47D18]">EMA 9:</strong> ${fmtPrice(ema9Line[lastIdx], a.currency, isIdx, dec)}</span>`);
+        if (ind.sma20 && sma20Line.length) items.push(`<span><strong class="text-[#2563EB]">SMA 20:</strong> ${fmtPrice(sma20Line[lastIdx], a.currency, isIdx, dec)}</span>`);
+        if (ind.vwap && vwapLine.length) items.push(`<span><strong class="text-[#7C3AED]">VWAP:</strong> ${fmtPrice(vwapLine[lastIdx], a.currency, isIdx, dec)}</span>`);
+        if (ind.bb && bb.upper.length) items.push(`<span><strong class="text-[#475569]">BB(20,2):</strong> ${fmtPrice(bb.lower[lastIdx], a.currency, isIdx, dec)} – ${fmtPrice(bb.upper[lastIdx], a.currency, isIdx, dec)}</span>`);
+        if (showSR) items.push(`<span><strong class="text-[#0E9F6E]">R1:</strong> ${fmtPrice(lv.r1, a.currency, isIdx, dec)} <span class="text-[#0F1D2F]/35">|</span> <strong class="text-[#DC2626]">S1:</strong> ${fmtPrice(lv.s1, a.currency, isIdx, dec)}</span>`);
         if (ind.rsi && rsiLine.length) {
           const rv = rsiLine[lastIdx];
           const rLbl = rv >= 70 ? 'Overbought' : rv <= 30 ? 'Oversold' : rv >= 55 ? 'Bullish' : rv <= 45 ? 'Bearish' : 'Neutral';
@@ -2220,7 +2678,7 @@
 
       const mainCanvas = document.getElementById('main-chart');
       if (mainCanvas) {
-        mainCanvas.setAttribute('aria-label', `${a.symbol} ${series.range} ${series.interval} price chart. Latest price ${fmtPrice(a.price, a.currency, isIdx)}, change ${ch.text}.`);
+        mainCanvas.setAttribute('aria-label', `${a.symbol} ${series.range} ${series.interval} price chart. Latest price ${fmtPrice(a.price, a.currency, isIdx, dec)}, change ${ch.text}.`);
       }
 
       if (typeof window.Chart === 'undefined') return;
@@ -2555,7 +3013,7 @@
 
       const inlineRow = tbody.querySelector('tr[data-inline-chart-row="screener"]');
       if (inlineRow && state.inlineSelections.screener) {
-        const parentRow = tbody.querySelector(`tr[data-row="${state.inlineSelections.screener}"]`);
+        const parentRow = tbody.querySelector(`tr[data-row="${cssEsc(state.inlineSelections.screener)}"]`);
         if (parentRow) parentRow.after(inlineRow);
       }
 
@@ -2566,16 +3024,103 @@
       }
     }
 
+    let screenerSearchTimer = null;
+
+    function renderScreenerRemoteResults() {
+      const box = document.getElementById('screener-remote-results');
+      if (!box) return;
+      const q = state.search.trim();
+      if (q.length < 2) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+
+      const trackedYahoo = new Set(state.assets.map(a => getAssetYahoo(a).toUpperCase()));
+      const trackedSyms = new Set(state.assets.map(a => a.symbol.toUpperCase()));
+      const extra = (state.screenerRemoteResults || []).filter(item => {
+        const y = String(item.yahoo || item.symbol || '').toUpperCase();
+        const s = String(item.symbol || '').toUpperCase();
+        return !trackedYahoo.has(y) && !trackedSyms.has(s);
+      });
+
+      if (!extra.length) {
+        if (state.screenerRemoteQuery === q) {
+          box.classList.add('hidden');
+          box.innerHTML = '';
+        }
+        return;
+      }
+
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0F1D2F]/70">
+            Live India (NSE/BSE) &amp; Commodity Matches for "${escapeHtml(q)}" — Click to Track &amp; View Chart
+          </span>
+          <span class="text-[10px] text-[#0F1D2F]/55">${extra.length} found</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+          ${extra.slice(0, 9).map((item, idx) => {
+            const marketLbl = item.market === 'COMMODITY' ? 'COMMODITY' : item.market === 'INDEX' ? 'INDEX' : item.exchange;
+            return `
+              <button type="button" data-screener-add-idx="${idx}" class="text-left rounded-xl bg-white hover:bg-[#D99B26]/10 border border-[#E4DFD3] hover:border-[#D99B26] px-3 py-2 flex items-center justify-between gap-2 transition">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="font-extrabold text-xs text-[#0F1D2F]">${escapeHtml(item.symbol)}</span>
+                    <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase border ${marketBadgeClasses(item.market)}">${escapeHtml(marketLbl)}</span>
+                  </div>
+                  <div class="text-[11px] text-[#0F1D2F]/65 truncate">${escapeHtml(item.name || item.symbol)}${item.unit ? ' (' + escapeHtml(item.unit) + ')' : ''}</div>
+                </div>
+                <span class="shrink-0 px-2 py-1 rounded-lg text-[10px] font-extrabold bg-[#0F1D2F] text-[#F7F5F0]">+ Chart</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      box.querySelectorAll('[data-screener-add-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.getAttribute('data-screener-add-idx'));
+          const picked = extra[i];
+          if (picked) addOrSelectSearchedAsset(picked, { target: 'screener' });
+        });
+      });
+    }
+
+    function runScreenerRemoteSearch(rawQuery) {
+      const q = String(rawQuery || '').trim();
+      state.screenerRemoteQuery = q;
+      if (screenerSearchTimer) clearTimeout(screenerSearchTimer);
+      if (q.length < 2) {
+        state.screenerRemoteResults = [];
+        renderScreenerRemoteResults();
+        return;
+      }
+      const reqId = ++state.screenerSearchReqId;
+      const scope = state.filter === 'NSE' ? 'INDIA' : state.filter === 'COMMODITY' ? 'COMMODITY' : 'ALL';
+      screenerSearchTimer = setTimeout(async () => {
+        try {
+          const res = await fetch(`/api/search?q=${encodeURIComponent(q)}&scope=${encodeURIComponent(scope)}`);
+          if (!res.ok) return;
+          const payload = await res.json().catch(() => null);
+          if (reqId !== state.screenerSearchReqId || !payload || !Array.isArray(payload.results)) return;
+          state.screenerRemoteResults = payload.results;
+          renderScreenerRemoteResults();
+        } catch (e) {}
+      }, 200);
+    }
+
     function renderMarketTable(inPlaceOnly) {
       const tbody = document.getElementById('market-tbody');
       const openScreenerSym = state.inlineSelections.screener;
       const inlineExistsCorrectly = openScreenerSym
-        ? Boolean(tbody.querySelector(`tr[data-inline-chart-row="screener"][data-inline-for="${openScreenerSym}"]`))
+        ? Boolean(tbody.querySelector(`tr[data-inline-chart-row="screener"][data-inline-for="${cssEsc(openScreenerSym)}"]`))
         : !tbody.querySelector('tr[data-inline-chart-row="screener"]');
 
       if (inPlaceOnly && inlineExistsCorrectly && tbody.querySelector('tr[data-row]')) {
         state.assets.filter(a => a.market !== 'INDEX').forEach(a => {
-          const row = tbody.querySelector(`tr[data-row="${a.symbol}"]`);
+          const row = tbody.querySelector(`tr[data-row="${cssEsc(a.symbol)}"]`);
           if (!row) return;
           const isSel = state.selectedSymbol === a.symbol;
           row.className = `cursor-pointer transition ${isSel ? 'bg-[#D99B26]/10' : 'hover:bg-[#F7F5F0]'}`;
@@ -2585,7 +3130,7 @@
           const volCell = row.querySelector('[data-cell-vol]');
           const arrow = a.lastTickDir > 0 ? '<span class="text-[9px] text-[#0E9F6E]" aria-hidden="true">▲</span>' : a.lastTickDir < 0 ? '<span class="text-[9px] text-[#DC2626]" aria-hidden="true">▼</span>' : '';
           if (pricePill) {
-            pricePill.innerHTML = `${arrow}<span>${fmtPrice(a.price, a.currency, false)}</span>`;
+            pricePill.innerHTML = `${arrow}<span>${fmtPrice(a.price, a.currency, false, a.decimals)}</span>`;
             if (a.lastTickDir > 0) pulseClass(pricePill, 'tick-up');
             else if (a.lastTickDir < 0) pulseClass(pricePill, 'tick-down');
           }
@@ -2602,12 +3147,13 @@
       const q = state.search.trim().toLowerCase();
 
       let list = state.assets.filter(a => a.market !== 'INDEX');
-      if (state.filter === 'NSE') list = list.filter(a => a.market === 'NSE');
+      if (state.filter === 'NSE') list = list.filter(a => a.market === 'NSE' || a.market === 'BSE');
+      else if (state.filter === 'COMMODITY') list = list.filter(a => a.market === 'COMMODITY');
       else if (state.filter === 'NASDAQ') list = list.filter(a => a.market === 'NASDAQ');
       else if (state.filter === 'WATCHLIST') list = list.filter(a => state.watchlist.includes(a.symbol));
 
       if (q) {
-        list = list.filter(a => a.symbol.toLowerCase().includes(q) || a.name.toLowerCase().includes(q));
+        list = list.filter(a => `${a.symbol} ${a.yahoo || ''} ${a.name} ${a.exchange}`.toLowerCase().includes(q));
       }
 
       list.sort((a, b) => {
@@ -2625,7 +3171,8 @@
       destroyInlineChart('screener');
 
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-xs text-[#0F1D2F]/50">No matching stocks found.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-xs text-[#0F1D2F]/55">${q ? `No tracked instruments matched "${escapeHtml(state.search.trim())}" in this tab — check live matches below or use the top search bar.` : 'No instruments in this view.'}</td></tr>`;
+        renderScreenerRemoteResults();
         return;
       }
 
@@ -2635,6 +3182,7 @@
         const isSel = state.selectedSymbol === a.symbol;
         const isOpen = openScreenerSym === a.symbol;
         const symEsc = escapeHtml(a.symbol);
+        const unitNote = a.unit ? ` (${escapeHtml(a.unit)})` : '';
         return `
           <tr data-row="${symEsc}" class="cursor-pointer transition ${isSel ? 'bg-[#D99B26]/10' : 'hover:bg-[#F7F5F0]'}">
             <td class="py-3 pl-4 pr-2">
@@ -2643,16 +3191,19 @@
               </button>
             </td>
             <th scope="row" class="py-3 px-3 text-left font-normal">
-              <button type="button" data-select-row="${symEsc}" aria-expanded="${isOpen}" class="text-left block w-full hover:underline focus:outline-none">
-                <span class="flex items-center gap-2">
-                  <span class="font-extrabold text-[#0F1D2F] text-xs sm:text-sm">${symEsc}</span>
-                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#F7F5F0] text-[#0F1D2F]/65 border border-[#E4DFD3]">${escapeHtml(a.exchange)}</span>
-                </span>
-                <span class="block text-[11px] text-[#0F1D2F]/60 truncate max-w-[140px] sm:max-w-[200px]">${escapeHtml(a.name)}</span>
-              </button>
+              <div class="flex items-start justify-between gap-2">
+                <button type="button" data-select-row="${symEsc}" aria-expanded="${isOpen}" class="text-left block flex-1 min-w-0 hover:underline focus:outline-none">
+                  <span class="flex items-center gap-2 flex-wrap">
+                    <span class="font-extrabold text-[#0F1D2F] text-xs sm:text-sm">${symEsc}</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border ${marketBadgeClasses(a.market)}">${escapeHtml(a.exchange)}</span>
+                  </span>
+                  <span class="block text-[11px] text-[#0F1D2F]/60 truncate max-w-[160px] sm:max-w-[230px]">${escapeHtml(a.name)}${unitNote}</span>
+                </button>
+                ${a.isCustom ? `<button type="button" data-remove-custom="${symEsc}" title="Remove searched instrument" aria-label="Remove ${symEsc}" class="shrink-0 p-1 rounded text-[#0F1D2F]/35 hover:text-[#DC2626] hover:bg-[#DC2626]/10 transition"><i data-lucide="x" class="w-3.5 h-3.5" aria-hidden="true"></i></button>` : ''}
+              </div>
             </th>
             <td class="py-3 px-3 text-right font-bold text-[#0F1D2F] tabular-nums text-xs sm:text-sm">
-              <span data-cell-price class="price-pill">${fmtPrice(a.price, a.currency, false)}</span>
+              <span data-cell-price class="price-pill">${fmtPrice(a.price, a.currency, false, a.decimals)}</span>
             </td>
             <td class="py-3 px-3 text-right tabular-nums text-xs sm:text-sm">
               <span data-cell-change class="inline-flex items-center px-2 py-0.5 rounded-md font-bold ${ch.isUp ? 'bg-[#0E9F6E]/12 text-[#0E9F6E]' : 'bg-[#DC2626]/10 text-[#DC2626]'}">
@@ -2668,7 +3219,7 @@
 
       tbody.querySelectorAll('[data-row]').forEach(row => {
         row.addEventListener('click', (e) => {
-          if (e.target.closest('[data-star]')) return;
+          if (e.target.closest('[data-star], [data-remove-custom]')) return;
           selectAssetSymbol(row.getAttribute('data-row'), { source: 'screener' });
         });
       });
@@ -2680,11 +3231,19 @@
         });
       });
 
+      tbody.querySelectorAll('[data-remove-custom]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          removeCustomAsset(btn.getAttribute('data-remove-custom'));
+        });
+      });
+
       bindInlineChartControls(tbody);
       if (openScreenerSym && list.some(s => s.symbol === openScreenerSym)) {
         renderInlineChartCanvas('screener', openScreenerSym, false);
       }
 
+      renderScreenerRemoteResults();
       safeCreateIcons();
     }
 
@@ -2703,19 +3262,25 @@
           const cost = pos.avg * pos.qty;
           const pnl = val - cost;
           const pnlPct = cost > 0 ? (pnl / cost) * 100 : 0;
-          if (a.currency === 'INR') { inrVal += val; inrCost += cost; }
-          else { usdVal += val; usdCost += cost; }
+          if (a.currency === 'INR') {
+            inrVal += val;
+            inrCost += cost;
+          } else {
+            const scale = a.currency === 'USX' ? 0.01 : 1;
+            usdVal += val * scale;
+            usdCost += cost * scale;
+          }
           const up = pnl >= 0;
           return `
             <div class="rounded-xl bg-[#F7F5F0] border border-[#E4DFD3] px-3 py-2 flex items-center justify-between gap-2 text-xs">
               <div>
                 <div class="font-extrabold text-[#0F1D2F]">${escapeHtml(pos.symbol)} <span class="font-medium text-[#0F1D2F]/60">× ${Number(pos.qty)}</span></div>
-                <div class="text-[11px] text-[#0F1D2F]/60 tabular-nums">Avg ${fmtPrice(pos.avg, a.currency, false)} • Now ${fmtPrice(a.price, a.currency, false)}</div>
+                <div class="text-[11px] text-[#0F1D2F]/60 tabular-nums">Avg ${fmtPrice(pos.avg, a.currency, false, a.decimals)} • Now ${fmtPrice(a.price, a.currency, false, a.decimals)}</div>
               </div>
               <div class="text-right flex items-center gap-2">
                 <div class="tabular-nums">
-                  <div class="font-bold text-[#0F1D2F]">${fmtPrice(val, a.currency, false)}</div>
-                  <div class="text-[11px] font-bold ${up ? 'text-[#0E9F6E]' : 'text-[#DC2626]'}">${fmtSignedPrice(pnl, a.currency)} (${up ? '+' : ''}${pnlPct.toFixed(2)}%)</div>
+                  <div class="font-bold text-[#0F1D2F]">${fmtPrice(val, a.currency, false, a.decimals)}</div>
+                  <div class="text-[11px] font-bold ${up ? 'text-[#0E9F6E]' : 'text-[#DC2626]'}">${fmtSignedPrice(pnl, a.currency, a.decimals)} (${up ? '+' : ''}${pnlPct.toFixed(2)}%)</div>
                 </div>
                 <button type="button" data-del-pos="${escapeHtml(pos.id)}" aria-label="Remove ${escapeHtml(pos.symbol)} position" class="text-[#0F1D2F]/40 hover:text-[#DC2626] p-1 min-h-[24px] min-w-[24px] inline-flex items-center justify-center rounded">
                   <i data-lucide="trash-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
@@ -2769,7 +3334,7 @@
             <div>
               <span class="font-extrabold text-[#0F1D2F]">${escapeHtml(al.symbol)}</span>
               <span class="text-[#0F1D2F]/60"> ${al.cond === 'above' ? '≥' : '≤'} </span>
-              <span class="font-bold text-[#0F1D2F] tabular-nums">${fmtPrice(al.target, a.currency, a.market === 'INDEX')}</span>
+              <span class="font-bold text-[#0F1D2F] tabular-nums">${fmtPrice(al.target, a.currency, a.market === 'INDEX', a.decimals)}</span>
               ${al.triggered ? '<span class="ml-1.5 text-[10px] font-extrabold text-[#D99B26]">BELL RUNG</span>' : ''}
             </div>
             <button type="button" data-del-alert="${escapeHtml(al.id)}" aria-label="Remove ${escapeHtml(al.symbol)} alert" class="text-[#0F1D2F]/40 hover:text-[#DC2626] p-1 min-h-[24px] min-w-[24px] inline-flex items-center justify-center rounded">
@@ -2806,9 +3371,14 @@
 
       const syncAvgPlaceholder = () => {
         const a = getAsset(portSel.value);
-        document.getElementById('port-avg').placeholder = a.price.toFixed(2);
+        if (!a) return;
+        const dec = typeof a.decimals === 'number' ? a.decimals : (a.currency === 'USD' && a.price < 10 ? 3 : 2);
+        document.getElementById('port-avg').placeholder = a.price.toFixed(dec);
       };
-      portSel.addEventListener('change', syncAvgPlaceholder);
+      if (!portSel.dataset.bound) {
+        portSel.dataset.bound = '1';
+        portSel.addEventListener('change', syncAvgPlaceholder);
+      }
       syncAvgPlaceholder();
     }
 
@@ -2860,7 +3430,7 @@
           al.triggered = true;
           changed = true;
           pulseClass(document.getElementById('bb-logo-svg'), 'bell-ringing');
-          showToast(`BazaarBell Alert: ${a.symbol} hit ${fmtPrice(a.price, a.currency, a.market === 'INDEX')}`, 'alert');
+          showToast(`BazaarBell Alert: ${a.symbol} hit ${fmtPrice(a.price, a.currency, a.market === 'INDEX', a.decimals)}`, 'alert');
         }
       });
       if (changed) {
@@ -2873,9 +3443,11 @@
       const timeLabel = formatISTTime();
 
       state.assets.forEach(a => {
-        const volFactor = a.market === 'INDEX' ? 0.0009 : 0.0028;
+        const dec = typeof a.decimals === 'number' ? a.decimals : (a.currency === 'USD' && a.price < 10 ? 3 : 2);
+        const minTick = Math.pow(10, -dec);
+        const volFactor = a.market === 'INDEX' ? 0.0009 : a.market === 'COMMODITY' ? 0.0022 : 0.0028;
         const deltaPct = (Math.random() - 0.495) * volFactor;
-        const nextPrice = Math.max(0.01, Number((a.price * (1 + deltaPct)).toFixed(2)));
+        const nextPrice = Math.max(minTick, Number((a.price * (1 + deltaPct)).toFixed(dec)));
         a.lastTickDir = nextPrice > a.price ? 1 : nextPrice < a.price ? -1 : 0;
         a.price = nextPrice;
         if (nextPrice > a.high) a.high = nextPrice;
@@ -2958,20 +3530,29 @@
     // =========================================================================
     function applyQuoteUpdate(stock, price, prevClose, high, low, open, volume, timeLabel, labels, history) {
       if (!(typeof price === 'number' && isFinite(price) && price > 0)) return false;
-      const priceChanged = Math.abs(price - stock.price) >= 0.005;
-      stock.lastTickDir = price > stock.price ? 1 : price < stock.price ? -1 : 0;
-      stock.price = Number(price.toFixed(2));
-      if (typeof prevClose === 'number' && isFinite(prevClose) && prevClose > 0) stock.prevClose = Number(prevClose.toFixed(2));
-      if (typeof high === 'number' && isFinite(high) && high > 0) stock.high = Number(high.toFixed(2));
-      if (typeof low === 'number' && isFinite(low) && low > 0) stock.low = Number(low.toFixed(2));
-      if (typeof open === 'number' && isFinite(open) && open > 0) stock.open = Number(open.toFixed(2));
+      const dec = typeof stock.decimals === 'number' ? stock.decimals : (stock.currency === 'USD' && price < 10 ? 3 : 2);
+      const eps = Math.pow(10, -dec) * 0.5;
+      const priceChanged = Math.abs(price - (stock.price || 0)) >= eps;
+      stock.lastTickDir = stock.price ? (price > stock.price ? 1 : price < stock.price ? -1 : 0) : 0;
+      stock.price = Number(price.toFixed(dec));
+      if (typeof prevClose === 'number' && isFinite(prevClose) && prevClose > 0) stock.prevClose = Number(prevClose.toFixed(dec));
+      else if (!stock.prevClose) stock.prevClose = stock.price;
+      if (typeof high === 'number' && isFinite(high) && high > 0) stock.high = Number(high.toFixed(dec));
+      else if (!stock.high) stock.high = stock.price;
+      if (typeof low === 'number' && isFinite(low) && low > 0) stock.low = Number(low.toFixed(dec));
+      else if (!stock.low) stock.low = stock.price;
+      if (typeof open === 'number' && isFinite(open) && open > 0) stock.open = Number(open.toFixed(dec));
+      else if (!stock.open) stock.open = stock.prevClose || stock.price;
       if (typeof volume === 'number' && isFinite(volume) && volume > 0) stock.volume = Math.round(volume);
 
-      if (!stock._hasLiveHistory && Array.isArray(history) && history.length >= 4 && Array.isArray(labels) && labels.length === history.length) {
+      if (!Array.isArray(stock.labels)) stock.labels = [];
+      if (!Array.isArray(stock.history)) stock.history = [];
+
+      if (!stock._hasLiveHistory && Array.isArray(history) && history.length >= 2 && Array.isArray(labels) && labels.length === history.length) {
         stock.labels = [...labels];
         stock.history = [...history];
         stock._hasLiveHistory = true;
-      } else if (priceChanged) {
+      } else if (priceChanged || stock.history.length === 0) {
         stock.labels.push(timeLabel);
         stock.history.push(stock.price);
         if (stock.history.length > 40) { stock.labels.shift(); stock.history.shift(); }
@@ -3025,35 +3606,74 @@
       try {
         if (cfg.provider === 'bazaarbell-nse') {
           try {
-            const res = await fetch('/api/quotes');
-            const payload = await res.json().catch(() => null);
-            if (!res.ok) {
-              lastError = (payload && payload.error) ? payload.error : `NSE API returned HTTP ${res.status}.`;
-            } else if (payload && Array.isArray(payload.quotes)) {
-              state.lastMarketSession = {
-                nseOpen: Boolean(payload.nseOpen),
-                usOpen: Boolean(payload.usOpen)
-              };
-              payload.quotes.forEach(d => {
-                if (!d || !d.symbol) return;
-                const cleanSym = String(d.symbol).replace(/:NSE$/i, '');
-                const stock = state.assets.find(a => a.symbol === cleanSym);
-                if (stock && applyQuoteUpdate(
-                  stock,
-                  Number(d.price),
-                  Number(d.prevClose),
-                  Number(d.high),
-                  Number(d.low),
-                  Number(d.open),
-                  Number(d.volume),
-                  timeLabel,
-                  d.labels,
-                  d.history
-                )) {
-                  updatedCount++;
-                }
-              });
+            const urls = ['/api/quotes'];
+            const customSyms = state.assets
+              .filter(a => a.isCustom)
+              .map(a => getAssetYahoo(a))
+              .filter(Boolean);
+            for (let i = 0; i < customSyms.length; i += 40) {
+              urls.push(`/api/quotes?symbols=${encodeURIComponent(customSyms.slice(i, i + 40).join(','))}`);
             }
+
+            const responses = await Promise.all(
+              urls.map(u =>
+                fetch(u)
+                  .then(async res => ({ ok: res.ok, status: res.status, payload: await res.json().catch(() => null) }))
+                  .catch(() => null)
+              )
+            );
+
+            let customDirty = false;
+            responses.forEach((resp, idx) => {
+              if (!resp) return;
+              if (!resp.ok) {
+                if (idx === 0) lastError = (resp.payload && resp.payload.error) ? resp.payload.error : `NSE API returned HTTP ${resp.status}.`;
+                return;
+              }
+              const payload = resp.payload;
+              if (idx === 0 && payload) {
+                state.lastMarketSession = {
+                  nseOpen: Boolean(payload.nseOpen),
+                  usOpen: Boolean(payload.usOpen)
+                };
+              }
+              if (payload && Array.isArray(payload.quotes)) {
+                payload.quotes.forEach(d => {
+                  if (!d || (!d.symbol && !d.yahoo)) return;
+                  const cleanSym = String(d.symbol || '').replace(/:NSE$/i, '');
+                  const dYahoo = String(d.yahoo || '').toUpperCase();
+                  const stock = state.assets.find(a =>
+                    (dYahoo && getAssetYahoo(a).toUpperCase() === dYahoo) ||
+                    a.symbol.toUpperCase() === cleanSym.toUpperCase()
+                  );
+                  if (!stock) return;
+                  if (d.name && (stock.name === stock.symbol || stock.isCustom)) stock.name = d.name;
+                  if (d.exchange) stock.exchange = d.exchange;
+                  if (d.market) stock.market = d.market;
+                  if (d.currency) stock.currency = d.currency;
+                  if (d.unit) stock.unit = d.unit;
+                  if (typeof d.decimals === 'number') stock.decimals = d.decimals;
+                  if (d.high52 != null) stock.high52 = Number(d.high52);
+                  if (d.low52 != null) stock.low52 = Number(d.low52);
+                  if (applyQuoteUpdate(
+                    stock,
+                    Number(d.price),
+                    Number(d.prevClose),
+                    Number(d.high),
+                    Number(d.low),
+                    Number(d.open),
+                    Number(d.volume),
+                    timeLabel,
+                    d.labels,
+                    d.history
+                  )) {
+                    updatedCount++;
+                    if (stock.isCustom) customDirty = true;
+                  }
+                });
+              }
+            });
+            if (customDirty) saveCustomAssets();
           } catch (e) {
             lastError = 'Built-in /api/quotes endpoint unavailable; showing verified closing bell snapshot.';
           }
@@ -3197,7 +3817,7 @@
           updateApiPanelUI(
             'live',
             cfg.provider === 'bazaarbell-nse'
-              ? `Live NSE + US quotes synced (${updatedCount} tickers)${state.lastMarketSession.nseOpen ? '' : ' • showing latest exchange close'}.`
+              ? `Live India, Commodities & US quotes synced (${updatedCount} tickers)${state.lastMarketSession.nseOpen ? '' : ' • showing latest exchange close'}.`
               : `Synced ${updatedCount} live tickers via ${providerName}.`,
             updatedCount
           );
@@ -3222,10 +3842,104 @@
       document.getElementById('btn-reset-data').addEventListener('click', async () => {
         setDemoSim(false);
         state.timeframeCache = {};
-        state.assets = cloneAssets();
+        state.assets = cloneAssets(true);
+        populateDropdowns();
         renderAll();
         await pollLiveProviderOnce();
-        showToast('Refreshed live NSE market data.', 'info');
+        showToast('Refreshed live NSE & Commodity market data.', 'info');
+      });
+
+      const globalInp = document.getElementById('global-search-input');
+      const globalClear = document.getElementById('global-search-clear');
+      const globalSection = globalInp ? globalInp.closest('section') : null;
+
+      document.querySelectorAll('.global-search-scope-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.searchScope = btn.getAttribute('data-search-scope') || 'ALL';
+          document.querySelectorAll('.global-search-scope-btn').forEach(b => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active
+              ? 'global-search-scope-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition bg-[#0F1D2F] text-[#F7F5F0]'
+              : 'global-search-scope-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]';
+          });
+          if (globalInp) {
+            runGlobalSearch(globalInp.value, true);
+          }
+        });
+      });
+
+      if (globalInp) {
+        globalInp.addEventListener('focus', () => {
+          runGlobalSearch(globalInp.value, true);
+        });
+
+        globalInp.addEventListener('input', (e) => {
+          runGlobalSearch(e.target.value, false);
+        });
+
+        globalInp.addEventListener('keydown', async (e) => {
+          const results = state.globalSearchResults || [];
+          if (e.key === 'ArrowDown') {
+            if (!state.globalSearchOpen) {
+              runGlobalSearch(globalInp.value, true);
+              return;
+            }
+            if (!results.length) return;
+            e.preventDefault();
+            state.globalSearchActiveIdx = (state.globalSearchActiveIdx + 1) % results.length;
+            renderGlobalSearchDropdown();
+            const activeBtn = document.querySelector(`[data-global-idx="${state.globalSearchActiveIdx}"]`);
+            if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest' });
+          } else if (e.key === 'ArrowUp') {
+            if (!state.globalSearchOpen || !results.length) return;
+            e.preventDefault();
+            state.globalSearchActiveIdx = (state.globalSearchActiveIdx - 1 + results.length) % results.length;
+            renderGlobalSearchDropdown();
+            const activeBtn = document.querySelector(`[data-global-idx="${state.globalSearchActiveIdx}"]`);
+            if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest' });
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            if (results.length > 0) {
+              const idx = state.globalSearchActiveIdx >= 0 && state.globalSearchActiveIdx < results.length
+                ? state.globalSearchActiveIdx
+                : 0;
+              await addOrSelectSearchedAsset(results[idx], { target: 'main', scrollToMain: true });
+            } else if (globalInp.value.trim()) {
+              await runGlobalSearch(globalInp.value, true);
+              const refreshed = state.globalSearchResults || [];
+              if (refreshed.length > 0) {
+                await addOrSelectSearchedAsset(refreshed[0], { target: 'main', scrollToMain: true });
+              }
+            }
+          } else if (e.key === 'Escape') {
+            closeGlobalSearchDropdown();
+          }
+        });
+      }
+
+      if (globalClear) {
+        globalClear.addEventListener('click', () => {
+          if (globalInp) globalInp.value = '';
+          globalClear.classList.add('hidden');
+          state.globalSearchResults = [];
+          closeGlobalSearchDropdown();
+        });
+      }
+
+      document.querySelectorAll('[data-quick-pick]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          try {
+            const spec = JSON.parse(btn.getAttribute('data-quick-pick'));
+            if (spec) addOrSelectSearchedAsset(spec, { target: 'main', scrollToMain: true });
+          } catch (e) {}
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (state.globalSearchOpen && globalSection && !globalSection.contains(e.target)) {
+          closeGlobalSearchDropdown();
+        }
       });
 
       document.getElementById('btn-toggle-ads').addEventListener('click', () => {
@@ -3332,12 +4046,16 @@
               : 'filter-tab px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]';
           });
           renderMarketTable(false);
+          if (state.search.trim().length >= 2) {
+            runScreenerRemoteSearch(state.search);
+          }
         });
       });
 
       document.getElementById('search-input').addEventListener('input', (e) => {
         state.search = e.target.value;
         renderMarketTable(false);
+        runScreenerRemoteSearch(e.target.value);
       });
 
       document.querySelectorAll('th[data-sort] > button').forEach(btn => {
