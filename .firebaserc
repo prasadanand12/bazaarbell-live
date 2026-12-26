@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "strange-journal-mtpdm",
+    "production": "strange-journal-mtpdm"
+  }
+}
