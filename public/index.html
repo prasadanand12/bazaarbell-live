@@ -74,31 +74,24 @@
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-[#0F1D2F]">Bazaar<span class="text-[#D99B26]">Bell</span></h1>
             <span class="text-[11px] font-semibold text-[#0F1D2F]/60 hidden sm:inline">@bazaarbell.in</span>
             <span id="feed-badge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#0F1D2F] text-[#F7F5F0]">
-              <span id="feed-dot" class="w-1.5 h-1.5 rounded-full bg-[#D99B26]" aria-hidden="true"></span>
-              <span id="feed-badge-text">CLOSING BELL • DEC 24</span>
+              <span id="feed-dot" class="w-1.5 h-1.5 rounded-full bg-[#34D399] animate-pulse" aria-hidden="true"></span>
+              <span id="feed-badge-text">NSE LIVE API • 1s TICK</span>
             </span>
           </div>
-          <p class="text-[11px] text-[#0F1D2F]/65 tabular-nums" id="clock-display">IST • Plain-language Indian &amp; Global Market Pulse</p>
+          <p class="text-[11px] text-[#0F1D2F]/65 tabular-nums" id="clock-display">Connecting to Live NSE Stock Market API • 1s Tick IST</p>
         </div>
       </div>
 
       <!-- Controls -->
       <nav aria-label="Dashboard controls" class="flex flex-wrap items-center gap-2">
-        <button id="btn-toggle-sim" type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[30px] rounded-lg text-xs font-bold bg-[#0E9F6E] hover:bg-[#0b855b] text-white transition shadow-sm">
-          <i data-lucide="play" class="w-3.5 h-3.5" id="sim-icon" aria-hidden="true"></i>
-          <span id="sim-btn-text">Start Live Sim</span>
-        </button>
+        <span id="fixed-tick-pill" class="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[30px] rounded-lg text-xs font-bold bg-[#0E9F6E] text-white shadow-sm tabular-nums">
+          <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse" aria-hidden="true"></span>
+          <span id="fixed-tick-label">Live • 1s Tick</span>
+        </span>
 
-        <label for="sim-speed" class="sr-only">Simulation tick speed</label>
-        <select id="sim-speed" class="bg-white border border-[#E4DFD3] text-[#0F1D2F] text-xs font-medium rounded-lg px-2 py-1.5 min-h-[30px] focus:outline-none focus:border-[#D99B26]">
-          <option value="1000">1s tick</option>
-          <option value="2000" selected>2s tick</option>
-          <option value="5000">5s tick</option>
-        </select>
-
-        <button id="btn-reset-data" type="button" aria-label="Reset prices to verified Dec 24 closing bell snapshot" class="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[30px] rounded-lg text-xs font-semibold bg-white text-[#0F1D2F] border border-[#E4DFD3] hover:bg-[#EFECE4] transition">
+        <button id="btn-reset-data" type="button" aria-label="Refresh live NSE market data and reset chart view" class="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[30px] rounded-lg text-xs font-semibold bg-white text-[#0F1D2F] border border-[#E4DFD3] hover:bg-[#EFECE4] transition">
           <i data-lucide="rotate-ccw" class="w-3.5 h-3.5" aria-hidden="true"></i>
-          <span class="hidden md:inline">Reset</span>
+          <span class="hidden md:inline">Refresh</span>
         </button>
 
         <!-- Ad Slots Monetization Toggle -->
@@ -107,14 +100,9 @@
           <span id="ads-btn-text">Ads: ON</span>
         </button>
 
-        <button id="btn-open-api" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[30px] rounded-lg text-xs font-semibold bg-white text-[#0F1D2F] border border-[#E4DFD3] hover:border-[#D99B26] transition">
+        <button id="btn-open-api" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[30px] rounded-lg text-xs font-semibold bg-[#0F1D2F] text-[#F7F5F0] border border-[#D99B26]/50 hover:bg-[#1a2e47] transition shadow-sm">
           <i data-lucide="radio" class="w-3.5 h-3.5 text-[#D99B26]" aria-hidden="true"></i>
-          <span>Live API</span>
-        </button>
-
-        <button id="btn-open-deploy" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[30px] rounded-lg text-xs font-bold bg-[#0F1D2F] hover:bg-[#1a2e47] text-[#F7F5F0] border border-[#D99B26]/50 transition shadow-sm">
-          <i data-lucide="globe" class="w-3.5 h-3.5 text-[#D99B26]" aria-hidden="true"></i>
-          <span>Deploy &amp; Domain</span>
+          <span>Live NSE API</span>
         </button>
       </nav>
     </div>
@@ -131,13 +119,13 @@
     <section class="ad-slot-container" aria-label="Sponsored leaderboard slot">
       <div class="ad-slot-leaderboard rounded-2xl border border-dashed border-[#D99B26]/50 bg-[#EFECE4]/70 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-[#0F1D2F] text-[#D99B26]">Ad Slot • 728×90</span>
+          <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-[#0F1D2F] text-[#D99B26]">Sponsored • 728×90</span>
           <div>
-            <div class="text-xs font-extrabold text-[#0F1D2F]">BazaarBell Sponsor / Google AdSense Leaderboard</div>
-            <div class="text-[11px] text-[#0F1D2F]/65">Zero-CLS reserved container. Drop your <code class="font-bold">adsbygoogle</code> unit here or toggle <strong>Ads: OFF</strong> for Reels recording.</div>
+            <div class="text-xs font-extrabold text-[#0F1D2F]">BazaarBell Partner &amp; Market Sponsor Placement</div>
+            <div class="text-[11px] text-[#0F1D2F]/65">Zero-CLS reserved banner container. Toggle <strong>Ads: OFF</strong> in the header anytime for a clean full-screen chart view.</div>
           </div>
         </div>
-        <button type="button" data-open-ad-guide class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-[#0F1D2F] text-[#F7F5F0] hover:bg-[#1a2e47] transition">Setup AdSense</button>
+        <a href="https://youtube.com/@bazaarbell.in" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-[#0F1D2F] text-[#F7F5F0] hover:bg-[#1a2e47] transition">BazaarBell Official</a>
       </div>
     </section>
 
@@ -406,10 +394,10 @@
             <div class="flex items-center gap-3">
               <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-[#D99B26] text-[#0F1D2F]">Sponsored • In-Feed</span>
               <div class="text-xs text-[#0F1D2F]/80">
-                <strong class="text-[#0F1D2F]">Native In-Feed Ad Slot</strong> — Ideal for broker affiliate links, financial courses, or Google AdSense responsive fluid ads.
+                <strong class="text-[#0F1D2F]">BazaarBell Partner Placement</strong> — Zero-CLS responsive sponsor banner space.
               </div>
             </div>
-            <button type="button" data-open-ad-guide class="text-[11px] font-bold text-[#0F1D2F] underline hover:text-[#D99B26]">View Ad Code</button>
+            <span class="text-[11px] font-bold text-[#0F1D2F]/60">Ad Space</span>
           </div>
         </div>
 
@@ -469,11 +457,11 @@
                 <i data-lucide="radio" class="w-4 h-4"></i>
               </div>
               <div>
-                <h2 id="live-api-heading" class="text-sm font-extrabold text-[#0F1D2F] leading-tight">Live Market Data API</h2>
-                <p class="text-[10px] text-[#0F1D2F]/60">Stream real NSE &amp; US quotes via HTTPS</p>
+                <h2 id="live-api-heading" class="text-sm font-extrabold text-[#0F1D2F] leading-tight">Live NSE Stock Market API</h2>
+                <p class="text-[10px] text-[#0F1D2F]/60">Real-time NSE, SENSEX &amp; NASDAQ feed • Fixed 1s tick</p>
               </div>
             </div>
-            <span id="panel-api-badge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#EFECE4] text-[#0F1D2F]/75">SNAPSHOT</span>
+            <span id="panel-api-badge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#0E9F6E] text-white">LIVE • 1s</span>
           </div>
 
           <div class="space-y-2.5">
@@ -481,51 +469,47 @@
               <div class="col-span-8">
                 <label for="panel-api-provider" class="block text-[10px] font-bold uppercase tracking-wider text-[#0F1D2F]/60 mb-1">Data Provider</label>
                 <select id="panel-api-provider" class="w-full bg-[#F7F5F0] border border-[#E4DFD3] rounded-lg px-2 py-1.5 text-xs font-semibold text-[#0F1D2F] focus:outline-none focus:border-[#D99B26]">
-                  <option value="twelvedata">Twelve Data (NSE + US Free)</option>
-                  <option value="finnhub">Finnhub (US Stocks Free)</option>
-                  <option value="worker">Cloudflare Worker Proxy (Custom)</option>
+                  <option value="bazaarbell-nse" selected>BazaarBell NSE Live API (Free • Auto)</option>
+                  <option value="twelvedata">Twelve Data (NSE + US Key)</option>
+                  <option value="finnhub">Finnhub (US Stocks Key)</option>
+                  <option value="worker">Custom Proxy Endpoint (URL)</option>
                 </select>
               </div>
               <div class="col-span-4">
-                <label for="panel-api-interval" class="block text-[10px] font-bold uppercase tracking-wider text-[#0F1D2F]/60 mb-1">Refresh</label>
-                <select id="panel-api-interval" class="w-full bg-[#F7F5F0] border border-[#E4DFD3] rounded-lg px-2 py-1.5 text-xs font-semibold text-[#0F1D2F] focus:outline-none focus:border-[#D99B26]">
-                  <option value="15000">15s</option>
-                  <option value="30000" selected>30s</option>
-                  <option value="60000">60s</option>
-                </select>
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-[#0F1D2F]/60 mb-1">Tick Rate</span>
+                <div class="w-full bg-[#0F1D2F] text-[#D99B26] border border-[#0F1D2F] rounded-lg px-2 py-1.5 text-xs font-extrabold text-center tabular-nums">
+                  1s tick
+                </div>
               </div>
             </div>
 
-            <div>
-              <label id="panel-api-cred-label" for="panel-api-credential" class="block text-[10px] font-bold uppercase tracking-wider text-[#0F1D2F]/60 mb-1">Twelve Data API Key</label>
-              <input id="panel-api-credential" type="password" autocomplete="off" placeholder="Paste API key from twelvedata.com..." class="w-full bg-[#F7F5F0] border border-[#E4DFD3] rounded-lg px-2.5 py-1.5 text-xs text-[#0F1D2F] placeholder-[#0F1D2F]/45 focus:outline-none focus:border-[#D99B26]" />
+            <div id="panel-api-cred-wrap" class="hidden">
+              <label id="panel-api-cred-label" for="panel-api-credential" class="block text-[10px] font-bold uppercase tracking-wider text-[#0F1D2F]/60 mb-1">API Key / Endpoint</label>
+              <input id="panel-api-credential" type="password" autocomplete="off" placeholder="Paste API key..." class="w-full bg-[#F7F5F0] border border-[#E4DFD3] rounded-lg px-2.5 py-1.5 text-xs text-[#0F1D2F] placeholder-[#0F1D2F]/45 focus:outline-none focus:border-[#D99B26]" />
             </div>
 
             <div class="grid grid-cols-12 gap-2">
               <button id="btn-panel-api-connect" type="button" class="col-span-6 py-1.5 px-2.5 rounded-lg text-xs font-bold bg-[#0F1D2F] hover:bg-[#1a2e47] text-[#F7F5F0] transition shadow-sm">
-                Connect &amp; Poll
+                Sync Live NSE
               </button>
-              <button id="btn-panel-api-once" type="button" class="col-span-3 py-1.5 px-2 rounded-lg text-xs font-bold bg-[#D99B26]/15 hover:bg-[#D99B26]/25 text-[#0F1D2F] border border-[#D99B26]/40 transition">
-                Sync
-              </button>
-              <button id="btn-panel-api-disconnect" type="button" class="col-span-3 py-1.5 px-2 rounded-lg text-xs font-semibold bg-[#F7F5F0] hover:bg-[#EFECE4] text-[#0F1D2F] border border-[#E4DFD3] transition">
-                Stop
+              <button id="btn-panel-api-demo" type="button" aria-pressed="false" class="col-span-6 py-1.5 px-2 rounded-lg text-xs font-bold bg-[#D99B26]/15 hover:bg-[#D99B26]/25 text-[#0F1D2F] border border-[#D99B26]/40 transition">
+                Off-Hours 1s Demo
               </button>
             </div>
 
             <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#EFECE4] text-[11px] tabular-nums">
               <div class="rounded-lg bg-[#FAF8F4] px-2.5 py-1.5 border border-[#EFECE4]">
                 <span class="block text-[10px] text-[#0F1D2F]/55">Last Sync (IST)</span>
-                <span id="panel-api-last-sync" class="font-bold text-[#0F1D2F]">Not synced</span>
+                <span id="panel-api-last-sync" class="font-bold text-[#0F1D2F]">Syncing...</span>
               </div>
               <div class="rounded-lg bg-[#FAF8F4] px-2.5 py-1.5 border border-[#EFECE4]">
                 <span class="block text-[10px] text-[#0F1D2F]/55">Live Feed Scope</span>
-                <span id="panel-api-count" class="font-bold text-[#0F1D2F]">0 tickers</span>
+                <span id="panel-api-count" class="font-bold text-[#0F1D2F]">21 tickers</span>
               </div>
             </div>
 
-            <div id="panel-api-msg" role="status" aria-live="polite" class="text-[11px] text-[#0F1D2F]/65 leading-snug">
-              Use a free Twelve Data key for live NSE + US quotes, or paste your Cloudflare Worker HTTPS URL from the deployment kit. API keys stay in session memory only.
+            <div id="panel-api-msg" role="status" aria-live="polite" class="text-[11px] text-[#0E9F6E] font-semibold leading-snug">
+              Streaming real NSE, SENSEX &amp; NASDAQ market quotes automatically with a fixed 1s tick pulse.
             </div>
           </div>
         </section>
@@ -596,17 +580,16 @@
           </form>
 
           <div id="alerts-list" class="space-y-2 max-h-48 overflow-y-auto scrollbar-thin">
-            <p class="text-xs text-[#0F1D2F]/50 text-center py-3">No active alerts. Start Live Sim to test instant bell alerts.</p>
+            <p class="text-xs text-[#0F1D2F]/50 text-center py-3">No active alerts. Set a target price above for instant bell notifications.</p>
           </div>
         </section>
 
         <!-- AD_SLOT_3: Sidebar Medium Rectangle (300x250, Zero-CLS) -->
         <div class="ad-slot-container" aria-label="Sponsored sidebar rectangle slot">
           <div class="ad-slot-rectangle rounded-2xl border border-dashed border-[#D99B26]/55 bg-[#EFECE4]/80 p-4 flex flex-col items-center justify-center text-center gap-2">
-            <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-[#0F1D2F] text-[#D99B26]">Ad Slot • 300×250</span>
-            <div class="text-sm font-extrabold text-[#0F1D2F]">High-Viewability Sidebar Slot</div>
-            <p class="text-[11px] text-[#0F1D2F]/65 max-w-[230px]">Reserved 300×250 rectangle prevents layout shift when AdSense or direct fintech sponsor banners load.</p>
-            <button type="button" data-open-ad-guide class="mt-1 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white border border-[#E4DFD3] text-[#0F1D2F] hover:border-[#D99B26] transition">Configure Ads</button>
+            <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-[#0F1D2F] text-[#D99B26]">Sponsored • 300×250</span>
+            <div class="text-sm font-extrabold text-[#0F1D2F]">Partner Sponsor Placement</div>
+            <p class="text-[11px] text-[#0F1D2F]/65 max-w-[230px]">Reserved 300×250 Zero-CLS container for fintech partner banners. Toggle <strong>Ads: OFF</strong> anytime for clean recording.</p>
           </div>
         </div>
 
@@ -634,83 +617,6 @@
     <div><strong class="text-[#0F1D2F]">BazaarBell</strong> (<span class="font-semibold">@bazaarbell.in</span> • YouTube: BazaarBell Official)</div>
     <div>Market data &amp; breakout levels are for informational tracking only. Not investment advice.</div>
   </footer>
-
-  <!-- Deploy, Domain & AdSense Native Dialog -->
-  <dialog id="deploy-modal" closedby="any" aria-labelledby="deploy-modal-title" class="bb-dialog max-w-xl w-[calc(100%-2rem)]">
-    <div class="p-5 overflow-y-auto max-h-[88dvh] scrollbar-thin">
-      <div class="flex items-center justify-between mb-3 gap-2">
-        <h2 id="deploy-modal-title" class="text-base font-extrabold text-[#0F1D2F] flex items-center gap-2">
-          <i data-lucide="globe" class="w-4 h-4 text-[#D99B26]" aria-hidden="true"></i>
-          <span>Deploy BazaarBell Live, Domain &amp; Ads ($0 Hosting)</span>
-        </h2>
-        <form method="dialog">
-          <button id="btn-close-deploy" type="submit" aria-label="Close deployment dialog" class="text-[#0F1D2F]/60 hover:text-[#0F1D2F] p-1.5 min-h-[28px] min-w-[28px] inline-flex items-center justify-center rounded-lg hover:bg-[#F7F5F0]">
-            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
-          </button>
-        </form>
-      </div>
-
-      <div class="space-y-3.5 text-xs text-[#0F1D2F]/80">
-        <div class="rounded-xl bg-[#F7F5F0] border border-[#E4DFD3] p-3.5 space-y-1.5">
-          <div class="font-extrabold text-[#0F1D2F]">Step 1: Free Hosting on Cloudflare Pages (Unlimited Bandwidth)</div>
-          <ol class="list-decimal list-inside space-y-1 text-[#0F1D2F]/75">
-            <li>Deploy the prebuilt <code class="px-1 py-0.5 rounded bg-white border border-[#E4DFD3] text-[#0E9F6E] font-bold">public/</code> folder containing <code class="font-bold">index.html</code>, <code class="font-bold">styles.css</code>, <code class="font-bold">_headers</code>, <code class="font-bold">ads.txt</code>, <code class="font-bold">robots.txt</code>, and <code class="font-bold">sitemap.xml</code>.</li>
-            <li>Connect your GitHub repository in <strong>dash.cloudflare.com</strong> → Workers &amp; Pages, or run <code class="font-bold text-[#0F1D2F]">npx wrangler pages deploy public --project-name=bazaarbell-live</code>.</li>
-            <li>Your site goes live with automatic HTTPS (<code class="font-bold text-[#0F1D2F]">bazaarbell-live.pages.dev</code>).</li>
-          </ol>
-        </div>
-
-        <div class="rounded-xl bg-[#F7F5F0] border border-[#E4DFD3] p-3.5 space-y-1.5">
-          <div class="font-extrabold text-[#0F1D2F]">Step 2: Connect Custom Domain (bazaarbell.in) &amp; Run Ads</div>
-          <ol class="list-decimal list-inside space-y-1 text-[#0F1D2F]/75">
-            <li>In Cloudflare Pages → <strong>Custom Domains</strong>, connect <code class="font-bold text-[#0F1D2F]">bazaarbell.in</code> or <code class="font-bold text-[#0F1D2F]">live.bazaarbell.in</code> (free automatic SSL).</li>
-            <li>To monetize with Google AdSense, update <code class="font-bold">ads.txt</code> with your Publisher ID, add your AdSense script in <code class="font-bold">&lt;head&gt;</code>, and place <code class="font-bold">&lt;ins class="adsbygoogle"&gt;</code> inside <code class="font-bold">AD_SLOT_1</code>, <code class="font-bold">AD_SLOT_2</code>, and <code class="font-bold">AD_SLOT_3</code>.</li>
-            <li>Use the <strong>Ads: ON / OFF</strong> button in the header anytime you want an ad-free view for recording Reels/Shorts.</li>
-          </ol>
-        </div>
-
-        <div class="rounded-xl bg-[#F7F5F0] border border-[#E4DFD3] p-3.5 space-y-1.5">
-          <div class="font-extrabold text-[#0F1D2F]">Step 3: Free Cloudflare Worker Proxy (100k Requests/Day)</div>
-          <p class="text-[#0F1D2F]/75">Deploy <code class="font-bold">cloudflare-worker/worker.js</code> (<code class="font-bold">wrangler.jsonc</code>) alongside your site to proxy NSE &amp; US stock quotes without exposing API keys:</p>
-          <div class="relative">
-            <pre id="worker-code" role="region" aria-label="Cloudflare Worker proxy snippet" tabindex="0" class="bg-[#0F1D2F] border border-[#0F1D2F] rounded-lg p-3 text-[11px] text-[#F7F5F0] overflow-x-auto"><code>export default {
-  async fetch(request, env) {
-    const cors = {
-      "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "GET, OPTIONS",
-      "Content-Type": "application/json",
-      "Cache-Control": "public, max-age=10"
-    };
-    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
-    const url = new URL(request.url);
-    const symbols = (url.searchParams.get("symbols") || "RELIANCE:NSE,AAPL,NVDA")
-      .split(",").map(s =&gt; s.trim()).filter(Boolean).slice(0, 8);
-    if (env.TWELVEDATA_KEY) {
-      const res = await fetch(`https://api.twelvedata.com/quote?symbol=${encodeURIComponent(symbols.join(","))}&amp;apikey=${encodeURIComponent(env.TWELVEDATA_KEY)}`);
-      const raw = await res.json();
-      const items = raw.symbol ? [raw] : Object.values(raw || {});
-      const quotes = items.filter(d =&gt; d &amp;&amp; d.status !== "error" &amp;&amp; (d.close || d.price)).map(d =&gt; ({
-        symbol: d.exchange === "NSE" ? `${d.symbol}:NSE` : d.symbol,
-        price: parseFloat(d.close || d.price),
-        prevClose: parseFloat(d.previous_close || 0),
-        high: parseFloat(d.high || 0),
-        low: parseFloat(d.low || 0),
-        open: parseFloat(d.open || 0),
-        volume: parseInt(d.volume || 0, 10)
-      }));
-      return new Response(JSON.stringify({ provider: "twelvedata", quotes }), { headers: cors });
-    }
-    return new Response(JSON.stringify({ error: "Configure TWELVEDATA_KEY or FINNHUB_KEY secret." }), { status: 500, headers: cors });
-  }
-};</code></pre>
-            <button id="btn-copy-worker" type="button" class="absolute top-2 right-2 px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#D99B26] hover:bg-[#c3891f] text-[#0F1D2F] transition">
-              Copy
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </dialog>
 
   <script>
     // =========================================================================
@@ -1002,15 +908,15 @@
     }
 
     function loadInitialApiConfig() {
-      const saved = loadStorage('bb_api_config', { provider: 'twelvedata', workerUrl: '', intervalMs: 30000 });
+      const saved = loadStorage('bb_api_config', { provider: 'bazaarbell-nse', workerUrl: '' });
       const sessionCred = loadStorage('bb_api_session_key', '', sessionStorage);
-      const provider = ['twelvedata', 'finnhub', 'worker'].includes(saved.provider) ? saved.provider : 'twelvedata';
+      const provider = ['bazaarbell-nse', 'twelvedata', 'finnhub', 'worker'].includes(saved.provider) ? saved.provider : 'bazaarbell-nse';
       const workerUrl = typeof saved.workerUrl === 'string' ? saved.workerUrl : '';
       return {
         provider,
         workerUrl,
         credential: provider === 'worker' ? workerUrl : (typeof sessionCred === 'string' ? sessionCred : ''),
-        intervalMs: Number(saved.intervalMs) || 30000
+        intervalMs: 1000
       };
     }
 
@@ -1021,8 +927,7 @@
       }
       saveStorage('bb_api_config', {
         provider: cfg.provider,
-        workerUrl: cfg.workerUrl || '',
-        intervalMs: cfg.intervalMs
+        workerUrl: cfg.workerUrl || ''
       });
       if (cfg.provider !== 'worker') {
         saveStorage('bb_api_session_key', cfg.credential || '', sessionStorage);
@@ -1034,6 +939,8 @@
         window.lucide.createIcons({ attrs: { 'aria-hidden': 'true' } });
       }
     }
+
+    const FIXED_TICK_MS = 1000;
 
     const state = {
       assets: cloneAssets(),
@@ -1052,12 +959,13 @@
       watchlist: loadStorage('bb_watchlist', ['ADANIENT', 'RELIANCE', 'WIPRO', 'BHARTIARTL', 'NVDA']),
       portfolio: loadStorage('bb_portfolio', []),
       alerts: loadStorage('bb_alerts', []),
-      simRunning: false,
-      simTimer: null,
-      simIntervalMs: 2000,
+      demoSimActive: false,
+      tickTimer: null,
+      tickCount: 0,
+      pollInFlight: false,
+      lastMarketSession: { nseOpen: false, usOpen: false },
       apiConfig: loadInitialApiConfig(),
-      apiTimer: null,
-      apiActive: false,
+      apiActive: true,
       chart: null
     };
 
@@ -2196,7 +2104,7 @@
       document.getElementById('alerts-count').textContent = `${activeCount} active`;
 
       if (state.alerts.length === 0) {
-        listEl.innerHTML = `<p class="text-xs text-[#0F1D2F]/50 text-center py-3">No active alerts. Start Live Sim to test instant bell alerts.</p>`;
+        listEl.innerHTML = `<p class="text-xs text-[#0F1D2F]/50 text-center py-3">No active alerts. Live 1s NSE monitoring checks thresholds automatically.</p>`;
         return;
       }
 
@@ -2329,58 +2237,74 @@
         }
       });
 
-      document.getElementById('clock-display').textContent = `BazaarBell Live Sim • Updated ${timeLabel} IST`;
+      document.getElementById('clock-display').textContent = `Off-Hours 1s Demo • Updated ${timeLabel} IST`;
       evaluateAlerts();
       renderTickUpdate();
     }
 
-    function stopApiPolling(updateBadge = false) {
-      if (state.apiTimer) clearInterval(state.apiTimer);
-      state.apiTimer = null;
-      state.apiActive = false;
-      updateApiPanelUI('snapshot', 'Live polling stopped. Showing verified snapshot data.', 0);
-      if (updateBadge && !state.simRunning) {
-        document.getElementById('feed-badge-text').textContent = 'CLOSING BELL • DEC 24';
-        document.getElementById('feed-dot').className = 'w-1.5 h-1.5 rounded-full bg-[#D99B26]';
-      }
-    }
-
-    function setSimRunning(running) {
-      if (state.simTimer) {
-        clearInterval(state.simTimer);
-        state.simTimer = null;
-      }
-      if (running && state.apiActive) {
-        stopApiPolling(false);
-      }
-      state.simRunning = running;
-      const btn = document.getElementById('btn-toggle-sim');
-      const btnText = document.getElementById('sim-btn-text');
+    function setDemoSim(active) {
+      state.demoSimActive = active;
+      const demoBtn = document.getElementById('btn-panel-api-demo');
       const badgeText = document.getElementById('feed-badge-text');
+      const tickLabel = document.getElementById('fixed-tick-label');
       const dot = document.getElementById('feed-dot');
-
-      btn.setAttribute('aria-pressed', String(running));
-      if (running) {
-        state.simTimer = setInterval(runSimTick, state.simIntervalMs);
-        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[30px] rounded-lg text-xs font-bold bg-[#DC2626] hover:bg-[#b91c1c] text-white transition shadow-sm';
-        btnText.textContent = 'Pause Sim';
-        badgeText.textContent = 'SIMULATED LIVE';
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-[#34D399] animate-pulse';
+      if (demoBtn) {
+        demoBtn.setAttribute('aria-pressed', String(active));
+        demoBtn.textContent = active ? 'Stop 1s Demo' : 'Off-Hours 1s Demo';
+        demoBtn.className = active
+          ? 'col-span-6 py-1.5 px-2 rounded-lg text-xs font-bold bg-[#DC2626] hover:bg-[#b91c1c] text-white transition'
+          : 'col-span-6 py-1.5 px-2 rounded-lg text-xs font-bold bg-[#D99B26]/15 hover:bg-[#D99B26]/25 text-[#0F1D2F] border border-[#D99B26]/40 transition';
+      }
+      if (active) {
+        state.apiActive = false;
+        if (badgeText) badgeText.textContent = '1s DEMO SIM';
+        if (tickLabel) tickLabel.textContent = 'Demo • 1s Tick';
+        if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-[#D99B26] animate-pulse';
+        updateApiPanelUI('live', 'Running off-hours 1s simulated price ticks. Click Sync Live NSE anytime to resume real exchange quotes.', state.assets.length);
       } else {
-        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[30px] rounded-lg text-xs font-bold bg-[#0E9F6E] hover:bg-[#0b855b] text-white transition shadow-sm';
-        btnText.textContent = 'Start Live Sim';
-        if (!state.apiActive) {
-          badgeText.textContent = 'CLOSING BELL • DEC 24';
-          dot.className = 'w-1.5 h-1.5 rounded-full bg-[#D99B26]';
-        }
+        state.apiActive = true;
+        if (tickLabel) tickLabel.textContent = 'Live • 1s Tick';
+        if (badgeText) badgeText.textContent = state.lastMarketSession.nseOpen ? 'NSE LIVE • 1s TICK' : 'NSE FEED • 1s TICK';
+        if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-[#34D399] animate-pulse';
       }
     }
 
+    function startFixedOneSecondLoop() {
+      if (state.tickTimer) clearInterval(state.tickTimer);
+      state.tickTimer = setInterval(() => {
+        state.tickCount += 1;
+        if (state.demoSimActive) {
+          runSimTick();
+          return;
+        }
+        const nowIst = formatISTTime();
+        const clockEl = document.getElementById('clock-display');
+        if (clockEl && state.apiActive) {
+          const prov = state.apiConfig.provider;
+          const prefix = prov === 'bazaarbell-nse'
+            ? (state.lastMarketSession.nseOpen ? 'NSE Live API' : 'NSE Exchange Feed (Latest Close)')
+            : prov === 'twelvedata'
+              ? 'Twelve Data Live'
+              : prov === 'finnhub'
+                ? 'Finnhub Live'
+                : 'Proxy Live API';
+          clockEl.textContent = `${prefix} • 1s Tick • ${nowIst} IST`;
+        }
+        if (state.apiActive && !state.pollInFlight) {
+          const stride = state.apiConfig.provider === 'bazaarbell-nse' ? 3 : 15;
+          if (state.tickCount % stride === 0) {
+            pollLiveProviderOnce();
+          }
+        }
+      }, FIXED_TICK_MS);
+    }
+
     // =========================================================================
-    // 6. LIVE MARKET DATA API POLLING (TWELVE DATA, FINNHUB, WORKER PROXY)
+    // 6. LIVE MARKET DATA API POLLING (BUILT-IN LIVE NSE API + OPTIONAL KEYS)
     // =========================================================================
-    function applyQuoteUpdate(stock, price, prevClose, high, low, open, volume, timeLabel) {
+    function applyQuoteUpdate(stock, price, prevClose, high, low, open, volume, timeLabel, labels, history) {
       if (!(typeof price === 'number' && isFinite(price) && price > 0)) return false;
+      const priceChanged = Math.abs(price - stock.price) >= 0.005;
       stock.lastTickDir = price > stock.price ? 1 : price < stock.price ? -1 : 0;
       stock.price = Number(price.toFixed(2));
       if (typeof prevClose === 'number' && isFinite(prevClose) && prevClose > 0) stock.prevClose = Number(prevClose.toFixed(2));
@@ -2388,9 +2312,16 @@
       if (typeof low === 'number' && isFinite(low) && low > 0) stock.low = Number(low.toFixed(2));
       if (typeof open === 'number' && isFinite(open) && open > 0) stock.open = Number(open.toFixed(2));
       if (typeof volume === 'number' && isFinite(volume) && volume > 0) stock.volume = Math.round(volume);
-      stock.labels.push(timeLabel);
-      stock.history.push(stock.price);
-      if (stock.history.length > 40) { stock.labels.shift(); stock.history.shift(); }
+
+      if (!stock._hasLiveHistory && Array.isArray(history) && history.length >= 4 && Array.isArray(labels) && labels.length === history.length) {
+        stock.labels = [...labels];
+        stock.history = [...history];
+        stock._hasLiveHistory = true;
+      } else if (priceChanged) {
+        stock.labels.push(timeLabel);
+        stock.history.push(stock.price);
+        if (stock.history.length > 40) { stock.labels.shift(); stock.history.shift(); }
+      }
       return true;
     }
 
@@ -2401,10 +2332,10 @@
       const countEl = document.getElementById('panel-api-count');
       if (badge) {
         if (status === 'live') {
-          badge.textContent = 'LIVE POLLING';
+          badge.textContent = state.demoSimActive ? 'DEMO • 1s' : 'LIVE • 1s';
           badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#0E9F6E] text-white';
         } else if (status === 'error') {
-          badge.textContent = 'CHECK KEY';
+          badge.textContent = 'CHECK API';
           badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#DC2626] text-white';
         } else {
           badge.textContent = 'SNAPSHOT';
@@ -2428,192 +2359,253 @@
     }
 
     async function pollLiveProviderOnce() {
+      if (state.pollInFlight) return { ok: false, count: 0 };
+      state.pollInFlight = true;
+
       const cfg = state.apiConfig;
       const cred = (cfg.credential || '').trim();
-      if (!cred) {
-        updateApiPanelUI('error', 'Enter your API key or HTTPS Worker URL first.', 0);
-        return { ok: false, count: 0 };
-      }
-
       const timeLabel = formatISTTime();
       let updatedCount = 0;
       let lastError = '';
 
-      if (cfg.provider === 'finnhub') {
-        const usStocks = state.assets.filter(a => a.market === 'NASDAQ');
-        for (const stock of usStocks) {
+      try {
+        if (cfg.provider === 'bazaarbell-nse') {
           try {
-            const res = await fetch(`https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(stock.symbol)}&token=${encodeURIComponent(cred)}`);
+            const res = await fetch('/api/quotes');
+            const payload = await res.json().catch(() => null);
             if (!res.ok) {
-              lastError = res.status === 401 || res.status === 403
-                ? 'Finnhub rejected the API key (HTTP ' + res.status + ').'
-                : res.status === 429
-                  ? 'Finnhub rate limit reached (HTTP 429). Try a longer interval.'
-                  : `Finnhub HTTP ${res.status} error.`;
-              if (res.status === 401 || res.status === 403) break;
-              continue;
-            }
-            const d = await res.json();
-            if (d && d.error) {
-              lastError = d.error;
-              continue;
-            }
-            if (applyQuoteUpdate(stock, Number(d.c), Number(d.pc), Number(d.h), Number(d.l), Number(d.o), null, timeLabel)) {
-              updatedCount++;
-            }
-          } catch (e) {
-            lastError = 'Network or CORS error reaching finnhub.io.';
-          }
-        }
-      } else if (cfg.provider === 'twelvedata') {
-        const targets = [
-          ...state.assets.filter(a => a.symbol === state.selectedSymbol && a.market !== 'INDEX'),
-          ...state.assets.filter(a => a.market === 'NSE').slice(0, 5),
-          ...state.assets.filter(a => a.market === 'NASDAQ').slice(0, 3)
-        ].filter((v, i, arr) => arr.findIndex(x => x.symbol === v.symbol) === i).slice(0, 8);
-
-        const symMap = {};
-        const tdSyms = targets.map(s => {
-          const td = s.market === 'NSE' ? `${s.symbol}:NSE` : s.symbol;
-          symMap[td] = s;
-          symMap[s.symbol] = s;
-          return td;
-        });
-
-        try {
-          const res = await fetch(`https://api.twelvedata.com/quote?symbol=${encodeURIComponent(tdSyms.join(','))}&apikey=${encodeURIComponent(cred)}`);
-          if (!res.ok) {
-            lastError = `Twelve Data HTTP ${res.status} error.`;
-          } else {
-            const payload = await res.json();
-            if (payload && payload.status === 'error') {
-              lastError = payload.message || 'Twelve Data returned an error.';
-            } else {
-              const entries = payload.symbol ? [payload] : Object.values(payload || {});
-              entries.forEach(d => {
-                if (!d || d.status === 'error') return;
-                const key = d.exchange === 'NSE' ? `${d.symbol}:NSE` : d.symbol;
-                const stock = symMap[key] || symMap[d.symbol];
+              lastError = (payload && payload.error) ? payload.error : `NSE API returned HTTP ${res.status}.`;
+            } else if (payload && Array.isArray(payload.quotes)) {
+              state.lastMarketSession = {
+                nseOpen: Boolean(payload.nseOpen),
+                usOpen: Boolean(payload.usOpen)
+              };
+              payload.quotes.forEach(d => {
+                if (!d || !d.symbol) return;
+                const cleanSym = String(d.symbol).replace(/:NSE$/i, '');
+                const stock = state.assets.find(a => a.symbol === cleanSym);
                 if (stock && applyQuoteUpdate(
                   stock,
-                  parseFloat(d.close || d.price),
-                  parseFloat(d.previous_close),
-                  parseFloat(d.high),
-                  parseFloat(d.low),
-                  parseFloat(d.open),
-                  parseFloat(d.volume),
-                  timeLabel
+                  Number(d.price),
+                  Number(d.prevClose),
+                  Number(d.high),
+                  Number(d.low),
+                  Number(d.open),
+                  Number(d.volume),
+                  timeLabel,
+                  d.labels,
+                  d.history
                 )) {
                   updatedCount++;
                 }
               });
             }
+          } catch (e) {
+            lastError = 'Built-in /api/quotes endpoint unavailable; showing verified closing bell snapshot.';
           }
-        } catch (e) {
-          lastError = 'Network or CORS error reaching api.twelvedata.com.';
-        }
-      } else if (cfg.provider === 'worker') {
-        if (!isValidWorkerEndpoint(cred)) {
-          updateApiPanelUI('error', 'Worker URL must start with https:// (e.g. https://bazaarbell-live-api.yourname.workers.dev).', 0);
-          return { ok: false, count: 0 };
-        }
-        const syms = state.assets.filter(a => a.market !== 'INDEX').map(a => a.market === 'NSE' ? `${a.symbol}:NSE` : a.symbol);
-        try {
-          const workerUrl = new URL(cred);
-          workerUrl.searchParams.set('symbols', syms.join(','));
-          const res = await fetch(workerUrl.toString());
-          const payload = await res.json().catch(() => null);
-          if (!res.ok) {
-            lastError = (payload && payload.error) ? payload.error : `Worker proxy returned HTTP ${res.status}.`;
-          } else if (payload) {
-            const quotes = Array.isArray(payload) ? payload : (payload.quotes || Object.values(payload || {}));
-            quotes.forEach(d => {
-              if (!d || !d.symbol) return;
-              const cleanSym = String(d.symbol).replace(/:NSE$/i, '');
-              const stock = state.assets.find(a => a.symbol === cleanSym);
-              if (stock && applyQuoteUpdate(
-                stock,
-                Number(d.price ?? d.c ?? d.close),
-                Number(d.prevClose ?? d.pc ?? d.previous_close),
-                Number(d.high ?? d.h),
-                Number(d.low ?? d.l),
-                Number(d.open ?? d.o),
-                Number(d.volume ?? d.v),
-                timeLabel
-              )) {
-                updatedCount++;
+        } else {
+          if (!cred) {
+            updateApiPanelUI('error', 'Enter your API key or HTTPS proxy URL first.', 0);
+            return { ok: false, count: 0 };
+          }
+
+          if (cfg.provider === 'finnhub') {
+            const usStocks = state.assets.filter(a => a.market === 'NASDAQ');
+            for (const stock of usStocks) {
+              try {
+                const res = await fetch(`https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(stock.symbol)}&token=${encodeURIComponent(cred)}`);
+                if (!res.ok) {
+                  lastError = res.status === 401 || res.status === 403
+                    ? 'Finnhub rejected the API key (HTTP ' + res.status + ').'
+                    : res.status === 429
+                      ? 'Finnhub rate limit reached (HTTP 429).'
+                      : `Finnhub HTTP ${res.status} error.`;
+                  if (res.status === 401 || res.status === 403) break;
+                  continue;
+                }
+                const d = await res.json();
+                if (d && d.error) {
+                  lastError = d.error;
+                  continue;
+                }
+                if (applyQuoteUpdate(stock, Number(d.c), Number(d.pc), Number(d.h), Number(d.l), Number(d.o), null, timeLabel)) {
+                  updatedCount++;
+                }
+              } catch (e) {
+                lastError = 'Network or CORS error reaching finnhub.io.';
               }
+            }
+          } else if (cfg.provider === 'twelvedata') {
+            const targets = [
+              ...state.assets.filter(a => a.symbol === state.selectedSymbol && a.market !== 'INDEX'),
+              ...state.assets.filter(a => a.market === 'NSE').slice(0, 5),
+              ...state.assets.filter(a => a.market === 'NASDAQ').slice(0, 3)
+            ].filter((v, i, arr) => arr.findIndex(x => x.symbol === v.symbol) === i).slice(0, 8);
+
+            const symMap = {};
+            const tdSyms = targets.map(s => {
+              const td = s.market === 'NSE' ? `${s.symbol}:NSE` : s.symbol;
+              symMap[td] = s;
+              symMap[s.symbol] = s;
+              return td;
             });
+
+            try {
+              const res = await fetch(`https://api.twelvedata.com/quote?symbol=${encodeURIComponent(tdSyms.join(','))}&apikey=${encodeURIComponent(cred)}`);
+              if (!res.ok) {
+                lastError = `Twelve Data HTTP ${res.status} error.`;
+              } else {
+                const payload = await res.json();
+                if (payload && payload.status === 'error') {
+                  lastError = payload.message || 'Twelve Data returned an error.';
+                } else {
+                  const entries = payload.symbol ? [payload] : Object.values(payload || {});
+                  entries.forEach(d => {
+                    if (!d || d.status === 'error') return;
+                    const key = d.exchange === 'NSE' ? `${d.symbol}:NSE` : d.symbol;
+                    const stock = symMap[key] || symMap[d.symbol];
+                    if (stock && applyQuoteUpdate(
+                      stock,
+                      parseFloat(d.close || d.price),
+                      parseFloat(d.previous_close),
+                      parseFloat(d.high),
+                      parseFloat(d.low),
+                      parseFloat(d.open),
+                      parseFloat(d.volume),
+                      timeLabel
+                    )) {
+                      updatedCount++;
+                    }
+                  });
+                }
+              }
+            } catch (e) {
+              lastError = 'Network or CORS error reaching api.twelvedata.com.';
+            }
+          } else if (cfg.provider === 'worker') {
+            if (!isValidWorkerEndpoint(cred)) {
+              updateApiPanelUI('error', 'Proxy URL must start with https://', 0);
+              return { ok: false, count: 0 };
+            }
+            const syms = state.assets.filter(a => a.market !== 'INDEX').map(a => a.market === 'NSE' ? `${a.symbol}:NSE` : a.symbol);
+            try {
+              const workerUrl = new URL(cred);
+              workerUrl.searchParams.set('symbols', syms.join(','));
+              const res = await fetch(workerUrl.toString());
+              const payload = await res.json().catch(() => null);
+              if (!res.ok) {
+                lastError = (payload && payload.error) ? payload.error : `Proxy returned HTTP ${res.status}.`;
+              } else if (payload) {
+                const quotes = Array.isArray(payload) ? payload : (payload.quotes || Object.values(payload || {}));
+                quotes.forEach(d => {
+                  if (!d || !d.symbol) return;
+                  const cleanSym = String(d.symbol).replace(/:NSE$/i, '');
+                  const stock = state.assets.find(a => a.symbol === cleanSym);
+                  if (stock && applyQuoteUpdate(
+                    stock,
+                    Number(d.price ?? d.c ?? d.close),
+                    Number(d.prevClose ?? d.pc ?? d.previous_close),
+                    Number(d.high ?? d.h),
+                    Number(d.low ?? d.l),
+                    Number(d.open ?? d.o),
+                    Number(d.volume ?? d.v),
+                    timeLabel
+                  )) {
+                    updatedCount++;
+                  }
+                });
+              }
+            } catch (e) {
+              lastError = 'Could not reach custom proxy URL. Check TLS and CORS headers.';
+            }
           }
-        } catch (e) {
-          lastError = 'Could not reach Worker URL. Check the URL, TLS, and CORS headers.';
         }
-      }
 
-      if (updatedCount > 0) {
-        if (state.simRunning) setSimRunning(false);
-        const providerName = cfg.provider === 'twelvedata' ? 'Twelve Data' : cfg.provider === 'finnhub' ? 'Finnhub' : 'Worker API';
-        document.getElementById('clock-display').textContent = `${providerName} Live • Updated ${timeLabel} IST`;
-        document.getElementById('feed-badge-text').textContent = `${providerName.toUpperCase()} LIVE`;
-        document.getElementById('feed-dot').className = 'w-1.5 h-1.5 rounded-full bg-[#34D399] animate-pulse';
-        evaluateAlerts();
-        renderTickUpdate();
-        updateApiPanelUI('live', `Synced ${updatedCount} live tickers via ${providerName}.`, updatedCount);
-        return { ok: true, count: updatedCount };
-      }
+        if (updatedCount > 0) {
+          state.apiActive = true;
+          const providerName = cfg.provider === 'bazaarbell-nse'
+            ? 'NSE Live API'
+            : cfg.provider === 'twelvedata'
+              ? 'Twelve Data'
+              : cfg.provider === 'finnhub'
+                ? 'Finnhub'
+                : 'Proxy API';
+          const sessionSuffix = cfg.provider === 'bazaarbell-nse' && !state.lastMarketSession.nseOpen
+            ? ' (Market Closed — Latest Exchange Session)'
+            : '';
+          document.getElementById('clock-display').textContent = `${providerName}${sessionSuffix} • 1s Tick • ${timeLabel} IST`;
+          document.getElementById('feed-badge-text').textContent = cfg.provider === 'bazaarbell-nse'
+            ? (state.lastMarketSession.nseOpen ? 'NSE LIVE • 1s TICK' : 'NSE FEED • 1s TICK')
+            : `${providerName.toUpperCase()} • 1s TICK`;
+          document.getElementById('feed-dot').className = 'w-1.5 h-1.5 rounded-full bg-[#34D399] animate-pulse';
+          evaluateAlerts();
+          renderTickUpdate();
+          updateApiPanelUI(
+            'live',
+            cfg.provider === 'bazaarbell-nse'
+              ? `Live NSE + US quotes synced (${updatedCount} tickers)${state.lastMarketSession.nseOpen ? '' : ' • showing latest exchange close'}.`
+              : `Synced ${updatedCount} live tickers via ${providerName}.`,
+            updatedCount
+          );
+          return { ok: true, count: updatedCount };
+        }
 
-      updateApiPanelUI('error', lastError || 'No quotes returned. Verify your key/URL, CORS headers, or free-tier rate limit.', 0);
-      return { ok: false, count: 0 };
+        updateApiPanelUI('error', lastError || 'No quotes returned. Verify API key or network connectivity.', 0);
+        return { ok: false, count: 0 };
+      } finally {
+        state.pollInFlight = false;
+      }
     }
 
     function syncApiPanelInputs() {
       const provEl = document.getElementById('panel-api-provider');
       const credEl = document.getElementById('panel-api-credential');
-      const intEl = document.getElementById('panel-api-interval');
+      const credWrap = document.getElementById('panel-api-cred-wrap');
       const lblEl = document.getElementById('panel-api-cred-label');
+      const connectBtn = document.getElementById('btn-panel-api-connect');
       if (!provEl || !credEl) return;
-      provEl.value = state.apiConfig.provider || 'twelvedata';
-      if (intEl) intEl.value = String(state.apiConfig.intervalMs || 30000);
+      provEl.value = state.apiConfig.provider || 'bazaarbell-nse';
       const p = provEl.value;
-      if (p === 'worker') {
-        lblEl.textContent = 'Cloudflare Worker HTTPS URL';
-        credEl.type = 'url';
-        credEl.placeholder = 'https://bazaarbell-live-api.yourname.workers.dev';
-        credEl.value = state.apiConfig.workerUrl || (isValidWorkerEndpoint(state.apiConfig.credential) ? state.apiConfig.credential : '');
-      } else if (p === 'finnhub') {
-        lblEl.textContent = 'Finnhub API Key (US Stocks)';
-        credEl.type = 'password';
-        credEl.placeholder = 'Paste API key from finnhub.io...';
-        credEl.value = isValidWorkerEndpoint(state.apiConfig.credential) ? '' : (state.apiConfig.credential || '');
+      if (p === 'bazaarbell-nse') {
+        if (credWrap) credWrap.classList.add('hidden');
+        if (connectBtn) connectBtn.textContent = 'Sync Live NSE';
       } else {
-        lblEl.textContent = 'Twelve Data API Key (NSE + US)';
-        credEl.type = 'password';
-        credEl.placeholder = 'Paste API key from twelvedata.com...';
-        credEl.value = isValidWorkerEndpoint(state.apiConfig.credential) ? '' : (state.apiConfig.credential || '');
+        if (credWrap) credWrap.classList.remove('hidden');
+        if (connectBtn) connectBtn.textContent = 'Connect & Poll';
+        if (p === 'worker') {
+          lblEl.textContent = 'Custom Proxy HTTPS URL';
+          credEl.type = 'url';
+          credEl.placeholder = 'https://your-proxy.example.com/quotes';
+          credEl.value = state.apiConfig.workerUrl || (isValidWorkerEndpoint(state.apiConfig.credential) ? state.apiConfig.credential : '');
+        } else if (p === 'finnhub') {
+          lblEl.textContent = 'Finnhub API Key (US Stocks)';
+          credEl.type = 'password';
+          credEl.placeholder = 'Paste API key from finnhub.io...';
+          credEl.value = isValidWorkerEndpoint(state.apiConfig.credential) ? '' : (state.apiConfig.credential || '');
+        } else {
+          lblEl.textContent = 'Twelve Data API Key (NSE + US)';
+          credEl.type = 'password';
+          credEl.placeholder = 'Paste API key from twelvedata.com...';
+          credEl.value = isValidWorkerEndpoint(state.apiConfig.credential) ? '' : (state.apiConfig.credential || '');
+        }
+        state.apiConfig.credential = credEl.value.trim();
       }
-      state.apiConfig.credential = credEl.value.trim();
     }
 
     // =========================================================================
     // 7. EVENT LISTENERS & INIT
     // =========================================================================
     function initListeners() {
-      document.getElementById('btn-toggle-sim').addEventListener('click', () => {
-        setSimRunning(!state.simRunning);
-      });
-
-      document.getElementById('sim-speed').addEventListener('change', (e) => {
-        state.simIntervalMs = Number(e.target.value) || 2000;
-        if (state.simRunning) setSimRunning(true);
-      });
-
-      document.getElementById('btn-reset-data').addEventListener('click', () => {
-        setSimRunning(false);
-        stopApiPolling(true);
+      document.getElementById('btn-reset-data').addEventListener('click', async () => {
+        setDemoSim(false);
         state.assets = cloneAssets();
-        document.getElementById('clock-display').textContent = 'IST • Plain-language Indian & Global Market Pulse';
         renderAll();
-        showToast('Reset to verified Dec 24, 2026 closing bell prices.', 'info');
+        if (state.apiConfig.provider === 'bazaarbell-nse' || (state.apiConfig.credential || '').trim()) {
+          await pollLiveProviderOnce();
+          showToast('Refreshed live NSE market data.', 'info');
+        } else {
+          showToast('Reset to verified Dec 24, 2026 closing bell prices.', 'info');
+        }
       });
 
       document.getElementById('btn-toggle-ads').addEventListener('click', () => {
@@ -2755,97 +2747,45 @@
         state.apiConfig.provider = e.target.value;
         syncApiPanelInputs();
         persistApiConfig();
-      });
-
-      document.getElementById('panel-api-interval').addEventListener('change', (e) => {
-        state.apiConfig.intervalMs = Number(e.target.value) || 30000;
-        persistApiConfig();
-        if (state.apiActive) {
-          if (state.apiTimer) clearInterval(state.apiTimer);
-          state.apiTimer = setInterval(pollLiveProviderOnce, state.apiConfig.intervalMs);
+        if (state.apiConfig.provider === 'bazaarbell-nse') {
+          setDemoSim(false);
+          pollLiveProviderOnce();
         }
       });
 
       document.getElementById('btn-panel-api-connect').addEventListener('click', async () => {
+        setDemoSim(false);
         state.apiConfig.provider = document.getElementById('panel-api-provider').value;
         state.apiConfig.credential = document.getElementById('panel-api-credential').value.trim();
-        state.apiConfig.intervalMs = Number(document.getElementById('panel-api-interval').value) || 30000;
         persistApiConfig();
-        updateApiPanelUI('snapshot', 'Connecting to live market data feed...');
+        updateApiPanelUI('snapshot', 'Syncing live NSE market quotes...');
         const res = await pollLiveProviderOnce();
         if (res.ok) {
-          if (state.apiTimer) clearInterval(state.apiTimer);
-          state.apiActive = true;
-          state.apiTimer = setInterval(pollLiveProviderOnce, state.apiConfig.intervalMs);
-          showToast(`Live market API connected (${res.count} tickers polling).`, 'info');
+          showToast(`Live market feed synced (${res.count} tickers).`, 'info');
         }
       });
 
-      document.getElementById('btn-panel-api-once').addEventListener('click', async () => {
-        state.apiConfig.provider = document.getElementById('panel-api-provider').value;
-        state.apiConfig.credential = document.getElementById('panel-api-credential').value.trim();
-        persistApiConfig();
-        updateApiPanelUI('snapshot', 'Fetching latest quotes...');
-        await pollLiveProviderOnce();
+      document.getElementById('btn-panel-api-demo').addEventListener('click', async () => {
+        if (!state.demoSimActive) {
+          setDemoSim(true);
+          showToast('Off-hours 1s demo ticks enabled.', 'info');
+        } else {
+          setDemoSim(false);
+          await pollLiveProviderOnce();
+          showToast('Resumed Live NSE API feed.', 'info');
+        }
       });
 
-      document.getElementById('btn-panel-api-disconnect').addEventListener('click', () => {
-        stopApiPolling(true);
-        showToast('Live API polling stopped.', 'info');
-      });
-
-      // Top-bar Live API button scrolls straight to the installed panel and highlights it
+      // Top-bar Live NSE API button scrolls straight to the API panel and highlights it
       document.getElementById('btn-open-api').addEventListener('click', () => {
         const panel = document.getElementById('live-api-panel');
         if (panel) {
           panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
           panel.classList.add('ring-2', 'ring-[#D99B26]');
           setTimeout(() => panel.classList.remove('ring-2', 'ring-[#D99B26]'), 1600);
-          document.getElementById('panel-api-credential').focus();
-        }
-      });
-
-      // Deploy & Ads Native <dialog>
-      const deployDialog = document.getElementById('deploy-modal');
-      const openDeploy = () => {
-        if (typeof deployDialog.showModal === 'function') {
-          if (!deployDialog.open) deployDialog.showModal();
-        } else {
-          deployDialog.setAttribute('open', '');
-        }
-      };
-      document.getElementById('btn-open-deploy').addEventListener('click', openDeploy);
-      document.querySelectorAll('[data-open-ad-guide]').forEach(btn => {
-        btn.addEventListener('click', openDeploy);
-      });
-      // Fallback light-dismiss for browsers without closedby="any"
-      deployDialog.addEventListener('click', (e) => {
-        if (e.target === deployDialog) {
-          deployDialog.close();
-        }
-      });
-
-      document.getElementById('btn-copy-worker').addEventListener('click', () => {
-        const text = document.getElementById('worker-code').textContent;
-        const done = () => showToast('Worker proxy code copied to clipboard!', 'info');
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done).catch(() => {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            ta.remove();
-            done();
-          });
-        } else {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          ta.remove();
-          done();
+          if (state.apiConfig.provider !== 'bazaarbell-nse') {
+            document.getElementById('panel-api-credential').focus();
+          }
         }
       });
     }
@@ -2854,6 +2794,10 @@
       populateDropdowns();
       initListeners();
       renderAll();
+      startFixedOneSecondLoop();
+      if (state.apiConfig.provider === 'bazaarbell-nse' || (state.apiConfig.credential || '').trim()) {
+        pollLiveProviderOnce();
+      }
     });
   </script>
 </body>

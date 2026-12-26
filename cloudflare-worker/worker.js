@@ -1,11 +1,9 @@
 /**
  * BazaarBell Live Market Data Proxy (Cloudflare Worker - Free Tier: 100,000 req/day)
- * Keeps your Twelve Data and Finnhub API keys private on Cloudflare's edge
- * and returns clean, CORS-enabled JSON quotes for BazaarBell Live.
- *
- * Configure secrets via Wrangler or Cloudflare Dashboard -> Worker -> Settings -> Variables:
- *   wrangler secret put TWELVEDATA_KEY   # Primary: NSE + US stocks
- *   wrangler secret put FINNHUB_KEY      # Optional/Fallback: US stocks
+ * Supports:
+ *   1. Twelve Data (env.TWELVEDATA_KEY) for NSE + US quotes
+ *   2. Finnhub (env.FINNHUB_KEY) for US quotes
+ *   3. Built-in Exchange Feed fallback (Yahoo Finance v8 chart) when no API key is configured
  */
 
 const DEFAULT_SYMBOLS = [
@@ -30,7 +28,7 @@ function jsonResponse(body, status = 200, extraHeaders = {}) {
       "Access-Control-Allow-Headers": "Content-Type",
       "Content-Type": "application/json; charset=utf-8",
       "X-Content-Type-Options": "nosniff",
-      "Cache-Control": "public, max-age=10",
+      "Cache-Control": "public, max-age=5",
       ...extraHeaders
     }
   });
@@ -68,13 +66,9 @@ async function fetchTwelveDataQuotes(symbols, apiKey) {
     batches.map(async (batch) => {
       const tdUrl = `https://api.twelvedata.com/quote?symbol=${encodeURIComponent(batch.join(","))}&apikey=${encodeURIComponent(apiKey)}`;
       const res = await fetch(tdUrl);
-      if (!res.ok) {
-        throw new Error(`Twelve Data HTTP ${res.status}`);
-      }
+      if (!res.ok) throw new Error(`Twelve Data HTTP ${res.status}`);
       const raw = await res.json();
-      if (raw && raw.status === "error") {
-        throw new Error(raw.message || "Twelve Data API error");
-      }
+      if (raw && raw.status === "error") throw new Error(raw.message || "Twelve Data API error");
       return raw;
     })
   );
@@ -117,9 +111,7 @@ async function fetchFinnhubQuotes(usSymbols, apiKey) {
       const res = await fetch(
         `https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(sym)}&token=${encodeURIComponent(apiKey)}`
       );
-      if (!res.ok) {
-        throw new Error(`Finnhub ${sym} HTTP ${res.status}`);
-      }
+      if (!res.ok) throw new Error(`Finnhub ${sym} HTTP ${res.status}`);
       const d = await res.json();
       if (d && typeof d.c === "number" && d.c > 0) {
         return {
@@ -140,6 +132,43 @@ async function fetchFinnhubQuotes(usSymbols, apiKey) {
     else if (r.status === "rejected") warnings.push(r.reason instanceof Error ? r.reason.message : String(r.reason));
   }
 
+  return { quotes, warnings };
+}
+
+async function fetchYahooFallbackQuotes(symbols) {
+  const quotes = [];
+  const warnings = [];
+  const results = await Promise.allSettled(
+    symbols.map(async (sym) => {
+      const isNse = sym.endsWith(":NSE") || sym.endsWith(".NS");
+      const bare = sym.replace(/:NSE$/i, "").replace(/\.NS$/i, "");
+      const yahooSym = isNse ? `${bare}.NS` : sym;
+      const res = await fetch(
+        `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSym)}?interval=15m&range=1d`,
+        { headers: { "User-Agent": "Mozilla/5.0 (compatible; BazaarBell/1.1)" } }
+      );
+      if (!res.ok) throw new Error(`Exchange feed ${sym} HTTP ${res.status}`);
+      const raw = await res.json();
+      const meta = raw?.chart?.result?.[0]?.meta;
+      const q = raw?.chart?.result?.[0]?.indicators?.quote?.[0] || {};
+      if (!meta || typeof meta.regularMarketPrice !== "number") return null;
+      const firstOpen = Array.isArray(q.open) ? q.open.find((v) => typeof v === "number") : null;
+      return {
+        symbol: isNse ? `${bare}:NSE` : sym,
+        price: Number(meta.regularMarketPrice.toFixed(2)),
+        prevClose: Number((meta.chartPreviousClose ?? meta.previousClose ?? meta.regularMarketPrice).toFixed(2)),
+        high: Number((meta.regularMarketDayHigh ?? meta.regularMarketPrice).toFixed(2)),
+        low: Number((meta.regularMarketDayLow ?? meta.regularMarketPrice).toFixed(2)),
+        open: Number((firstOpen ?? meta.chartPreviousClose ?? meta.regularMarketPrice).toFixed(2)),
+        volume: Number(meta.regularMarketVolume || 0)
+      };
+    })
+  );
+
+  for (const r of results) {
+    if (r.status === "fulfilled" && r.value) quotes.push(r.value);
+    else if (r.status === "rejected") warnings.push(r.reason instanceof Error ? r.reason.message : String(r.reason));
+  }
   return { quotes, warnings };
 }
 
@@ -169,20 +198,12 @@ export default {
           service: "bazaarbell-live-api",
           providers: {
             twelvedata: Boolean(env.TWELVEDATA_KEY),
-            finnhub: Boolean(env.FINNHUB_KEY)
+            finnhub: Boolean(env.FINNHUB_KEY),
+            nseFallback: true
           },
           timestamp: new Date().toISOString()
         },
         200,
-        { "Cache-Control": "no-store" }
-      );
-    }
-
-    if (!env.TWELVEDATA_KEY && !env.FINNHUB_KEY) {
-      console.error(JSON.stringify({ message: "missing provider secrets", path: url.pathname }));
-      return jsonResponse(
-        { error: "Configure TWELVEDATA_KEY or FINNHUB_KEY in Cloudflare Worker secrets." },
-        500,
         { "Cache-Control": "no-store" }
       );
     }
@@ -199,7 +220,6 @@ export default {
       warnings.push(...td.warnings);
     }
 
-    // Fallback or supplement missing US tickers with Finnhub if configured
     if (env.FINNHUB_KEY) {
       const missingUs = symbols.filter((s) => !s.includes(":") && !quotesMap.has(s));
       if (missingUs.length > 0) {
@@ -208,6 +228,14 @@ export default {
         for (const q of fh.quotes) quotesMap.set(q.symbol, q);
         warnings.push(...fh.warnings);
       }
+    }
+
+    const missingAll = symbols.filter((s) => !quotesMap.has(s));
+    if (missingAll.length > 0) {
+      const yf = await fetchYahooFallbackQuotes(missingAll);
+      if (yf.quotes.length > 0) usedProviders.push("nse-exchange-feed");
+      for (const q of yf.quotes) quotesMap.set(q.symbol, q);
+      warnings.push(...yf.warnings);
     }
 
     const quotes = Array.from(quotesMap.values());
@@ -230,7 +258,7 @@ export default {
     }
 
     return jsonResponse({
-      provider: usedProviders.join("+") || (env.TWELVEDATA_KEY ? "twelvedata" : "finnhub"),
+      provider: usedProviders.join("+") || "nse-exchange-feed",
       quotes,
       ...(warnings.length ? { warnings } : {})
     });
