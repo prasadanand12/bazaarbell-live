@@ -1,0 +1,20 @@
+{
+  // Cloudflare Wrangler configuration for BazaarBell Live Market Data API Proxy
+  "name": "bazaarbell-live-api",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-26",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05
+    },
+    "issues": {
+      "enabled": true
+    }
+  }
+}
