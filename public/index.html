@@ -146,6 +146,36 @@
             </div>
           </div>
 
+          <!-- Chart Duration & Time Interval Toolbar -->
+          <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#EFECE4]">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex items-center gap-1 bg-[#F7F5F0] p-1 rounded-xl border border-[#E4DFD3]" role="group" aria-label="Chart duration">
+                <button type="button" data-chart-range="1D" aria-pressed="true" class="main-range-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition bg-[#0F1D2F] text-[#F7F5F0]">1D</button>
+                <button type="button" data-chart-range="5D" aria-pressed="false" class="main-range-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]">5D</button>
+                <button type="button" data-chart-range="1M" aria-pressed="false" class="main-range-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]">1M</button>
+                <button type="button" data-chart-range="6M" aria-pressed="false" class="main-range-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]">6M</button>
+                <button type="button" data-chart-range="1Y" aria-pressed="false" class="main-range-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]">1Y</button>
+                <button type="button" data-chart-range="5Y" aria-pressed="false" class="main-range-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]">5Y</button>
+              </div>
+              <div class="inline-flex items-center gap-1.5">
+                <label for="main-chart-interval" class="text-[10px] font-extrabold uppercase tracking-wider text-[#0F1D2F]/55">Interval</label>
+                <select id="main-chart-interval" aria-label="Chart candle interval" class="bg-[#F7F5F0] border border-[#E4DFD3] rounded-lg px-2 py-1 min-h-[28px] text-[11px] font-bold text-[#0F1D2F] focus:outline-none focus:border-[#D99B26] cursor-pointer">
+                  <option value="auto" selected>Auto (5m)</option>
+                  <option value="1m">1 min</option>
+                  <option value="5m">5 min</option>
+                  <option value="15m">15 min</option>
+                  <option value="30m">30 min</option>
+                  <option value="1h">1 hour</option>
+                  <option value="1d">1 day</option>
+                  <option value="1wk">1 week</option>
+                </select>
+              </div>
+            </div>
+            <div id="main-chart-range-pill" class="text-[11px] font-bold tabular-nums px-2.5 py-1 rounded-lg bg-[#FAF8F4] border border-[#EFECE4] text-[#0F1D2F]/80">
+              1D • 5m Live
+            </div>
+          </div>
+
           <!-- Price Action Indicators Toolbar -->
           <div class="mb-3 p-2.5 rounded-xl bg-[#FAF8F4] border border-[#EFECE4] space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -949,10 +979,151 @@
       apiConfig: loadInitialApiConfig(),
       apiActive: true,
       chart: null,
+      chartRange: '1D',
+      chartInterval: 'auto',
       inlineSelections: { breakout: null, breakoutSide: null, sr: null, screener: null },
       inlineCharts: { breakout: null, sr: null, screener: null },
+      inlineTimeframes: {
+        breakout: { range: '1D', interval: 'auto' },
+        sr: { range: '1D', interval: 'auto' },
+        screener: { range: '1D', interval: 'auto' }
+      },
+      timeframeCache: {},
+      timeframeInflight: {},
+      timeframeErrors: {},
       renderedLists: { bull: '', bear: '' }
     };
+
+    const RANGE_INTERVAL_CFG = {
+      '1D': { def: '5m', allowed: ['1m', '5m', '15m', '30m', '1h'], ttlMs: 15000 },
+      '5D': { def: '15m', allowed: ['5m', '15m', '30m', '1h'], ttlMs: 45000 },
+      '1M': { def: '1h', allowed: ['15m', '30m', '1h', '1d'], ttlMs: 90000 },
+      '6M': { def: '1d', allowed: ['1h', '1d', '1wk'], ttlMs: 180000 },
+      '1Y': { def: '1d', allowed: ['1d', '1wk'], ttlMs: 180000 },
+      '5Y': { def: '1wk', allowed: ['1d', '1wk'], ttlMs: 300000 }
+    };
+    const CHART_DURATION_LIST = ['1D', '5D', '1M', '6M', '1Y', '5Y'];
+    const CHART_INTERVAL_OPTIONS = [
+      { value: 'auto', label: 'Auto' },
+      { value: '1m', label: '1 min' },
+      { value: '5m', label: '5 min' },
+      { value: '15m', label: '15 min' },
+      { value: '30m', label: '30 min' },
+      { value: '1h', label: '1 hour' },
+      { value: '1d', label: '1 day' },
+      { value: '1wk', label: '1 week' }
+    ];
+
+    function resolveIntervalForRange(rangeKey, rawInterval) {
+      const cfg = RANGE_INTERVAL_CFG[rangeKey] || RANGE_INTERVAL_CFG['1D'];
+      if (!rawInterval || rawInterval === 'auto') return cfg.def;
+      return cfg.allowed.includes(rawInterval) ? rawInterval : cfg.def;
+    }
+
+    function pickRangeForInterval(currentRange, rawInterval) {
+      if (!rawInterval || rawInterval === 'auto') return currentRange;
+      const curCfg = RANGE_INTERVAL_CFG[currentRange] || RANGE_INTERVAL_CFG['1D'];
+      if (curCfg.allowed.includes(rawInterval)) return currentRange;
+      if (rawInterval === '1m') return '1D';
+      if (rawInterval === '5m') return '5D';
+      if (rawInterval === '15m' || rawInterval === '30m') return '1M';
+      if (rawInterval === '1h') return '6M';
+      return '1Y';
+    }
+
+    function fetchChartTimeframe(symbol, rangeKey, rawInterval, targetSlot) {
+      const resolvedInt = resolveIntervalForRange(rangeKey, rawInterval);
+      const cacheKey = `${symbol}|${rangeKey}|${resolvedInt}`;
+      const cfg = RANGE_INTERVAL_CFG[rangeKey] || RANGE_INTERVAL_CFG['1D'];
+      const cached = state.timeframeCache[cacheKey];
+      if (cached && Date.now() - cached.fetchedAt < cfg.ttlMs) {
+        return Promise.resolve(cached);
+      }
+      if (state.timeframeInflight[cacheKey]) {
+        return state.timeframeInflight[cacheKey];
+      }
+      const p = fetch(`/api/chart?symbol=${encodeURIComponent(symbol)}&range=${encodeURIComponent(rangeKey)}&interval=${encodeURIComponent(resolvedInt)}`)
+        .then(r => (r.ok ? r.json() : null))
+        .then(payload => {
+          if (payload && Array.isArray(payload.history) && payload.history.length >= 2) {
+            delete state.timeframeErrors[cacheKey];
+            state.timeframeCache[cacheKey] = {
+              labels: payload.labels,
+              history: payload.history,
+              basePrice: Number(payload.basePrice),
+              periodHigh: Number(payload.periodHigh),
+              periodLow: Number(payload.periodLow),
+              volume: Number(payload.volume || 0),
+              range: payload.range || rangeKey,
+              interval: payload.interval || resolvedInt,
+              fetchedAt: Date.now()
+            };
+          } else {
+            state.timeframeErrors[cacheKey] = Date.now();
+          }
+          return state.timeframeCache[cacheKey] || null;
+        })
+        .catch(() => {
+          state.timeframeErrors[cacheKey] = Date.now();
+          return null;
+        })
+        .finally(() => {
+          delete state.timeframeInflight[cacheKey];
+          if (targetSlot === 'main') {
+            if (state.selectedSymbol === symbol && state.chartRange === rangeKey) {
+              renderChart(false);
+            }
+          } else if (targetSlot && state.inlineSelections[targetSlot] === symbol) {
+            renderInlineChartCanvas(targetSlot, symbol, false);
+          }
+        });
+      state.timeframeInflight[cacheKey] = p;
+      return p;
+    }
+
+    function getChartSeriesView(a, rangeKey, rawInterval, targetSlot) {
+      const resolvedInt = resolveIntervalForRange(rangeKey, rawInterval);
+      const cacheKey = `${a.symbol}|${rangeKey}|${resolvedInt}`;
+      const cfg = RANGE_INTERVAL_CFG[rangeKey] || RANGE_INTERVAL_CFG['1D'];
+      const cached = state.timeframeCache[cacheKey];
+      const isStale = !cached || (Date.now() - cached.fetchedAt >= cfg.ttlMs);
+      const lastErrAt = state.timeframeErrors[cacheKey] || 0;
+      const inCooldown = lastErrAt > 0 && Date.now() - lastErrAt < 10000;
+
+      if (isStale && !inCooldown) {
+        fetchChartTimeframe(a.symbol, rangeKey, rawInterval, targetSlot);
+      }
+
+      if (cached && Array.isArray(cached.history) && cached.history.length >= 2) {
+        const labels = [...cached.labels];
+        const history = [...cached.history];
+        if (history.length > 0 && typeof a.price === 'number' && a.price > 0) {
+          history[history.length - 1] = a.price;
+        }
+        const basePrice = (rangeKey === '1D') ? a.prevClose : (cached.basePrice || history[0] || a.prevClose);
+        return {
+          labels,
+          history,
+          basePrice,
+          periodHigh: Math.max(cached.periodHigh || a.high, a.price),
+          periodLow: Math.min(cached.periodLow || a.low, a.price),
+          range: rangeKey,
+          interval: cached.interval || resolvedInt,
+          isLoading: false
+        };
+      }
+
+      return {
+        labels: a.labels,
+        history: a.history,
+        basePrice: a.prevClose,
+        periodHigh: a.high,
+        periodLow: a.low,
+        range: rangeKey,
+        interval: resolvedInt,
+        isLoading: Boolean(state.timeframeInflight[cacheKey])
+      };
+    }
 
     // =========================================================================
     // 3. TECHNICAL INDICATORS & FORMATTING HELPERS
@@ -1309,9 +1480,21 @@
       const rsiArr = calcRSI(a.history, 14);
       const latestRsi = rsiArr.length ? rsiArr[rsiArr.length - 1] : 50;
       const symEsc = escapeHtml(a.symbol);
+      const tf = state.inlineTimeframes[slot] || { range: '1D', interval: 'auto' };
+      const curRange = tf.range || '1D';
+      const curInt = tf.interval || 'auto';
+      const cfg = RANGE_INTERVAL_CFG[curRange] || RANGE_INTERVAL_CFG['1D'];
+      const rangeButtons = CHART_DURATION_LIST.map(r => {
+        const active = r === curRange;
+        return `<button type="button" data-inline-range="${r}" data-inline-slot="${slot}" aria-pressed="${active}" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold transition ${active ? 'bg-[#0F1D2F] text-[#F7F5F0]' : 'text-[#0F1D2F]/70 hover:text-[#0F1D2F]'}">${r}</button>`;
+      }).join('');
+      const intOpts = CHART_INTERVAL_OPTIONS.map(o => {
+        const label = o.value === 'auto' ? `Auto (${cfg.def})` : o.label;
+        return `<option value="${o.value}" ${o.value === curInt ? 'selected' : ''}>${label}</option>`;
+      }).join('');
       return `
         <div data-inline-card="${slot}" class="rounded-xl bg-[#FAF8F4] border border-[#D99B26]/50 p-3 sm:p-4 shadow-inner">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <div class="flex items-center gap-2 flex-wrap min-w-0">
               <span class="px-2 py-0.5 rounded bg-[#0F1D2F] text-[#D99B26] text-[10px] font-extrabold uppercase tracking-wider">Live Chart</span>
               <span class="text-sm font-extrabold text-[#0F1D2F]">${symEsc}</span>
@@ -1325,8 +1508,20 @@
             </div>
           </div>
 
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <div class="inline-flex items-center gap-0.5 bg-white p-0.5 rounded-lg border border-[#E4DFD3]" role="group" aria-label="${symEsc} inline chart duration">
+                ${rangeButtons}
+              </div>
+              <select data-inline-interval="${slot}" aria-label="${symEsc} candle interval" class="bg-white border border-[#E4DFD3] rounded-lg px-1.5 py-0.5 text-[10px] font-bold text-[#0F1D2F] focus:outline-none focus:border-[#D99B26] cursor-pointer">
+                ${intOpts}
+              </select>
+            </div>
+            <span data-inline-range-stat="${slot}" class="text-[10px] font-bold tabular-nums text-[#0F1D2F]/75">${curRange} • ${resolveIntervalForRange(curRange, curInt)}</span>
+          </div>
+
           <div class="relative h-48 sm:h-52 w-full bg-white rounded-lg border border-[#EFECE4] p-2">
-            <canvas id="inline-canvas-${slot}" role="img" aria-label="${symEsc} intraday price chart"></canvas>
+            <canvas id="inline-canvas-${slot}" role="img" aria-label="${symEsc} price chart"></canvas>
           </div>
 
           <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 mt-2.5 text-[11px] tabular-nums">
@@ -1372,6 +1567,22 @@
       return `<div data-inline-chart-box="${slot}" class="p-3 bg-[#FAF8F4] border-b border-[#E4DFD3]">${inner}</div>`;
     }
 
+    function syncInlineTimeframeControls(slot) {
+      const tf = state.inlineTimeframes[slot] || { range: '1D', interval: 'auto' };
+      const cfg = RANGE_INTERVAL_CFG[tf.range] || RANGE_INTERVAL_CFG['1D'];
+      document.querySelectorAll(`[data-inline-slot="${slot}"][data-inline-range]`).forEach(btn => {
+        const active = btn.getAttribute('data-inline-range') === tf.range;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.className = `px-2 py-0.5 rounded-md text-[10px] font-extrabold transition ${active ? 'bg-[#0F1D2F] text-[#F7F5F0]' : 'text-[#0F1D2F]/70 hover:text-[#0F1D2F]'}`;
+      });
+      const sel = document.querySelector(`[data-inline-interval="${slot}"]`);
+      if (sel) {
+        const autoOpt = sel.querySelector('option[value="auto"]');
+        if (autoOpt) autoOpt.textContent = `Auto (${cfg.def})`;
+        if (sel.value !== tf.interval) sel.value = tf.interval;
+      }
+    }
+
     function bindInlineChartControls(rootEl) {
       if (!rootEl) return;
       rootEl.querySelectorAll('[data-close-inline]').forEach(btn => {
@@ -1385,6 +1596,35 @@
           e.stopPropagation();
           const sym = btn.getAttribute('data-focus-main');
           selectAssetSymbol(sym, { source: 'indices', scrollToMain: true });
+        });
+      });
+      rootEl.querySelectorAll('[data-inline-range]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const slot = btn.getAttribute('data-inline-slot');
+          const nextRange = btn.getAttribute('data-inline-range');
+          if (!state.inlineTimeframes[slot]) state.inlineTimeframes[slot] = { range: '1D', interval: 'auto' };
+          const curInt = state.inlineTimeframes[slot].interval;
+          const allowed = (RANGE_INTERVAL_CFG[nextRange] || RANGE_INTERVAL_CFG['1D']).allowed;
+          state.inlineTimeframes[slot].range = nextRange;
+          if (curInt !== 'auto' && !allowed.includes(curInt)) {
+            state.inlineTimeframes[slot].interval = 'auto';
+          }
+          syncInlineTimeframeControls(slot);
+          renderInlineChartCanvas(slot, state.inlineSelections[slot], false);
+        });
+      });
+      rootEl.querySelectorAll('[data-inline-interval]').forEach(sel => {
+        sel.addEventListener('click', (e) => e.stopPropagation());
+        sel.addEventListener('change', (e) => {
+          e.stopPropagation();
+          const slot = sel.getAttribute('data-inline-interval');
+          const nextInt = sel.value;
+          if (!state.inlineTimeframes[slot]) state.inlineTimeframes[slot] = { range: '1D', interval: 'auto' };
+          state.inlineTimeframes[slot].interval = nextInt;
+          state.inlineTimeframes[slot].range = pickRangeForInterval(state.inlineTimeframes[slot].range, nextInt);
+          syncInlineTimeframeControls(slot);
+          renderInlineChartCanvas(slot, state.inlineSelections[slot], false);
         });
       });
     }
@@ -1403,8 +1643,14 @@
       const ch = fmtChange(a);
       const isIdx = a.market === 'INDEX';
       const lv = calcPivotLevels(a);
-      const rsiArr = calcRSI(a.history, 14);
+      const tf = state.inlineTimeframes[slot] || { range: '1D', interval: 'auto' };
+      const series = getChartSeriesView(a, tf.range, tf.interval, slot);
+      const rsiArr = calcRSI(series.history, 14);
       const latestRsi = rsiArr.length ? rsiArr[rsiArr.length - 1] : 50;
+      const baseRef = series.basePrice || a.prevClose;
+      const rangeDiff = a.price - baseRef;
+      const rangePct = baseRef > 0 ? (rangeDiff / baseRef) * 100 : 0;
+      const isPeriodUp = rangeDiff >= 0;
 
       const card = document.querySelector(`[data-inline-card="${slot}"]`);
       if (card) {
@@ -1415,6 +1661,7 @@
         const r1El = card.querySelector(`[data-inline-r1="${slot}"]`);
         const rsiEl = card.querySelector(`[data-inline-rsi="${slot}"]`);
         const volEl = card.querySelector(`[data-inline-vol="${slot}"]`);
+        const rangeStatEl = card.querySelector(`[data-inline-range-stat="${slot}"]`);
         if (pEl) pEl.textContent = fmtPrice(a.price, a.currency, isIdx);
         if (pctEl) {
           pctEl.textContent = ch.pctText;
@@ -1425,35 +1672,47 @@
         if (r1El) r1El.textContent = fmtPrice(lv.r1, a.currency, isIdx);
         if (rsiEl) rsiEl.textContent = latestRsi.toFixed(1);
         if (volEl) volEl.textContent = fmtVolume(a.volume);
+        if (rangeStatEl) {
+          const sign = rangePct >= 0 ? '+' : '';
+          rangeStatEl.textContent = series.isLoading
+            ? `Loading ${series.range} (${series.interval})...`
+            : `${series.range} • ${series.interval} • ${sign}${rangePct.toFixed(2)}%`;
+          rangeStatEl.className = `text-[10px] font-bold tabular-nums ${isPeriodUp ? 'text-[#0E9F6E]' : 'text-[#DC2626]'}`;
+        }
       }
 
       if (typeof window.Chart === 'undefined') return;
-      const stroke = ch.isUp ? '#0E9F6E' : '#DC2626';
-      const fillTop = ch.isUp ? 'rgba(14, 159, 110, 0.20)' : 'rgba(220, 38, 38, 0.16)';
+      const stroke = isPeriodUp ? '#0E9F6E' : '#DC2626';
+      const fillTop = isPeriodUp ? 'rgba(14, 159, 110, 0.20)' : 'rgba(220, 38, 38, 0.16)';
       const ctx = canvas.getContext('2d');
       const gradient = ctx.createLinearGradient(0, 0, 0, 200);
       gradient.addColorStop(0, fillTop);
       gradient.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
-      const lastIdx = a.history.length - 1;
-      const pointRadii = a.history.map((_, i) => (i === lastIdx ? 4 : 0));
-      const prevLine = a.history.map(() => a.prevClose);
-      const r1Line = a.history.map(() => Number(lv.r1.toFixed(2)));
-      const pivotLine = a.history.map(() => Number(lv.pivot.toFixed(2)));
-      const s1Line = a.history.map(() => Number(lv.s1.toFixed(2)));
+      const lastIdx = series.history.length - 1;
+      const pointRadii = series.history.map((_, i) => (i === lastIdx ? 4 : 0));
+      const baseLine = series.history.map(() => Number(baseRef.toFixed(2)));
+      const showSR = series.range === '1D';
+      const r1Line = series.history.map(() => Number(lv.r1.toFixed(2)));
+      const pivotLine = series.history.map(() => Number(lv.pivot.toFixed(2)));
+      const s1Line = series.history.map(() => Number(lv.s1.toFixed(2)));
 
       const existing = state.inlineCharts[slot];
       if (existing && existing.canvas === canvas) {
-        existing.data.labels = a.labels;
+        existing.data.labels = series.labels;
         existing.data.datasets[0].label = a.symbol;
-        existing.data.datasets[0].data = a.history;
+        existing.data.datasets[0].data = series.history;
         existing.data.datasets[0].borderColor = stroke;
         existing.data.datasets[0].backgroundColor = gradient;
         existing.data.datasets[0].pointRadius = pointRadii;
         existing.data.datasets[0].pointBackgroundColor = stroke;
-        existing.data.datasets[1].data = prevLine;
+        existing.data.datasets[1].label = series.range === '1D' ? 'Prev Close' : 'Period Start';
+        existing.data.datasets[1].data = baseLine;
         existing.data.datasets[2].data = r1Line;
+        existing.data.datasets[2].hidden = !showSR;
         existing.data.datasets[3].data = pivotLine;
+        existing.data.datasets[3].hidden = !showSR;
         existing.data.datasets[4].data = s1Line;
+        existing.data.datasets[4].hidden = !showSR;
         existing.options.animation = isTick ? { duration: 280 } : { duration: 200 };
         existing.update();
         return;
@@ -1463,11 +1722,11 @@
       state.inlineCharts[slot] = new Chart(ctx, {
         type: 'line',
         data: {
-          labels: a.labels,
+          labels: series.labels,
           datasets: [
             {
               label: a.symbol,
-              data: a.history,
+              data: series.history,
               borderColor: stroke,
               backgroundColor: gradient,
               borderWidth: 2.2,
@@ -1476,12 +1735,12 @@
               pointBorderColor: '#FFFFFF',
               pointBorderWidth: 1.5,
               fill: true,
-              tension: 0.28
+              tension: 0.25
             },
-            { label: 'Prev Close', data: prevLine, borderColor: 'rgba(15, 29, 47, 0.35)', borderWidth: 1.1, borderDash: [4, 4], pointRadius: 0, fill: false },
-            { label: 'R1 Resist', data: r1Line, borderColor: 'rgba(14, 159, 110, 0.72)', borderWidth: 1.1, borderDash: [4, 4], pointRadius: 0, fill: false },
-            { label: 'Pivot', data: pivotLine, borderColor: 'rgba(217, 155, 38, 0.85)', borderWidth: 1.1, borderDash: [2, 3], pointRadius: 0, fill: false },
-            { label: 'S1 Support', data: s1Line, borderColor: 'rgba(220, 38, 38, 0.72)', borderWidth: 1.1, borderDash: [4, 4], pointRadius: 0, fill: false }
+            { label: series.range === '1D' ? 'Prev Close' : 'Period Start', data: baseLine, borderColor: 'rgba(15, 29, 47, 0.35)', borderWidth: 1.1, borderDash: [4, 4], pointRadius: 0, fill: false },
+            { label: 'R1 Resist', data: r1Line, borderColor: 'rgba(14, 159, 110, 0.72)', borderWidth: 1.1, borderDash: [4, 4], pointRadius: 0, fill: false, hidden: !showSR },
+            { label: 'Pivot', data: pivotLine, borderColor: 'rgba(217, 155, 38, 0.85)', borderWidth: 1.1, borderDash: [2, 3], pointRadius: 0, fill: false, hidden: !showSR },
+            { label: 'S1 Support', data: s1Line, borderColor: 'rgba(220, 38, 38, 0.72)', borderWidth: 1.1, borderDash: [4, 4], pointRadius: 0, fill: false, hidden: !showSR }
           ]
         },
         options: {
@@ -1868,14 +2127,52 @@
       }
     }
 
+    function syncMainTimeframeControls() {
+      const cfg = RANGE_INTERVAL_CFG[state.chartRange] || RANGE_INTERVAL_CFG['1D'];
+      document.querySelectorAll('.main-range-btn').forEach(btn => {
+        const active = btn.getAttribute('data-chart-range') === state.chartRange;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.className = active
+          ? 'main-range-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition bg-[#0F1D2F] text-[#F7F5F0]'
+          : 'main-range-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]';
+      });
+      const sel = document.getElementById('main-chart-interval');
+      if (sel) {
+        const autoOpt = sel.querySelector('option[value="auto"]');
+        if (autoOpt) autoOpt.textContent = `Auto (${cfg.def})`;
+        if (sel.value !== state.chartInterval) sel.value = state.chartInterval;
+      }
+    }
+
     function renderChart(isTick) {
       const a = getAsset(state.selectedSymbol);
       const ch = fmtChange(a);
-      const stroke = ch.isUp ? '#0E9F6E' : '#DC2626';
-      const fillTop = ch.isUp ? 'rgba(14, 159, 110, 0.22)' : 'rgba(220, 38, 38, 0.18)';
-
       const isIdx = a.market === 'INDEX';
       const lv = calcPivotLevels(a);
+      const series = getChartSeriesView(a, state.chartRange, state.chartInterval, 'main');
+      const chartLabels = series.labels;
+      const chartHistory = series.history;
+      const baseRef = series.basePrice || a.prevClose;
+      const rangeDiff = a.price - baseRef;
+      const rangePct = baseRef > 0 ? (rangeDiff / baseRef) * 100 : 0;
+      const isPeriodUp = rangeDiff >= 0;
+      const stroke = isPeriodUp ? '#0E9F6E' : '#DC2626';
+      const fillTop = isPeriodUp ? 'rgba(14, 159, 110, 0.22)' : 'rgba(220, 38, 38, 0.18)';
+
+      const rangePill = document.getElementById('main-chart-range-pill');
+      if (rangePill) {
+        const sign = rangePct >= 0 ? '+' : '';
+        if (series.isLoading) {
+          rangePill.textContent = `Loading ${series.range} (${series.interval})...`;
+          rangePill.className = 'text-[11px] font-bold tabular-nums px-2.5 py-1 rounded-lg bg-[#FAF8F4] border border-[#EFECE4] text-[#0F1D2F]/70';
+        } else {
+          rangePill.textContent = `${series.range} • ${series.interval} • ${sign}${rangePct.toFixed(2)}%`;
+          rangePill.className = `text-[11px] font-bold tabular-nums px-2.5 py-1 rounded-lg border ${
+            isPeriodUp ? 'bg-[#0E9F6E]/10 border-[#0E9F6E]/30 text-[#0E9F6E]' : 'bg-[#DC2626]/10 border-[#DC2626]/30 text-[#DC2626]'
+          }`;
+        }
+      }
+
       const s2El = document.getElementById('detail-s2');
       if (s2El) {
         s2El.textContent = fmtPrice(lv.s2, a.currency, isIdx);
@@ -1886,19 +2183,23 @@
       }
 
       const ind = state.indicators;
+      const showSR = !!ind.sr && series.range === '1D';
       state.chartSROverlay = !!ind.sr;
-      if (!isTick) renderIndicatorToolbar();
+      if (!isTick) {
+        syncMainTimeframeControls();
+        renderIndicatorToolbar();
+      }
 
-      const prevLine = a.history.map(() => a.prevClose);
-      const r1Line = a.history.map(() => Number(lv.r1.toFixed(2)));
-      const pivotLine = a.history.map(() => Number(lv.pivot.toFixed(2)));
-      const s1Line = a.history.map(() => Number(lv.s1.toFixed(2)));
-      const ema9Line = calcEMA(a.history, 9);
-      const sma20Line = calcSMA(a.history, 20);
-      const vwapLine = calcVWAP(a.history, a.volume);
-      const bb = calcBollinger(a.history, 20, 2);
-      const rsiLine = calcRSI(a.history, 14);
-      const lastIdx = a.history.length - 1;
+      const prevLine = chartHistory.map(() => Number(baseRef.toFixed(2)));
+      const r1Line = chartHistory.map(() => Number(lv.r1.toFixed(2)));
+      const pivotLine = chartHistory.map(() => Number(lv.pivot.toFixed(2)));
+      const s1Line = chartHistory.map(() => Number(lv.s1.toFixed(2)));
+      const ema9Line = calcEMA(chartHistory, 9);
+      const sma20Line = calcSMA(chartHistory, 20);
+      const vwapLine = calcVWAP(chartHistory, a.volume);
+      const bb = calcBollinger(chartHistory, 20, 2);
+      const rsiLine = calcRSI(chartHistory, 14);
+      const lastIdx = chartHistory.length - 1;
 
       // Update live indicator readout strip
       const readoutEl = document.getElementById('ind-readout-bar');
@@ -1908,7 +2209,7 @@
         if (ind.sma20 && sma20Line.length) items.push(`<span><strong class="text-[#2563EB]">SMA 20:</strong> ${fmtPrice(sma20Line[lastIdx], a.currency, isIdx)}</span>`);
         if (ind.vwap && vwapLine.length) items.push(`<span><strong class="text-[#7C3AED]">VWAP:</strong> ${fmtPrice(vwapLine[lastIdx], a.currency, isIdx)}</span>`);
         if (ind.bb && bb.upper.length) items.push(`<span><strong class="text-[#475569]">BB(20,2):</strong> ${fmtPrice(bb.lower[lastIdx], a.currency, isIdx)} – ${fmtPrice(bb.upper[lastIdx], a.currency, isIdx)}</span>`);
-        if (ind.sr) items.push(`<span><strong class="text-[#0E9F6E]">R1:</strong> ${fmtPrice(lv.r1, a.currency, isIdx)} <span class="text-[#0F1D2F]/35">|</span> <strong class="text-[#DC2626]">S1:</strong> ${fmtPrice(lv.s1, a.currency, isIdx)}</span>`);
+        if (showSR) items.push(`<span><strong class="text-[#0E9F6E]">R1:</strong> ${fmtPrice(lv.r1, a.currency, isIdx)} <span class="text-[#0F1D2F]/35">|</span> <strong class="text-[#DC2626]">S1:</strong> ${fmtPrice(lv.s1, a.currency, isIdx)}</span>`);
         if (ind.rsi && rsiLine.length) {
           const rv = rsiLine[lastIdx];
           const rLbl = rv >= 70 ? 'Overbought' : rv <= 30 ? 'Oversold' : rv >= 55 ? 'Bullish' : rv <= 45 ? 'Bearish' : 'Neutral';
@@ -1919,7 +2220,7 @@
 
       const mainCanvas = document.getElementById('main-chart');
       if (mainCanvas) {
-        mainCanvas.setAttribute('aria-label', `${a.symbol} intraday price chart. Latest price ${fmtPrice(a.price, a.currency, isIdx)}, change ${ch.text}.`);
+        mainCanvas.setAttribute('aria-label', `${a.symbol} ${series.range} ${series.interval} price chart. Latest price ${fmtPrice(a.price, a.currency, isIdx)}, change ${ch.text}.`);
       }
 
       if (typeof window.Chart === 'undefined') return;
@@ -1928,25 +2229,26 @@
       const gradient = ctx.createLinearGradient(0, 0, 0, 280);
       gradient.addColorStop(0, fillTop);
       gradient.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
-      const pointRadii = a.history.map((_, i) => (i === lastIdx ? 4.5 : 0));
+      const pointRadii = chartHistory.map((_, i) => (i === lastIdx ? 4.5 : 0));
 
       if (state.chart) {
-        state.chart.data.labels = a.labels;
+        state.chart.data.labels = chartLabels;
         state.chart.data.datasets[0].label = a.symbol;
-        state.chart.data.datasets[0].data = a.history;
+        state.chart.data.datasets[0].data = chartHistory;
         state.chart.data.datasets[0].borderColor = stroke;
         state.chart.data.datasets[0].backgroundColor = gradient;
         state.chart.data.datasets[0].pointRadius = pointRadii;
         state.chart.data.datasets[0].pointBackgroundColor = stroke;
         state.chart.data.datasets[0].pointBorderColor = '#FFFFFF';
         state.chart.data.datasets[0].pointBorderWidth = 2;
+        state.chart.data.datasets[1].label = series.range === '1D' ? 'Prev Close' : 'Period Start';
         state.chart.data.datasets[1].data = prevLine;
         state.chart.data.datasets[2].data = r1Line;
-        state.chart.data.datasets[2].hidden = !ind.sr;
+        state.chart.data.datasets[2].hidden = !showSR;
         state.chart.data.datasets[3].data = pivotLine;
-        state.chart.data.datasets[3].hidden = !ind.sr;
+        state.chart.data.datasets[3].hidden = !showSR;
         state.chart.data.datasets[4].data = s1Line;
-        state.chart.data.datasets[4].hidden = !ind.sr;
+        state.chart.data.datasets[4].hidden = !showSR;
         state.chart.data.datasets[5].data = ema9Line;
         state.chart.data.datasets[5].hidden = !ind.ema9;
         state.chart.data.datasets[6].data = sma20Line;
@@ -1959,18 +2261,18 @@
         state.chart.data.datasets[9].hidden = !ind.bb;
         state.chart.options.animation = isTick ? { duration: 360, easing: 'easeOutQuart' } : { duration: 240 };
         state.chart.update();
-        renderRSIChart(a, rsiLine, isTick);
+        renderRSIChart(a, rsiLine, isTick, chartLabels);
         return;
       }
 
       state.chart = new Chart(ctx, {
         type: 'line',
         data: {
-          labels: a.labels,
+          labels: chartLabels,
           datasets: [
             {
               label: a.symbol,
-              data: a.history,
+              data: chartHistory,
               borderColor: stroke,
               backgroundColor: gradient,
               borderWidth: 2.4,
@@ -1980,10 +2282,10 @@
               pointBorderWidth: 2,
               pointHoverRadius: 5,
               fill: true,
-              tension: 0.28
+              tension: 0.25
             },
             {
-              label: 'Prev Close',
+              label: series.range === '1D' ? 'Prev Close' : 'Period Start',
               data: prevLine,
               borderColor: 'rgba(15, 29, 47, 0.35)',
               borderWidth: 1.2,
@@ -1999,7 +2301,7 @@
               borderDash: [4, 4],
               pointRadius: 0,
               fill: false,
-              hidden: !ind.sr
+              hidden: !showSR
             },
             {
               label: 'Pivot (P)',
@@ -2009,7 +2311,7 @@
               borderDash: [2, 3],
               pointRadius: 0,
               fill: false,
-              hidden: !ind.sr
+              hidden: !showSR
             },
             {
               label: 'S1 Support',
@@ -2019,7 +2321,7 @@
               borderDash: [4, 4],
               pointRadius: 0,
               fill: false,
-              hidden: !ind.sr
+              hidden: !showSR
             },
             {
               label: 'EMA 9',
@@ -2106,16 +2408,17 @@
           }
         }
       });
-      renderRSIChart(a, rsiLine, isTick);
+      renderRSIChart(a, rsiLine, isTick, chartLabels);
     }
 
-    function renderRSIChart(a, rsiLine, isTick) {
+    function renderRSIChart(a, rsiLine, isTick, labelsOverride) {
       const wrap = document.getElementById('rsi-chart-wrap');
       if (!wrap) return;
       const show = !!state.indicators.rsi;
       wrap.classList.toggle('hidden', !show);
       if (!show) return;
 
+      const chartLabels = Array.isArray(labelsOverride) ? labelsOverride : a.labels;
       const latest = rsiLine.length ? rsiLine[rsiLine.length - 1] : 50;
       const lbl = latest >= 70 ? 'Overbought' : latest <= 30 ? 'Oversold' : latest >= 55 ? 'Bullish' : latest <= 45 ? 'Bearish' : 'Neutral';
       const badge = document.getElementById('rsi-badge');
@@ -2132,11 +2435,11 @@
       }
       if (typeof window.Chart === 'undefined') return;
 
-      const obLine = a.labels.map(() => 70);
-      const osLine = a.labels.map(() => 30);
+      const obLine = chartLabels.map(() => 70);
+      const osLine = chartLabels.map(() => 30);
 
       if (state.rsiChart) {
-        state.rsiChart.data.labels = a.labels;
+        state.rsiChart.data.labels = chartLabels;
         state.rsiChart.data.datasets[0].data = rsiLine;
         state.rsiChart.data.datasets[1].data = obLine;
         state.rsiChart.data.datasets[2].data = osLine;
@@ -2149,7 +2452,7 @@
       state.rsiChart = new Chart(rCtx, {
         type: 'line',
         data: {
-          labels: a.labels,
+          labels: chartLabels,
           datasets: [
             {
               label: 'RSI (14)',
@@ -2918,6 +3221,7 @@
     function initListeners() {
       document.getElementById('btn-reset-data').addEventListener('click', async () => {
         setDemoSim(false);
+        state.timeframeCache = {};
         state.assets = cloneAssets();
         renderAll();
         await pollLiveProviderOnce();
@@ -2946,6 +3250,30 @@
       document.getElementById('chart-stock-select').addEventListener('change', (e) => {
         selectAssetSymbol(e.target.value, { source: 'dropdown' });
       });
+
+      document.querySelectorAll('.main-range-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextRange = btn.getAttribute('data-chart-range');
+          const allowed = (RANGE_INTERVAL_CFG[nextRange] || RANGE_INTERVAL_CFG['1D']).allowed;
+          state.chartRange = nextRange;
+          if (state.chartInterval !== 'auto' && !allowed.includes(state.chartInterval)) {
+            state.chartInterval = 'auto';
+          }
+          syncMainTimeframeControls();
+          renderChart(false);
+        });
+      });
+
+      const mainIntSel = document.getElementById('main-chart-interval');
+      if (mainIntSel) {
+        mainIntSel.addEventListener('change', (e) => {
+          const nextInt = e.target.value;
+          state.chartInterval = nextInt;
+          state.chartRange = pickRangeForInterval(state.chartRange, nextInt);
+          syncMainTimeframeControls();
+          renderChart(false);
+        });
+      }
 
       document.querySelectorAll('.ind-toggle-btn').forEach(btn => {
         btn.addEventListener('click', () => {
