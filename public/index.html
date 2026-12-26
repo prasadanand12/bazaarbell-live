@@ -100,10 +100,15 @@
           <span id="ads-btn-text">Ads: ON</span>
         </button>
 
-        <button id="btn-open-api" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[30px] rounded-lg text-xs font-semibold bg-[#0F1D2F] text-[#F7F5F0] border border-[#D99B26]/50 hover:bg-[#1a2e47] transition shadow-sm">
-          <i data-lucide="radio" class="w-3.5 h-3.5 text-[#D99B26]" aria-hidden="true"></i>
-          <span>Live NSE API</span>
-        </button>
+        <a href="https://youtube.com/@bazaarbell_official?si=WqgmhOaGh-KP3Mrj" target="_blank" rel="noopener noreferrer" aria-label="BazaarBell Official YouTube channel" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[30px] rounded-lg text-xs font-bold bg-[#DC2626] text-white hover:bg-[#b91c1c] transition shadow-sm">
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current shrink-0" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          <span class="hidden sm:inline">YouTube</span>
+        </a>
+
+        <a href="#official-channels" aria-label="View BazaarBell official Instagram pages" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[30px] rounded-lg text-xs font-bold bg-[#0F1D2F] text-[#F7F5F0] border border-[#D99B26]/50 hover:bg-[#1a2e47] transition shadow-sm">
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-[#D99B26] stroke-current fill-none shrink-0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          <span class="hidden sm:inline">Instagram</span>
+        </a>
       </nav>
     </div>
   </header>
@@ -115,122 +120,12 @@
       <!-- Populated dynamically -->
     </section>
 
-    <!-- AD_SLOT_1: Top Responsive Leaderboard (728x90 Desktop / 320x50 Mobile, Zero-CLS) -->
-    <section class="ad-slot-container" aria-label="Sponsored leaderboard slot">
-      <div class="ad-slot-leaderboard rounded-2xl border border-dashed border-[#D99B26]/50 bg-[#EFECE4]/70 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-[#0F1D2F] text-[#D99B26]">Sponsored • 728×90</span>
-          <div>
-            <div class="text-xs font-extrabold text-[#0F1D2F]">BazaarBell Partner &amp; Market Sponsor Placement</div>
-            <div class="text-[11px] text-[#0F1D2F]/65">Zero-CLS reserved banner container. Toggle <strong>Ads: OFF</strong> in the header anytime for a clean full-screen chart view.</div>
-          </div>
-        </div>
-        <a href="https://youtube.com/@bazaarbell.in" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-[#0F1D2F] text-[#F7F5F0] hover:bg-[#1a2e47] transition">BazaarBell Official</a>
-      </div>
-    </section>
-
-    <!-- Real-Time Bullish & Bearish Breakout Scanners -->
-    <section aria-labelledby="breakouts-heading" class="space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="w-2 h-2 rounded-full bg-[#D99B26] animate-pulse" aria-hidden="true"></span>
-          <h2 id="breakouts-heading" class="text-sm sm:text-base font-extrabold text-[#0F1D2F]">Daily Real-Time Breakout Scanner</h2>
-          <button id="btn-sr-levels" type="button" aria-expanded="true" aria-controls="sr-levels-panel" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#0F1D2F] text-[#D99B26] border border-[#0F1D2F] hover:bg-[#1a2e47] transition cursor-pointer shadow-sm">
-            <i data-lucide="layers" class="w-3 h-3" aria-hidden="true"></i>
-            <span>Live Resistance &amp; Support Levels</span>
-            <span id="sr-toggle-badge" class="px-1.5 py-0.5 rounded bg-[#D99B26]/20 text-[#F7F5F0] text-[9px] uppercase">OPEN</span>
-          </button>
-        </div>
-        <div class="flex items-center gap-1 bg-white p-1 rounded-xl border border-[#E4DFD3]" role="group" aria-label="Breakout scanner market scope">
-          <button type="button" data-breakout-scope="NSE" aria-pressed="true" class="breakout-scope-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition bg-[#0F1D2F] text-[#F7F5F0]">India (NSE)</button>
-          <button type="button" data-breakout-scope="ALL" aria-pressed="false" class="breakout-scope-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]">All Markets</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <!-- Bullish Breakout Stocks Card -->
-        <div class="rounded-2xl bg-white border border-[#0E9F6E]/35 shadow-sm overflow-hidden">
-          <div class="px-4 py-3 bg-[#0E9F6E]/10 border-b border-[#0E9F6E]/20 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-lg bg-[#0E9F6E] text-white flex items-center justify-center" aria-hidden="true">
-                <i data-lucide="trending-up" class="w-4 h-4"></i>
-              </div>
-              <div>
-                <h3 class="text-sm font-extrabold text-[#0F1D2F]">Bullish Breakout Stocks</h3>
-                <p class="text-[11px] text-[#0F1D2F]/65">Trading above Prev Close &amp; pressing Day High resistance</p>
-              </div>
-            </div>
-            <span id="bullish-count" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-[#0E9F6E] text-white tabular-nums">0</span>
-          </div>
-          <div id="bullish-list" class="divide-y divide-[#EFECE4]">
-            <!-- Populated dynamically -->
-          </div>
-        </div>
-
-        <!-- Bearish Breakdown Stocks Card -->
-        <div class="rounded-2xl bg-white border border-[#DC2626]/35 shadow-sm overflow-hidden">
-          <div class="px-4 py-3 bg-[#DC2626]/10 border-b border-[#DC2626]/20 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-lg bg-[#DC2626] text-white flex items-center justify-center" aria-hidden="true">
-                <i data-lucide="trending-down" class="w-4 h-4"></i>
-              </div>
-              <div>
-                <h3 class="text-sm font-extrabold text-[#0F1D2F]">Bearish Breakdown Stocks</h3>
-                <p class="text-[11px] text-[#0F1D2F]/65">Trading below Prev Close &amp; testing Day Low support</p>
-              </div>
-            </div>
-            <span id="bearish-count" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-[#DC2626] text-white tabular-nums">0</span>
-          </div>
-          <div id="bearish-list" class="divide-y divide-[#EFECE4]">
-            <!-- Populated dynamically -->
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive Live Resistance & Support Pivot Matrix -->
-      <div id="sr-levels-panel" class="rounded-2xl bg-white border border-[#D99B26]/40 shadow-sm overflow-hidden">
-        <div class="px-4 py-3 bg-[#0F1D2F] text-[#F7F5F0] flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <i data-lucide="layers" class="w-4 h-4 text-[#D99B26]" aria-hidden="true"></i>
-            <div>
-              <h3 id="sr-levels-title" class="text-xs sm:text-sm font-extrabold tracking-tight">Live Resistance &amp; Support Levels (Standard Intraday Pivots)</h3>
-              <p class="text-[11px] text-[#F7F5F0]/70">Real-time S2 / S1 / Pivot / R1 / R2 computed from live intraday High, Low &amp; Prev Close. Select any ticker to plot on chart.</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#0E9F6E]/20 text-[#6EE7B7] border border-[#0E9F6E]/30">R1 / R2 Resistance</span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#DC2626]/20 text-[#FCA5A5] border border-[#DC2626]/30">S1 / S2 Support</span>
-          </div>
-        </div>
-        <div class="overflow-x-auto scrollbar-thin" role="region" aria-labelledby="sr-levels-title" tabindex="0">
-          <table id="sr-levels-table" class="w-full min-w-[680px] text-left border-collapse text-xs">
-            <caption class="sr-only">Live Resistance and Support Standard Intraday Pivot Levels</caption>
-            <thead>
-              <tr class="border-b border-[#EFECE4] text-[10px] uppercase tracking-wider text-[#0F1D2F]/60 bg-[#FAF8F4]">
-                <th scope="col" class="py-2.5 pl-4 pr-2 font-bold">Ticker</th>
-                <th scope="col" class="py-2.5 px-2 text-right font-bold">Live Price</th>
-                <th scope="col" class="py-2.5 px-2 text-right font-bold text-[#DC2626]">S2</th>
-                <th scope="col" class="py-2.5 px-2 text-right font-bold text-[#DC2626]">S1 (Support)</th>
-                <th scope="col" class="py-2.5 px-2 text-right font-bold text-[#B47D18]">Pivot (P)</th>
-                <th scope="col" class="py-2.5 px-2 text-right font-bold text-[#0E9F6E]">R1 (Resist)</th>
-                <th scope="col" class="py-2.5 px-2 text-right font-bold text-[#0E9F6E]">R2</th>
-                <th scope="col" class="py-2.5 pl-2 pr-4 text-right font-bold">Live Zone</th>
-              </tr>
-            </thead>
-            <tbody id="sr-levels-tbody" class="divide-y divide-[#EFECE4] tabular-nums">
-              <!-- Populated dynamically -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Primary Workspace: Chart, News & Screener + Side Panel -->
+    <!-- Primary Workspace: Chart Right Below Top Selected Stocks + News & Sidebar -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
       <!-- Left 8 Cols -->
       <div class="lg:col-span-8 space-y-5 min-w-0">
-        <!-- Main Chart Card -->
-        <section aria-label="Interactive stock price chart and technical indicators" class="rounded-2xl bg-white border border-[#E4DFD3] p-4 sm:p-5 shadow-sm">
+        <!-- Main Chart Card (Directly below top featured stock cards) -->
+        <section id="main-chart-section" aria-label="Interactive stock price chart and technical indicators" class="rounded-2xl bg-white border border-[#E4DFD3] p-4 sm:p-5 shadow-sm">
           <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
             <div class="min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
@@ -387,130 +282,65 @@
             <!-- Populated dynamically -->
           </div>
         </section>
-
-        <!-- AD_SLOT_2: In-Feed Responsive Native Banner (Zero-CLS) -->
-        <div class="ad-slot-container" aria-label="Sponsored in-feed slot">
-          <div class="ad-slot-infeed rounded-2xl border border-dashed border-[#D99B26]/45 bg-[#EFECE4]/60 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-[#D99B26] text-[#0F1D2F]">Sponsored • In-Feed</span>
-              <div class="text-xs text-[#0F1D2F]/80">
-                <strong class="text-[#0F1D2F]">BazaarBell Partner Placement</strong> — Zero-CLS responsive sponsor banner space.
-              </div>
-            </div>
-            <span class="text-[11px] font-bold text-[#0F1D2F]/60">Ad Space</span>
-          </div>
-        </div>
-
-        <!-- Market Screener & Watchlist Table -->
-        <section aria-labelledby="screener-table-caption" class="rounded-2xl bg-white border border-[#E4DFD3] overflow-hidden shadow-sm">
-          <div class="p-4 border-b border-[#EFECE4] flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-1 bg-[#F7F5F0] p-1 rounded-xl border border-[#E4DFD3]" role="group" aria-label="Filter screener by exchange or watchlist">
-              <button type="button" data-filter="ALL" aria-pressed="true" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold transition bg-[#0F1D2F] text-[#F7F5F0]">All</button>
-              <button type="button" data-filter="NSE" aria-pressed="false" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]">India (NSE)</button>
-              <button type="button" data-filter="NASDAQ" aria-pressed="false" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]">US (NASDAQ)</button>
-              <button type="button" data-filter="WATCHLIST" aria-pressed="false" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]">Watchlist</button>
-            </div>
-
-            <search class="relative flex-1 sm:flex-initial sm:w-56">
-              <label for="search-input" class="sr-only">Search ticker or company name</label>
-              <i data-lucide="search" class="w-3.5 h-3.5 text-[#0F1D2F]/50 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
-              <input id="search-input" type="search" placeholder="Search ticker or name..." class="w-full bg-[#F7F5F0] border border-[#E4DFD3] rounded-lg pl-8 pr-3 py-1.5 text-xs text-[#0F1D2F] placeholder-[#0F1D2F]/45 focus:outline-none focus:border-[#D99B26]" />
-            </search>
-          </div>
-
-          <div class="overflow-x-auto scrollbar-thin" role="region" aria-labelledby="screener-table-caption" tabindex="0">
-            <table id="market-table" class="w-full text-left border-collapse">
-              <caption id="screener-table-caption" class="sr-only">Market Screener and Watchlist Stocks</caption>
-              <thead>
-                <tr class="border-b border-[#EFECE4] text-[11px] uppercase tracking-wider text-[#0F1D2F]/60 bg-[#FAF8F4]">
-                  <th scope="col" class="py-2.5 pl-4 pr-2 w-8"><span class="sr-only">Watchlist</span></th>
-                  <th scope="col" class="py-2.5 px-3 select-none" data-sort="symbol" data-type="string" aria-sort="ascending">
-                    <button type="button" aria-description="Sortable">Symbol <span class="sort-ind" aria-hidden="true"></span></button>
-                  </th>
-                  <th scope="col" class="py-2.5 px-3 text-right select-none" data-sort="price" data-type="number">
-                    <button type="button" aria-description="Sortable" class="ml-auto">Price <span class="sort-ind" aria-hidden="true"></span></button>
-                  </th>
-                  <th scope="col" class="py-2.5 px-3 text-right select-none" data-sort="changePct" data-type="number">
-                    <button type="button" aria-description="Sortable" class="ml-auto">Change <span class="sort-ind" aria-hidden="true"></span></button>
-                  </th>
-                  <th scope="col" class="py-2.5 px-3 text-right hidden sm:table-cell select-none" data-sort="volume" data-type="number">
-                    <button type="button" aria-description="Sortable" class="ml-auto">Volume <span class="sort-ind" aria-hidden="true"></span></button>
-                  </th>
-                  <th scope="col" class="py-2.5 pl-3 pr-4 text-right hidden md:table-cell">P/E</th>
-                </tr>
-              </thead>
-              <tbody id="market-tbody" class="divide-y divide-[#EFECE4] text-sm">
-                <!-- Rows populated dynamically -->
-              </tbody>
-            </table>
-          </div>
-        </section>
       </div>
 
-      <!-- Right 4 Cols: Live Market Data API Panel, Paper Portfolio, Price Alerts, Sidebar Ad & Social Channels -->
-      <aside aria-label="Market tools and channels" class="lg:col-span-4 space-y-5 min-w-0">
-        <!-- Live Market Data API Panel -->
-        <section id="live-api-panel" aria-labelledby="live-api-heading" class="rounded-2xl bg-white border border-[#D99B26]/50 p-4 shadow-sm transition-all">
-          <div class="flex items-center justify-between gap-2 mb-2.5">
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-lg bg-[#0F1D2F] text-[#D99B26] flex items-center justify-center shrink-0" aria-hidden="true">
-                <i data-lucide="radio" class="w-4 h-4"></i>
-              </div>
-              <div>
-                <h2 id="live-api-heading" class="text-sm font-extrabold text-[#0F1D2F] leading-tight">Live NSE Stock Market API</h2>
-                <p class="text-[10px] text-[#0F1D2F]/60">Real-time NSE, SENSEX &amp; NASDAQ feed • Fixed 1s tick</p>
-              </div>
-            </div>
-            <span id="panel-api-badge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#0E9F6E] text-white">LIVE • 1s</span>
+      <!-- Right 4 Cols: Official Instagram & YouTube Channels, Paper Portfolio, Price Alerts & Sidebar Ad -->
+      <aside aria-label="Market tools and official channels" class="lg:col-span-4 space-y-5 min-w-0">
+        <!-- BazaarBell Official Instagram & YouTube Channels Card -->
+        <section id="official-channels" aria-labelledby="official-channels-heading" class="rounded-2xl bg-[#0F1D2F] text-[#F7F5F0] p-4 shadow-md border border-[#D99B26]/40">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h2 id="official-channels-heading" class="text-xs font-extrabold tracking-wide uppercase text-[#D99B26]">BazaarBell Official Channels</h2>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-[#F7F5F0]/85 font-semibold">YouTube &amp; 4 Instagram</span>
           </div>
+          <p class="text-xs text-[#F7F5F0]/80 leading-relaxed mb-3">
+            Opening Bell &amp; Closing Bell Indian market updates, breakouts, and business explainers—follow our official YouTube &amp; regional Instagram pages.
+          </p>
 
-          <div class="space-y-2.5">
-            <div class="grid grid-cols-12 gap-2">
-              <div class="col-span-8">
-                <label for="panel-api-provider" class="block text-[10px] font-bold uppercase tracking-wider text-[#0F1D2F]/60 mb-1">Data Provider</label>
-                <select id="panel-api-provider" class="w-full bg-[#F7F5F0] border border-[#E4DFD3] rounded-lg px-2 py-1.5 text-xs font-semibold text-[#0F1D2F] focus:outline-none focus:border-[#D99B26]">
-                  <option value="bazaarbell-nse" selected>BazaarBell NSE Live API (Free • Auto)</option>
-                  <option value="twelvedata">Twelve Data (NSE + US Key)</option>
-                  <option value="finnhub">Finnhub (US Stocks Key)</option>
-                  <option value="worker">Custom Proxy Endpoint (URL)</option>
-                </select>
+          <!-- Official YouTube Channel -->
+          <a href="https://youtube.com/@bazaarbell_official?si=WqgmhOaGh-KP3Mrj" target="_blank" rel="noopener noreferrer" class="mb-3 flex items-center justify-between gap-2 rounded-xl bg-[#DC2626] hover:bg-[#b91c1c] text-white px-3 py-2.5 transition shadow-sm group">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
               </div>
-              <div class="col-span-4">
-                <span class="block text-[10px] font-bold uppercase tracking-wider text-[#0F1D2F]/60 mb-1">Tick Rate</span>
-                <div class="w-full bg-[#0F1D2F] text-[#D99B26] border border-[#0F1D2F] rounded-lg px-2 py-1.5 text-xs font-extrabold text-center tabular-nums">
-                  1s tick
-                </div>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold leading-tight truncate">BazaarBell Official YouTube</div>
+                <div class="text-[10px] text-white/85 truncate">@bazaarbell_official • Subscribe</div>
               </div>
             </div>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0 opacity-85 group-hover:translate-x-0.5 transition" aria-hidden="true"></i>
+          </a>
 
-            <div id="panel-api-cred-wrap" class="hidden">
-              <label id="panel-api-cred-label" for="panel-api-credential" class="block text-[10px] font-bold uppercase tracking-wider text-[#0F1D2F]/60 mb-1">API Key / Endpoint</label>
-              <input id="panel-api-credential" type="password" autocomplete="off" placeholder="Paste API key..." class="w-full bg-[#F7F5F0] border border-[#E4DFD3] rounded-lg px-2.5 py-1.5 text-xs text-[#0F1D2F] placeholder-[#0F1D2F]/45 focus:outline-none focus:border-[#D99B26]" />
-            </div>
-
-            <div class="grid grid-cols-12 gap-2">
-              <button id="btn-panel-api-connect" type="button" class="col-span-6 py-1.5 px-2.5 rounded-lg text-xs font-bold bg-[#0F1D2F] hover:bg-[#1a2e47] text-[#F7F5F0] transition shadow-sm">
-                Sync Live NSE
-              </button>
-              <button id="btn-panel-api-demo" type="button" aria-pressed="false" class="col-span-6 py-1.5 px-2 rounded-lg text-xs font-bold bg-[#D99B26]/15 hover:bg-[#D99B26]/25 text-[#0F1D2F] border border-[#D99B26]/40 transition">
-                Off-Hours 1s Demo
-              </button>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#EFECE4] text-[11px] tabular-nums">
-              <div class="rounded-lg bg-[#FAF8F4] px-2.5 py-1.5 border border-[#EFECE4]">
-                <span class="block text-[10px] text-[#0F1D2F]/55">Last Sync (IST)</span>
-                <span id="panel-api-last-sync" class="font-bold text-[#0F1D2F]">Syncing...</span>
+          <!-- Official Instagram Pages (4 Regional/Flagship Accounts) -->
+          <div class="text-[10px] font-bold uppercase tracking-wider text-[#D99B26]/90 mb-1.5">Official Instagram Pages</div>
+          <div class="grid grid-cols-2 gap-2 text-[11px]">
+            <a href="https://www.instagram.com/bazaar_bell_?bqrl=MWE0aWRraTdqbWtoeg==" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-white/10 hover:bg-[#D99B26] hover:text-[#0F1D2F] p-2.5 transition flex items-center gap-2 group">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 stroke-current fill-none text-[#D99B26] group-hover:text-[#0F1D2F]" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              <div class="min-w-0">
+                <div class="font-extrabold leading-tight truncate">Main Page</div>
+                <div class="text-[10px] opacity-80 truncate">@bazaar_bell_</div>
               </div>
-              <div class="rounded-lg bg-[#FAF8F4] px-2.5 py-1.5 border border-[#EFECE4]">
-                <span class="block text-[10px] text-[#0F1D2F]/55">Live Feed Scope</span>
-                <span id="panel-api-count" class="font-bold text-[#0F1D2F]">21 tickers</span>
+            </a>
+            <a href="https://www.instagram.com/bazaar_bell_tamil?fqnt=NGx4dWFmcWw1NmMx" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-white/10 hover:bg-[#D99B26] hover:text-[#0F1D2F] p-2.5 transition flex items-center gap-2 group">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 stroke-current fill-none text-[#D99B26] group-hover:text-[#0F1D2F]" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              <div class="min-w-0">
+                <div class="font-extrabold leading-tight truncate">Tamil</div>
+                <div class="text-[10px] opacity-80 truncate">@bazaar_bell_tamil</div>
               </div>
-            </div>
-
-            <div id="panel-api-msg" role="status" aria-live="polite" class="text-[11px] text-[#0E9F6E] font-semibold leading-snug">
-              Streaming real NSE, SENSEX &amp; NASDAQ market quotes automatically with a fixed 1s tick pulse.
-            </div>
+            </a>
+            <a href="https://www.instagram.com/bazaar_bell_telugu?gwpx=MXJqeDlwNTF5OHhhcw==" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-white/10 hover:bg-[#D99B26] hover:text-[#0F1D2F] p-2.5 transition flex items-center gap-2 group">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 stroke-current fill-none text-[#D99B26] group-hover:text-[#0F1D2F]" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              <div class="min-w-0">
+                <div class="font-extrabold leading-tight truncate">Telugu</div>
+                <div class="text-[10px] opacity-80 truncate">@bazaar_bell_telugu</div>
+              </div>
+            </a>
+            <a href="https://www.instagram.com/bazaarbell_kannada?evlk=MWoyOWw1cHg4MDgyYw==" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-white/10 hover:bg-[#D99B26] hover:text-[#0F1D2F] p-2.5 transition flex items-center gap-2 group">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 stroke-current fill-none text-[#D99B26] group-hover:text-[#0F1D2F]" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              <div class="min-w-0">
+                <div class="font-extrabold leading-tight truncate">Kannada</div>
+                <div class="text-[10px] opacity-80 truncate">@bazaarbell_kannada</div>
+              </div>
+            </a>
           </div>
         </section>
 
@@ -592,29 +422,191 @@
             <p class="text-[11px] text-[#0F1D2F]/65 max-w-[230px]">Reserved 300×250 Zero-CLS container for fintech partner banners. Toggle <strong>Ads: OFF</strong> anytime for clean recording.</p>
           </div>
         </div>
-
-        <!-- BazaarBell Official Channels Card -->
-        <section aria-label="BazaarBell Official Channels" class="rounded-2xl bg-[#0F1D2F] text-[#F7F5F0] p-4 shadow-md border border-[#D99B26]/35">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-extrabold tracking-wide uppercase text-[#D99B26]">BazaarBell Official Pages</span>
-            <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-[#F7F5F0]/80">Daily Bell Briefs</span>
-          </div>
-          <p class="text-xs text-[#F7F5F0]/75 leading-relaxed mb-3">
-            Opening Bell &amp; Closing Bell Indian market updates, commodities, and daily breakout stocks—explained in plain language.
-          </p>
-          <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-bold">
-            <a href="https://instagram.com/bazaarbell.in" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-white/10 hover:bg-[#D99B26] hover:text-[#0F1D2F] py-2 px-2 transition block">Instagram</a>
-            <a href="https://facebook.com/bazaarbell.in" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-white/10 hover:bg-[#D99B26] hover:text-[#0F1D2F] py-2 px-2 transition block">Facebook</a>
-            <a href="https://youtube.com/@bazaarbell.in" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-white/10 hover:bg-[#D99B26] hover:text-[#0F1D2F] py-2 px-2 transition block">YouTube</a>
-          </div>
-        </section>
       </aside>
     </div>
+
+    <!-- AD_SLOT_1: Responsive Leaderboard (728x90 Desktop / 320x50 Mobile, Zero-CLS) -->
+    <section class="ad-slot-container" aria-label="Sponsored leaderboard slot">
+      <div class="ad-slot-leaderboard rounded-2xl border border-dashed border-[#D99B26]/50 bg-[#EFECE4]/70 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-[#0F1D2F] text-[#D99B26]">Sponsored • 728×90</span>
+          <div>
+            <div class="text-xs font-extrabold text-[#0F1D2F]">BazaarBell Partner &amp; Market Sponsor Placement</div>
+            <div class="text-[11px] text-[#0F1D2F]/65">Zero-CLS reserved banner container. Toggle <strong>Ads: OFF</strong> in the header anytime for a clean full-screen chart view.</div>
+          </div>
+        </div>
+        <a href="https://youtube.com/@bazaarbell_official?si=WqgmhOaGh-KP3Mrj" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-[#0F1D2F] text-[#F7F5F0] hover:bg-[#1a2e47] transition">BazaarBell Official</a>
+      </div>
+    </section>
+
+    <!-- Real-Time Bullish & Bearish Breakout Scanners -->
+    <section aria-labelledby="breakouts-heading" class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="w-2 h-2 rounded-full bg-[#D99B26] animate-pulse" aria-hidden="true"></span>
+          <h2 id="breakouts-heading" class="text-sm sm:text-base font-extrabold text-[#0F1D2F]">Daily Real-Time Breakout Scanner</h2>
+          <button id="btn-sr-levels" type="button" aria-expanded="true" aria-controls="sr-levels-panel" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#0F1D2F] text-[#D99B26] border border-[#0F1D2F] hover:bg-[#1a2e47] transition cursor-pointer shadow-sm">
+            <i data-lucide="layers" class="w-3 h-3" aria-hidden="true"></i>
+            <span>Live Resistance &amp; Support Levels</span>
+            <span id="sr-toggle-badge" class="px-1.5 py-0.5 rounded bg-[#D99B26]/20 text-[#F7F5F0] text-[9px] uppercase">OPEN</span>
+          </button>
+        </div>
+        <div class="flex items-center gap-1 bg-white p-1 rounded-xl border border-[#E4DFD3]" role="group" aria-label="Breakout scanner market scope">
+          <button type="button" data-breakout-scope="NSE" aria-pressed="true" class="breakout-scope-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition bg-[#0F1D2F] text-[#F7F5F0]">India (NSE)</button>
+          <button type="button" data-breakout-scope="ALL" aria-pressed="false" class="breakout-scope-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]">All Markets</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Bullish Breakout Stocks Card -->
+        <div class="rounded-2xl bg-white border border-[#0E9F6E]/35 shadow-sm overflow-hidden">
+          <div class="px-4 py-3 bg-[#0E9F6E]/10 border-b border-[#0E9F6E]/20 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-lg bg-[#0E9F6E] text-white flex items-center justify-center" aria-hidden="true">
+                <i data-lucide="trending-up" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold text-[#0F1D2F]">Bullish Breakout Stocks</h3>
+                <p class="text-[11px] text-[#0F1D2F]/65">Select any stock to view its live chart right below</p>
+              </div>
+            </div>
+            <span id="bullish-count" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-[#0E9F6E] text-white tabular-nums">0</span>
+          </div>
+          <div id="bullish-list" class="divide-y divide-[#EFECE4]">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Bearish Breakdown Stocks Card -->
+        <div class="rounded-2xl bg-white border border-[#DC2626]/35 shadow-sm overflow-hidden">
+          <div class="px-4 py-3 bg-[#DC2626]/10 border-b border-[#DC2626]/20 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-lg bg-[#DC2626] text-white flex items-center justify-center" aria-hidden="true">
+                <i data-lucide="trending-down" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold text-[#0F1D2F]">Bearish Breakdown Stocks</h3>
+                <p class="text-[11px] text-[#0F1D2F]/65">Select any stock to view its live chart right below</p>
+              </div>
+            </div>
+            <span id="bearish-count" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-[#DC2626] text-white tabular-nums">0</span>
+          </div>
+          <div id="bearish-list" class="divide-y divide-[#EFECE4]">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Live Resistance & Support Pivot Matrix -->
+      <div id="sr-levels-panel" class="rounded-2xl bg-white border border-[#D99B26]/40 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 bg-[#0F1D2F] text-[#F7F5F0] flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="layers" class="w-4 h-4 text-[#D99B26]" aria-hidden="true"></i>
+            <div>
+              <h3 id="sr-levels-title" class="text-xs sm:text-sm font-extrabold tracking-tight">Live Resistance &amp; Support Levels (Standard Intraday Pivots)</h3>
+              <p class="text-[11px] text-[#F7F5F0]/70">Real-time S2 / S1 / Pivot / R1 / R2 computed from live intraday High, Low &amp; Prev Close. Click any stock row to open its chart right below.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#0E9F6E]/20 text-[#6EE7B7] border border-[#0E9F6E]/30">R1 / R2 Resistance</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#DC2626]/20 text-[#FCA5A5] border border-[#DC2626]/30">S1 / S2 Support</span>
+          </div>
+        </div>
+        <div class="overflow-x-auto scrollbar-thin" role="region" aria-labelledby="sr-levels-title" tabindex="0">
+          <table id="sr-levels-table" class="w-full min-w-[680px] text-left border-collapse text-xs">
+            <caption class="sr-only">Live Resistance and Support Standard Intraday Pivot Levels</caption>
+            <thead>
+              <tr class="border-b border-[#EFECE4] text-[10px] uppercase tracking-wider text-[#0F1D2F]/60 bg-[#FAF8F4]">
+                <th scope="col" class="py-2.5 pl-4 pr-2 font-bold">Ticker</th>
+                <th scope="col" class="py-2.5 px-2 text-right font-bold">Live Price</th>
+                <th scope="col" class="py-2.5 px-2 text-right font-bold text-[#DC2626]">S2</th>
+                <th scope="col" class="py-2.5 px-2 text-right font-bold text-[#DC2626]">S1 (Support)</th>
+                <th scope="col" class="py-2.5 px-2 text-right font-bold text-[#B47D18]">Pivot (P)</th>
+                <th scope="col" class="py-2.5 px-2 text-right font-bold text-[#0E9F6E]">R1 (Resist)</th>
+                <th scope="col" class="py-2.5 px-2 text-right font-bold text-[#0E9F6E]">R2</th>
+                <th scope="col" class="py-2.5 pl-2 pr-4 text-right font-bold">Live Zone</th>
+              </tr>
+            </thead>
+            <tbody id="sr-levels-tbody" class="divide-y divide-[#EFECE4] tabular-nums">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- AD_SLOT_2: In-Feed Responsive Native Banner (Zero-CLS) -->
+    <div class="ad-slot-container" aria-label="Sponsored in-feed slot">
+      <div class="ad-slot-infeed rounded-2xl border border-dashed border-[#D99B26]/45 bg-[#EFECE4]/60 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-[#D99B26] text-[#0F1D2F]">Sponsored • In-Feed</span>
+          <div class="text-xs text-[#0F1D2F]/80">
+            <strong class="text-[#0F1D2F]">BazaarBell Partner Placement</strong> — Zero-CLS responsive sponsor banner space.
+          </div>
+        </div>
+        <span class="text-[11px] font-bold text-[#0F1D2F]/60">Ad Space</span>
+      </div>
+    </div>
+
+    <!-- Market Screener & Watchlist Table -->
+    <section aria-labelledby="screener-table-caption" class="rounded-2xl bg-white border border-[#E4DFD3] overflow-hidden shadow-sm">
+      <div class="p-4 border-b border-[#EFECE4] flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="flex items-center gap-1 bg-[#F7F5F0] p-1 rounded-xl border border-[#E4DFD3]" role="group" aria-label="Filter screener by exchange or watchlist">
+            <button type="button" data-filter="ALL" aria-pressed="true" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold transition bg-[#0F1D2F] text-[#F7F5F0]">All</button>
+            <button type="button" data-filter="NSE" aria-pressed="false" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]">India (NSE)</button>
+            <button type="button" data-filter="NASDAQ" aria-pressed="false" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]">US (NASDAQ)</button>
+            <button type="button" data-filter="WATCHLIST" aria-pressed="false" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]">Watchlist</button>
+          </div>
+          <span class="text-[11px] text-[#0F1D2F]/55 font-medium hidden sm:inline">Click any stock row to view its live chart right below</span>
+        </div>
+
+        <search class="relative flex-1 sm:flex-initial sm:w-56">
+          <label for="search-input" class="sr-only">Search ticker or company name</label>
+          <i data-lucide="search" class="w-3.5 h-3.5 text-[#0F1D2F]/50 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+          <input id="search-input" type="search" placeholder="Search ticker or name..." class="w-full bg-[#F7F5F0] border border-[#E4DFD3] rounded-lg pl-8 pr-3 py-1.5 text-xs text-[#0F1D2F] placeholder-[#0F1D2F]/45 focus:outline-none focus:border-[#D99B26]" />
+        </search>
+      </div>
+
+      <div class="overflow-x-auto scrollbar-thin" role="region" aria-labelledby="screener-table-caption" tabindex="0">
+        <table id="market-table" class="w-full text-left border-collapse">
+          <caption id="screener-table-caption" class="sr-only">Market Screener and Watchlist Stocks</caption>
+          <thead>
+            <tr class="border-b border-[#EFECE4] text-[11px] uppercase tracking-wider text-[#0F1D2F]/60 bg-[#FAF8F4]">
+              <th scope="col" class="py-2.5 pl-4 pr-2 w-8"><span class="sr-only">Watchlist</span></th>
+              <th scope="col" class="py-2.5 px-3 select-none" data-sort="symbol" data-type="string" aria-sort="ascending">
+                <button type="button" aria-description="Sortable">Symbol <span class="sort-ind" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="py-2.5 px-3 text-right select-none" data-sort="price" data-type="number">
+                <button type="button" aria-description="Sortable" class="ml-auto">Price <span class="sort-ind" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="py-2.5 px-3 text-right select-none" data-sort="changePct" data-type="number">
+                <button type="button" aria-description="Sortable" class="ml-auto">Change <span class="sort-ind" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="py-2.5 px-3 text-right hidden sm:table-cell select-none" data-sort="volume" data-type="number">
+                <button type="button" aria-description="Sortable" class="ml-auto">Volume <span class="sort-ind" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="py-2.5 pl-3 pr-4 text-right hidden md:table-cell">P/E</th>
+            </tr>
+          </thead>
+          <tbody id="market-tbody" class="divide-y divide-[#EFECE4] text-sm">
+            <!-- Rows populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
-  <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-5 mt-4 border-t border-[#E4DFD3] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#0F1D2F]/60">
-    <div><strong class="text-[#0F1D2F]">BazaarBell</strong> (<span class="font-semibold">@bazaarbell.in</span> • YouTube: BazaarBell Official)</div>
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-5 mt-4 border-t border-[#E4DFD3] flex flex-col sm:flex-row flex-wrap items-start sm:items-center justify-between gap-3 text-[11px] text-[#0F1D2F]/65">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+      <strong class="text-[#0F1D2F]">BazaarBell Official:</strong>
+      <a href="https://youtube.com/@bazaarbell_official?si=WqgmhOaGh-KP3Mrj" target="_blank" rel="noopener noreferrer" class="font-bold text-[#DC2626] hover:underline">YouTube</a>
+      <a href="https://www.instagram.com/bazaar_bell_?bqrl=MWE0aWRraTdqbWtoeg==" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#0F1D2F] hover:text-[#D99B26] hover:underline">Instagram Main</a>
+      <a href="https://www.instagram.com/bazaar_bell_tamil?fqnt=NGx4dWFmcWw1NmMx" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#0F1D2F] hover:text-[#D99B26] hover:underline">Instagram Tamil</a>
+      <a href="https://www.instagram.com/bazaar_bell_telugu?gwpx=MXJqeDlwNTF5OHhhcw==" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#0F1D2F] hover:text-[#D99B26] hover:underline">Instagram Telugu</a>
+      <a href="https://www.instagram.com/bazaarbell_kannada?evlk=MWoyOWw1cHg4MDgyYw==" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#0F1D2F] hover:text-[#D99B26] hover:underline">Instagram Kannada</a>
+    </div>
     <div>Market data &amp; breakout levels are for informational tracking only. Not investment advice.</div>
   </footer>
 
@@ -908,30 +900,20 @@
     }
 
     function loadInitialApiConfig() {
-      const saved = loadStorage('bb_api_config', { provider: 'bazaarbell-nse', workerUrl: '' });
-      const sessionCred = loadStorage('bb_api_session_key', '', sessionStorage);
-      const provider = ['bazaarbell-nse', 'twelvedata', 'finnhub', 'worker'].includes(saved.provider) ? saved.provider : 'bazaarbell-nse';
-      const workerUrl = typeof saved.workerUrl === 'string' ? saved.workerUrl : '';
+      try {
+        localStorage.removeItem('bb_api_config');
+        sessionStorage.removeItem('bb_api_session_key');
+      } catch (e) {}
       return {
-        provider,
-        workerUrl,
-        credential: provider === 'worker' ? workerUrl : (typeof sessionCred === 'string' ? sessionCred : ''),
+        provider: 'bazaarbell-nse',
+        workerUrl: '',
+        credential: '',
         intervalMs: 1000
       };
     }
 
     function persistApiConfig() {
-      const cfg = state.apiConfig;
-      if (cfg.provider === 'worker') {
-        cfg.workerUrl = cfg.credential;
-      }
-      saveStorage('bb_api_config', {
-        provider: cfg.provider,
-        workerUrl: cfg.workerUrl || ''
-      });
-      if (cfg.provider !== 'worker') {
-        saveStorage('bb_api_session_key', cfg.credential || '', sessionStorage);
-      }
+      // Fixed built-in Live NSE API; nothing configurable to persist.
     }
 
     function safeCreateIcons() {
@@ -966,7 +948,10 @@
       lastMarketSession: { nseOpen: false, usOpen: false },
       apiConfig: loadInitialApiConfig(),
       apiActive: true,
-      chart: null
+      chart: null,
+      inlineSelections: { breakout: null, breakoutSide: null, sr: null, screener: null },
+      inlineCharts: { breakout: null, sr: null, screener: null },
+      renderedLists: { bull: '', bear: '' }
     };
 
     // =========================================================================
@@ -1269,7 +1254,7 @@
           <button type="button" data-select="${escapeHtml(a.symbol)}" aria-pressed="${active}" class="text-left rounded-2xl p-3.5 border transition shadow-sm ${active ? 'bg-[#0F1D2F] text-[#F7F5F0] border-[#D99B26] ring-1 ring-[#D99B26]/40' : 'bg-white text-[#0F1D2F] border-[#E4DFD3] hover:border-[#D99B26]/70'}">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-extrabold ${active ? 'text-[#D99B26]' : 'text-[#0F1D2F]'}">${escapeHtml(a.symbol)}</span>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${active ? 'bg-white/10 text-[#F7F5F0]/80' : 'bg-[#F7F5F0] text-[#0F1D2F]/65'}">${escapeHtml(a.exchange)}</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${active ? 'bg-[#D99B26] text-[#0F1D2F]' : 'bg-[#F7F5F0] text-[#0F1D2F]/65'}">${active ? 'Chart ↓' : escapeHtml(a.exchange)}</span>
             </div>
             <div class="mt-2 flex items-baseline justify-between gap-2">
               <span data-idx-price class="text-lg font-extrabold tabular-nums ${active ? 'text-white' : 'text-[#0F1D2F]'}">${fmtPrice(a.price, a.currency, a.market === 'INDEX')}</span>
@@ -1282,7 +1267,7 @@
 
       grid.querySelectorAll('[data-select]').forEach(btn => {
         btn.addEventListener('click', () => {
-          selectAssetSymbol(btn.getAttribute('data-select'));
+          selectAssetSymbol(btn.getAttribute('data-select'), { source: 'indices' });
         });
       });
     }
@@ -1301,16 +1286,259 @@
       }
     }
 
-    function selectAssetSymbol(sym, scrollToChart = false) {
-      state.selectedSymbol = sym;
-      syncQuickActionDropdowns(sym);
-      renderAll();
-      if (scrollToChart) {
-        document.getElementById('detail-symbol').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    function destroyInlineChart(slot) {
+      if (state.inlineCharts[slot]) {
+        try { state.inlineCharts[slot].destroy(); } catch (e) {}
+        state.inlineCharts[slot] = null;
       }
     }
 
-    function renderBreakouts() {
+    function closeInlineChart(slot) {
+      state.inlineSelections[slot] = null;
+      if (slot === 'breakout') state.inlineSelections.breakoutSide = null;
+      destroyInlineChart(slot);
+      if (slot === 'breakout') renderBreakouts(false);
+      else if (slot === 'sr') renderSRLevels(false);
+      else if (slot === 'screener') renderMarketTable(false);
+    }
+
+    function renderInlineChartInnerHtml(slot, a) {
+      const ch = fmtChange(a);
+      const isIdx = a.market === 'INDEX';
+      const lv = calcPivotLevels(a);
+      const rsiArr = calcRSI(a.history, 14);
+      const latestRsi = rsiArr.length ? rsiArr[rsiArr.length - 1] : 50;
+      const symEsc = escapeHtml(a.symbol);
+      return `
+        <div data-inline-card="${slot}" class="rounded-xl bg-[#FAF8F4] border border-[#D99B26]/50 p-3 sm:p-4 shadow-inner">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2 flex-wrap min-w-0">
+              <span class="px-2 py-0.5 rounded bg-[#0F1D2F] text-[#D99B26] text-[10px] font-extrabold uppercase tracking-wider">Live Chart</span>
+              <span class="text-sm font-extrabold text-[#0F1D2F]">${symEsc}</span>
+              <span class="text-[11px] font-semibold text-[#0F1D2F]/60 truncate">${escapeHtml(a.name)}</span>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span data-inline-price="${slot}" class="text-sm font-extrabold text-[#0F1D2F] tabular-nums">${fmtPrice(a.price, a.currency, isIdx)}</span>
+              <span data-inline-pct="${slot}" class="px-2 py-0.5 rounded-md text-xs font-bold tabular-nums ${ch.isUp ? 'bg-[#0E9F6E]/12 text-[#0E9F6E]' : 'bg-[#DC2626]/10 text-[#DC2626]'}">${ch.pctText}</span>
+              <button type="button" data-focus-main="${symEsc}" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-[#0F1D2F] text-[#F7F5F0] hover:bg-[#1a2e47] transition">Full Analysis ↑</button>
+              <button type="button" data-close-inline="${slot}" aria-label="Close ${symEsc} inline chart" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-white border border-[#E4DFD3] text-[#0F1D2F] hover:border-[#DC2626] hover:text-[#DC2626] transition">Close ×</button>
+            </div>
+          </div>
+
+          <div class="relative h-48 sm:h-52 w-full bg-white rounded-lg border border-[#EFECE4] p-2">
+            <canvas id="inline-canvas-${slot}" role="img" aria-label="${symEsc} intraday price chart"></canvas>
+          </div>
+
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 mt-2.5 text-[11px] tabular-nums">
+            <div class="rounded-lg bg-white border border-[#EFECE4] px-2 py-1.5">
+              <span class="block text-[9px] font-bold uppercase text-[#DC2626]">S1 Support</span>
+              <span data-inline-s1="${slot}" class="font-extrabold text-[#DC2626]">${fmtPrice(lv.s1, a.currency, isIdx)}</span>
+            </div>
+            <div class="rounded-lg bg-white border border-[#EFECE4] px-2 py-1.5">
+              <span class="block text-[9px] font-bold uppercase text-[#B47D18]">Pivot (P)</span>
+              <span data-inline-pivot="${slot}" class="font-extrabold text-[#0F1D2F]">${fmtPrice(lv.pivot, a.currency, isIdx)}</span>
+            </div>
+            <div class="rounded-lg bg-white border border-[#EFECE4] px-2 py-1.5">
+              <span class="block text-[9px] font-bold uppercase text-[#0E9F6E]">R1 Resist</span>
+              <span data-inline-r1="${slot}" class="font-extrabold text-[#0E9F6E]">${fmtPrice(lv.r1, a.currency, isIdx)}</span>
+            </div>
+            <div class="rounded-lg bg-white border border-[#EFECE4] px-2 py-1.5">
+              <span class="block text-[9px] font-bold uppercase text-[#0F1D2F]/55">Prev Close</span>
+              <span class="font-bold text-[#0F1D2F]">${fmtPrice(a.prevClose, a.currency, isIdx)}</span>
+            </div>
+            <div class="rounded-lg bg-white border border-[#EFECE4] px-2 py-1.5">
+              <span class="block text-[9px] font-bold uppercase text-[#0F1D2F]/55">RSI (14)</span>
+              <span data-inline-rsi="${slot}" class="font-extrabold text-[#0F1D2F]">${latestRsi.toFixed(1)}</span>
+            </div>
+            <div class="rounded-lg bg-white border border-[#EFECE4] px-2 py-1.5">
+              <span class="block text-[9px] font-bold uppercase text-[#0F1D2F]/55">Volume</span>
+              <span data-inline-vol="${slot}" class="font-bold text-[#0F1D2F]">${fmtVolume(a.volume)}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderInlineChartMarkup(slot, a, tableColSpan = 0) {
+      const inner = renderInlineChartInnerHtml(slot, a);
+      if (tableColSpan > 0) {
+        const symEsc = escapeHtml(a.symbol);
+        return `<tr data-inline-chart-row="${slot}" data-inline-for="${symEsc}" class="bg-[#FAF8F4]">
+          <td colspan="${tableColSpan}" class="p-0 border-b border-[#D99B26]/40">
+            <div class="w-full max-w-[calc(100vw-2.5rem)] sm:max-w-full sticky left-0 p-3 sm:p-4">${inner}</div>
+          </td>
+        </tr>`;
+      }
+      return `<div data-inline-chart-box="${slot}" class="p-3 bg-[#FAF8F4] border-b border-[#E4DFD3]">${inner}</div>`;
+    }
+
+    function bindInlineChartControls(rootEl) {
+      if (!rootEl) return;
+      rootEl.querySelectorAll('[data-close-inline]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          closeInlineChart(btn.getAttribute('data-close-inline'));
+        });
+      });
+      rootEl.querySelectorAll('[data-focus-main]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const sym = btn.getAttribute('data-focus-main');
+          selectAssetSymbol(sym, { source: 'indices', scrollToMain: true });
+        });
+      });
+    }
+
+    function renderInlineChartCanvas(slot, sym, isTick) {
+      if (!sym) {
+        destroyInlineChart(slot);
+        return;
+      }
+      const canvas = document.getElementById(`inline-canvas-${slot}`);
+      if (!canvas) {
+        destroyInlineChart(slot);
+        return;
+      }
+      const a = getAsset(sym);
+      const ch = fmtChange(a);
+      const isIdx = a.market === 'INDEX';
+      const lv = calcPivotLevels(a);
+      const rsiArr = calcRSI(a.history, 14);
+      const latestRsi = rsiArr.length ? rsiArr[rsiArr.length - 1] : 50;
+
+      const card = document.querySelector(`[data-inline-card="${slot}"]`);
+      if (card) {
+        const pEl = card.querySelector(`[data-inline-price="${slot}"]`);
+        const pctEl = card.querySelector(`[data-inline-pct="${slot}"]`);
+        const s1El = card.querySelector(`[data-inline-s1="${slot}"]`);
+        const pivEl = card.querySelector(`[data-inline-pivot="${slot}"]`);
+        const r1El = card.querySelector(`[data-inline-r1="${slot}"]`);
+        const rsiEl = card.querySelector(`[data-inline-rsi="${slot}"]`);
+        const volEl = card.querySelector(`[data-inline-vol="${slot}"]`);
+        if (pEl) pEl.textContent = fmtPrice(a.price, a.currency, isIdx);
+        if (pctEl) {
+          pctEl.textContent = ch.pctText;
+          pctEl.className = `px-2 py-0.5 rounded-md text-xs font-bold tabular-nums ${ch.isUp ? 'bg-[#0E9F6E]/12 text-[#0E9F6E]' : 'bg-[#DC2626]/10 text-[#DC2626]'}`;
+        }
+        if (s1El) s1El.textContent = fmtPrice(lv.s1, a.currency, isIdx);
+        if (pivEl) pivEl.textContent = fmtPrice(lv.pivot, a.currency, isIdx);
+        if (r1El) r1El.textContent = fmtPrice(lv.r1, a.currency, isIdx);
+        if (rsiEl) rsiEl.textContent = latestRsi.toFixed(1);
+        if (volEl) volEl.textContent = fmtVolume(a.volume);
+      }
+
+      if (typeof window.Chart === 'undefined') return;
+      const stroke = ch.isUp ? '#0E9F6E' : '#DC2626';
+      const fillTop = ch.isUp ? 'rgba(14, 159, 110, 0.20)' : 'rgba(220, 38, 38, 0.16)';
+      const ctx = canvas.getContext('2d');
+      const gradient = ctx.createLinearGradient(0, 0, 0, 200);
+      gradient.addColorStop(0, fillTop);
+      gradient.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
+      const lastIdx = a.history.length - 1;
+      const pointRadii = a.history.map((_, i) => (i === lastIdx ? 4 : 0));
+      const prevLine = a.history.map(() => a.prevClose);
+      const r1Line = a.history.map(() => Number(lv.r1.toFixed(2)));
+      const pivotLine = a.history.map(() => Number(lv.pivot.toFixed(2)));
+      const s1Line = a.history.map(() => Number(lv.s1.toFixed(2)));
+
+      const existing = state.inlineCharts[slot];
+      if (existing && existing.canvas === canvas) {
+        existing.data.labels = a.labels;
+        existing.data.datasets[0].label = a.symbol;
+        existing.data.datasets[0].data = a.history;
+        existing.data.datasets[0].borderColor = stroke;
+        existing.data.datasets[0].backgroundColor = gradient;
+        existing.data.datasets[0].pointRadius = pointRadii;
+        existing.data.datasets[0].pointBackgroundColor = stroke;
+        existing.data.datasets[1].data = prevLine;
+        existing.data.datasets[2].data = r1Line;
+        existing.data.datasets[3].data = pivotLine;
+        existing.data.datasets[4].data = s1Line;
+        existing.options.animation = isTick ? { duration: 280 } : { duration: 200 };
+        existing.update();
+        return;
+      }
+
+      destroyInlineChart(slot);
+      state.inlineCharts[slot] = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: a.labels,
+          datasets: [
+            {
+              label: a.symbol,
+              data: a.history,
+              borderColor: stroke,
+              backgroundColor: gradient,
+              borderWidth: 2.2,
+              pointRadius: pointRadii,
+              pointBackgroundColor: stroke,
+              pointBorderColor: '#FFFFFF',
+              pointBorderWidth: 1.5,
+              fill: true,
+              tension: 0.28
+            },
+            { label: 'Prev Close', data: prevLine, borderColor: 'rgba(15, 29, 47, 0.35)', borderWidth: 1.1, borderDash: [4, 4], pointRadius: 0, fill: false },
+            { label: 'R1 Resist', data: r1Line, borderColor: 'rgba(14, 159, 110, 0.72)', borderWidth: 1.1, borderDash: [4, 4], pointRadius: 0, fill: false },
+            { label: 'Pivot', data: pivotLine, borderColor: 'rgba(217, 155, 38, 0.85)', borderWidth: 1.1, borderDash: [2, 3], pointRadius: 0, fill: false },
+            { label: 'S1 Support', data: s1Line, borderColor: 'rgba(220, 38, 38, 0.72)', borderWidth: 1.1, borderDash: [4, 4], pointRadius: 0, fill: false }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: { duration: 220 },
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0F1D2F',
+              borderColor: '#D99B26',
+              borderWidth: 1,
+              titleColor: '#D99B26',
+              bodyColor: '#F7F5F0',
+              padding: 8
+            }
+          },
+          scales: {
+            x: { grid: { color: 'rgba(15, 29, 47, 0.05)' }, ticks: { color: '#64748b', maxTicksLimit: 6, font: { size: 10 } } },
+            y: { position: 'right', grid: { color: 'rgba(15, 29, 47, 0.05)' }, ticks: { color: '#475569', font: { size: 10 } } }
+          }
+        }
+      });
+    }
+
+    function selectAssetSymbol(sym, opts = {}) {
+      const normalized = typeof opts === 'boolean' ? { scrollToMain: opts } : (opts || {});
+      state.selectedSymbol = sym;
+      syncQuickActionDropdowns(sym);
+
+      if (normalized.source === 'breakout') {
+        state.inlineSelections.breakout = sym;
+        state.inlineSelections.breakoutSide = normalized.side || 'bull';
+      } else if (normalized.source === 'sr') {
+        state.inlineSelections.sr = sym;
+        state.indicators.sr = true;
+        state.chartSROverlay = true;
+        saveStorage('bb_indicators', state.indicators);
+      } else if (normalized.source === 'screener') {
+        state.inlineSelections.screener = sym;
+      }
+
+      renderIndices(false);
+      renderDetailHeader(false);
+      renderChart(false);
+      renderBreakouts(normalized.source !== 'breakout');
+      if (normalized.source !== 'breakout') renderSRLevels(normalized.source !== 'sr');
+      renderMarketTable(normalized.source !== 'screener');
+
+      if (normalized.scrollToMain) {
+        const mainChartEl = document.getElementById('main-chart-section') || document.getElementById('detail-symbol');
+        if (mainChartEl) mainChartEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function renderBreakouts(inPlaceOnly = false) {
       const pool = state.assets.filter(a => {
         if (a.market === 'INDEX') return false;
         if (state.breakoutScope === 'NSE') return a.market === 'NSE';
@@ -1330,79 +1558,145 @@
       document.getElementById('bullish-count').textContent = bullish.length;
       document.getElementById('bearish-count').textContent = bearish.length;
 
+      const openBullSym = state.inlineSelections.breakoutSide === 'bull' ? state.inlineSelections.breakout : null;
+      const openBearSym = state.inlineSelections.breakoutSide === 'bear' ? state.inlineSelections.breakout : null;
+      const bullKey = bullish.map(a => a.symbol).join(',') + '|' + (openBullSym || '');
+      const bearKey = bearish.map(a => a.symbol).join(',') + '|' + (openBearSym || '');
+
       const bullEl = document.getElementById('bullish-list');
-      if (bullish.length === 0) {
-        bullEl.innerHTML = `<div class="p-4 text-xs text-center text-[#0F1D2F]/50">No bullish breakouts currently active.</div>`;
-      } else {
-        bullEl.innerHTML = bullish.map(a => {
+      if (inPlaceOnly && state.renderedLists.bull === bullKey && bullEl.querySelector('[data-brk]')) {
+        bullish.forEach(a => {
+          const btn = bullEl.querySelector(`[data-brk="${a.symbol}"]`);
+          if (!btn) return;
           const ch = fmtChange(a);
           const distToHigh = a.high > 0 ? ((a.high - a.price) / a.high) * 100 : 0;
           const badge = distToHigh <= 0.35 ? 'BREAKOUT ACTIVE' : 'MOMENTUM UP';
           const badgeCls = distToHigh <= 0.35 ? 'bg-[#0E9F6E] text-white' : 'bg-[#0E9F6E]/15 text-[#0E9F6E]';
           const arrow = a.lastTickDir > 0 ? '▲' : a.lastTickDir < 0 ? '▼' : '';
-          return `
-            <button type="button" data-brk="${escapeHtml(a.symbol)}" class="w-full text-left px-4 py-3 hover:bg-[#F7F5F0] transition flex items-center justify-between gap-3">
-              <div class="min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-extrabold text-xs sm:text-sm text-[#0F1D2F]">${escapeHtml(a.symbol)}</span>
-                  <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase ${badgeCls}">${badge}</span>
+          const bEl = btn.querySelector('[data-brk-badge]');
+          const sEl = btn.querySelector('[data-brk-sub]');
+          const pEl = btn.querySelector('[data-brk-price]');
+          const cEl = btn.querySelector('[data-brk-pct]');
+          if (bEl) { bEl.textContent = badge; bEl.className = `text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase ${badgeCls}`; }
+          if (sEl) sEl.innerHTML = `Resistance (Day High): <strong class="text-[#0F1D2F]">${fmtPrice(a.high, a.currency, false)}</strong> • Vol ${fmtVolume(a.volume)}`;
+          if (pEl) pEl.innerHTML = `<span class="text-[9px] ${a.lastTickDir >= 0 ? 'text-[#0E9F6E]' : 'text-[#DC2626]'}" aria-hidden="true">${arrow}</span> ${fmtPrice(a.price, a.currency, false)}`;
+          if (cEl) cEl.textContent = ch.pctText;
+        });
+        if (openBullSym) renderInlineChartCanvas('breakout', openBullSym, true);
+      } else {
+        if (state.inlineSelections.breakoutSide === 'bull') destroyInlineChart('breakout');
+        state.renderedLists.bull = bullKey;
+        if (bullish.length === 0) {
+          bullEl.innerHTML = `<div class="p-4 text-xs text-center text-[#0F1D2F]/50">No bullish breakouts currently active.</div>`;
+        } else {
+          bullEl.innerHTML = bullish.map(a => {
+            const ch = fmtChange(a);
+            const distToHigh = a.high > 0 ? ((a.high - a.price) / a.high) * 100 : 0;
+            const badge = distToHigh <= 0.35 ? 'BREAKOUT ACTIVE' : 'MOMENTUM UP';
+            const badgeCls = distToHigh <= 0.35 ? 'bg-[#0E9F6E] text-white' : 'bg-[#0E9F6E]/15 text-[#0E9F6E]';
+            const arrow = a.lastTickDir > 0 ? '▲' : a.lastTickDir < 0 ? '▼' : '';
+            const isOpen = openBullSym === a.symbol;
+            return `
+              <button type="button" data-brk="${escapeHtml(a.symbol)}" aria-expanded="${isOpen}" class="w-full text-left px-4 py-3 ${isOpen ? 'bg-[#D99B26]/10' : 'hover:bg-[#F7F5F0]'} transition flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-extrabold text-xs sm:text-sm text-[#0F1D2F]">${escapeHtml(a.symbol)}</span>
+                    <span data-brk-badge class="text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase ${badgeCls}">${badge}</span>
+                  </div>
+                  <div data-brk-sub class="text-[11px] text-[#0F1D2F]/60 mt-0.5 tabular-nums">
+                    Resistance (Day High): <strong class="text-[#0F1D2F]">${fmtPrice(a.high, a.currency, false)}</strong> • Vol ${fmtVolume(a.volume)}
+                  </div>
                 </div>
-                <div class="text-[11px] text-[#0F1D2F]/60 mt-0.5 tabular-nums">
-                  Resistance (Day High): <strong class="text-[#0F1D2F]">${fmtPrice(a.high, a.currency, false)}</strong> • Vol ${fmtVolume(a.volume)}
+                <div class="text-right shrink-0 tabular-nums">
+                  <div data-brk-price class="text-xs sm:text-sm font-extrabold text-[#0F1D2F]">
+                    <span class="text-[9px] ${a.lastTickDir >= 0 ? 'text-[#0E9F6E]' : 'text-[#DC2626]'}" aria-hidden="true">${arrow}</span> ${fmtPrice(a.price, a.currency, false)}
+                  </div>
+                  <div data-brk-pct class="text-xs font-bold text-[#0E9F6E]">${ch.pctText}</div>
                 </div>
-              </div>
-              <div class="text-right shrink-0 tabular-nums">
-                <div class="text-xs sm:text-sm font-extrabold text-[#0F1D2F]">
-                  <span class="text-[9px] ${a.lastTickDir >= 0 ? 'text-[#0E9F6E]' : 'text-[#DC2626]'}" aria-hidden="true">${arrow}</span> ${fmtPrice(a.price, a.currency, false)}
-                </div>
-                <div class="text-xs font-bold text-[#0E9F6E]">${ch.pctText}</div>
-              </div>
-            </button>
-          `;
-        }).join('');
+              </button>
+              ${isOpen ? renderInlineChartMarkup('breakout', a, 0) : ''}
+            `;
+          }).join('');
+
+          bullEl.querySelectorAll('[data-brk]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              selectAssetSymbol(btn.getAttribute('data-brk'), { source: 'breakout', side: 'bull' });
+            });
+          });
+          bindInlineChartControls(bullEl);
+          if (openBullSym) renderInlineChartCanvas('breakout', openBullSym, false);
+        }
       }
 
       const bearEl = document.getElementById('bearish-list');
-      if (bearish.length === 0) {
-        bearEl.innerHTML = `<div class="p-4 text-xs text-center text-[#0F1D2F]/50">No bearish breakdowns currently active.</div>`;
-      } else {
-        bearEl.innerHTML = bearish.map(a => {
+      if (inPlaceOnly && state.renderedLists.bear === bearKey && bearEl.querySelector('[data-brk]')) {
+        bearish.forEach(a => {
+          const btn = bearEl.querySelector(`[data-brk="${a.symbol}"]`);
+          if (!btn) return;
           const ch = fmtChange(a);
           const distToLow = a.low > 0 ? ((a.price - a.low) / a.low) * 100 : 0;
           const badge = distToLow <= 0.55 ? 'BREAKDOWN ACTIVE' : 'WEAKNESS';
           const badgeCls = distToLow <= 0.55 ? 'bg-[#DC2626] text-white' : 'bg-[#DC2626]/12 text-[#DC2626]';
           const arrow = a.lastTickDir > 0 ? '▲' : a.lastTickDir < 0 ? '▼' : '';
-          return `
-            <button type="button" data-brk="${escapeHtml(a.symbol)}" class="w-full text-left px-4 py-3 hover:bg-[#F7F5F0] transition flex items-center justify-between gap-3">
-              <div class="min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-extrabold text-xs sm:text-sm text-[#0F1D2F]">${escapeHtml(a.symbol)}</span>
-                  <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase ${badgeCls}">${badge}</span>
+          const bEl = btn.querySelector('[data-brk-badge]');
+          const sEl = btn.querySelector('[data-brk-sub]');
+          const pEl = btn.querySelector('[data-brk-price]');
+          const cEl = btn.querySelector('[data-brk-pct]');
+          if (bEl) { bEl.textContent = badge; bEl.className = `text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase ${badgeCls}`; }
+          if (sEl) sEl.innerHTML = `Support (Day Low): <strong class="text-[#0F1D2F]">${fmtPrice(a.low, a.currency, false)}</strong> • Vol ${fmtVolume(a.volume)}`;
+          if (pEl) pEl.innerHTML = `<span class="text-[9px] ${a.lastTickDir >= 0 ? 'text-[#0E9F6E]' : 'text-[#DC2626]'}" aria-hidden="true">${arrow}</span> ${fmtPrice(a.price, a.currency, false)}`;
+          if (cEl) cEl.textContent = ch.pctText;
+        });
+        if (openBearSym) renderInlineChartCanvas('breakout', openBearSym, true);
+      } else {
+        if (state.inlineSelections.breakoutSide === 'bear') destroyInlineChart('breakout');
+        state.renderedLists.bear = bearKey;
+        if (bearish.length === 0) {
+          bearEl.innerHTML = `<div class="p-4 text-xs text-center text-[#0F1D2F]/50">No bearish breakdowns currently active.</div>`;
+        } else {
+          bearEl.innerHTML = bearish.map(a => {
+            const ch = fmtChange(a);
+            const distToLow = a.low > 0 ? ((a.price - a.low) / a.low) * 100 : 0;
+            const badge = distToLow <= 0.55 ? 'BREAKDOWN ACTIVE' : 'WEAKNESS';
+            const badgeCls = distToLow <= 0.55 ? 'bg-[#DC2626] text-white' : 'bg-[#DC2626]/12 text-[#DC2626]';
+            const arrow = a.lastTickDir > 0 ? '▲' : a.lastTickDir < 0 ? '▼' : '';
+            const isOpen = openBearSym === a.symbol;
+            return `
+              <button type="button" data-brk="${escapeHtml(a.symbol)}" aria-expanded="${isOpen}" class="w-full text-left px-4 py-3 ${isOpen ? 'bg-[#D99B26]/10' : 'hover:bg-[#F7F5F0]'} transition flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-extrabold text-xs sm:text-sm text-[#0F1D2F]">${escapeHtml(a.symbol)}</span>
+                    <span data-brk-badge class="text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase ${badgeCls}">${badge}</span>
+                  </div>
+                  <div data-brk-sub class="text-[11px] text-[#0F1D2F]/60 mt-0.5 tabular-nums">
+                    Support (Day Low): <strong class="text-[#0F1D2F]">${fmtPrice(a.low, a.currency, false)}</strong> • Vol ${fmtVolume(a.volume)}
+                  </div>
                 </div>
-                <div class="text-[11px] text-[#0F1D2F]/60 mt-0.5 tabular-nums">
-                  Support (Day Low): <strong class="text-[#0F1D2F]">${fmtPrice(a.low, a.currency, false)}</strong> • Vol ${fmtVolume(a.volume)}
+                <div class="text-right shrink-0 tabular-nums">
+                  <div data-brk-price class="text-xs sm:text-sm font-extrabold text-[#0F1D2F]">
+                    <span class="text-[9px] ${a.lastTickDir >= 0 ? 'text-[#0E9F6E]' : 'text-[#DC2626]'}" aria-hidden="true">${arrow}</span> ${fmtPrice(a.price, a.currency, false)}
+                  </div>
+                  <div data-brk-pct class="text-xs font-bold text-[#DC2626]">${ch.pctText}</div>
                 </div>
-              </div>
-              <div class="text-right shrink-0 tabular-nums">
-                <div class="text-xs sm:text-sm font-extrabold text-[#0F1D2F]">
-                  <span class="text-[9px] ${a.lastTickDir >= 0 ? 'text-[#0E9F6E]' : 'text-[#DC2626]'}" aria-hidden="true">${arrow}</span> ${fmtPrice(a.price, a.currency, false)}
-                </div>
-                <div class="text-xs font-bold text-[#DC2626]">${ch.pctText}</div>
-              </div>
-            </button>
-          `;
-        }).join('');
+              </button>
+              ${isOpen ? renderInlineChartMarkup('breakout', a, 0) : ''}
+            `;
+          }).join('');
+
+          bearEl.querySelectorAll('[data-brk]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              selectAssetSymbol(btn.getAttribute('data-brk'), { source: 'breakout', side: 'bear' });
+            });
+          });
+          bindInlineChartControls(bearEl);
+          if (openBearSym) renderInlineChartCanvas('breakout', openBearSym, false);
+        }
       }
 
-      document.querySelectorAll('[data-brk]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          selectAssetSymbol(btn.getAttribute('data-brk'), true);
-        });
-      });
-      renderSRLevels();
+      renderSRLevels(inPlaceOnly);
     }
 
-    function renderSRLevels() {
+    function renderSRLevels(inPlaceOnly = false) {
       const panel = document.getElementById('sr-levels-panel');
       const badge = document.getElementById('sr-toggle-badge');
       const btn = document.getElementById('btn-sr-levels');
@@ -1414,7 +1708,10 @@
           ? 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#0F1D2F] text-[#D99B26] border border-[#0F1D2F] hover:bg-[#1a2e47] transition cursor-pointer shadow-sm'
           : 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white text-[#0F1D2F] border border-[#D99B26] hover:bg-[#FAF8F4] transition cursor-pointer';
       }
-      if (!state.showSRPanel) return;
+      if (!state.showSRPanel) {
+        destroyInlineChart('sr');
+        return;
+      }
 
       const tbody = document.getElementById('sr-levels-tbody');
       if (!tbody) return;
@@ -1423,15 +1720,46 @@
         return true;
       });
 
+      const openSrSym = state.inlineSelections.sr;
+      const inlineExistsCorrectly = openSrSym
+        ? Boolean(tbody.querySelector(`tr[data-inline-chart-row="sr"][data-inline-for="${openSrSym}"]`))
+        : !tbody.querySelector('tr[data-inline-chart-row="sr"]');
+
+      if (inPlaceOnly && inlineExistsCorrectly && tbody.querySelectorAll('tr[data-sr-row]').length === pool.length) {
+        pool.forEach(a => {
+          const row = tbody.querySelector(`tr[data-sr-row="${a.symbol}"]`);
+          if (!row) return;
+          const isIdx = a.market === 'INDEX';
+          const lv = calcPivotLevels(a);
+          const arrow = a.lastTickDir > 0 ? '<span class="text-[9px] text-[#0E9F6E]" aria-hidden="true">▲</span>' : a.lastTickDir < 0 ? '<span class="text-[9px] text-[#DC2626]" aria-hidden="true">▼</span>' : '';
+          row.className = `cursor-pointer transition ${a.symbol === state.selectedSymbol ? 'bg-[#D99B26]/10' : 'hover:bg-[#FAF8F4]'}`;
+          const cells = row.querySelectorAll('td');
+          if (cells.length >= 7) {
+            cells[0].innerHTML = `${arrow} ${fmtPrice(a.price, a.currency, isIdx)}`;
+            cells[1].textContent = fmtPrice(lv.s2, a.currency, isIdx);
+            cells[2].textContent = fmtPrice(lv.s1, a.currency, isIdx);
+            cells[3].textContent = fmtPrice(lv.pivot, a.currency, isIdx);
+            cells[4].textContent = fmtPrice(lv.r1, a.currency, isIdx);
+            cells[5].textContent = fmtPrice(lv.r2, a.currency, isIdx);
+            const zSpan = cells[6].querySelector('span');
+            if (zSpan) { zSpan.textContent = lv.zone; zSpan.className = `inline-block px-2 py-0.5 rounded text-[10px] font-extrabold ${lv.zoneCls}`; }
+          }
+        });
+        if (openSrSym) renderInlineChartCanvas('sr', openSrSym, true);
+        return;
+      }
+
+      destroyInlineChart('sr');
       tbody.innerHTML = pool.map(a => {
         const isIdx = a.market === 'INDEX';
         const lv = calcPivotLevels(a);
         const arrow = a.lastTickDir > 0 ? '<span class="text-[9px] text-[#0E9F6E]" aria-hidden="true">▲</span>' : a.lastTickDir < 0 ? '<span class="text-[9px] text-[#DC2626]" aria-hidden="true">▼</span>' : '';
         const selectedCls = a.symbol === state.selectedSymbol ? 'bg-[#D99B26]/10' : 'hover:bg-[#FAF8F4]';
+        const isOpen = openSrSym === a.symbol;
         return `
           <tr data-sr-row="${escapeHtml(a.symbol)}" class="cursor-pointer transition ${selectedCls}">
             <th scope="row" class="py-2.5 pl-4 pr-2 font-normal text-left">
-              <button type="button" data-sr-sym="${escapeHtml(a.symbol)}" class="text-left inline-flex items-baseline gap-1 hover:underline focus:outline-none">
+              <button type="button" data-sr-sym="${escapeHtml(a.symbol)}" aria-expanded="${isOpen}" class="text-left inline-flex items-baseline gap-1 hover:underline focus:outline-none">
                 <span class="font-extrabold text-[#0F1D2F]">${escapeHtml(a.symbol)}</span>
                 <span class="text-[10px] text-[#0F1D2F]/50">${escapeHtml(a.exchange)}</span>
               </button>
@@ -1446,17 +1774,19 @@
               <span class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold ${lv.zoneCls}">${lv.zone}</span>
             </td>
           </tr>
+          ${isOpen ? renderInlineChartMarkup('sr', a, 8) : ''}
         `;
       }).join('');
 
       tbody.querySelectorAll('[data-sr-row]').forEach(row => {
         row.addEventListener('click', () => {
-          state.indicators.sr = true;
-          state.chartSROverlay = true;
-          saveStorage('bb_indicators', state.indicators);
-          selectAssetSymbol(row.getAttribute('data-sr-row'), true);
+          selectAssetSymbol(row.getAttribute('data-sr-row'), { source: 'sr' });
         });
       });
+      bindInlineChartControls(tbody);
+      if (openSrSym && pool.some(p => p.symbol === openSrSym)) {
+        renderInlineChartCanvas('sr', openSrSym, false);
+      }
     }
 
     function renderNews() {
@@ -1920,6 +2250,12 @@
       };
       rows.forEach(moveRow);
 
+      const inlineRow = tbody.querySelector('tr[data-inline-chart-row="screener"]');
+      if (inlineRow && state.inlineSelections.screener) {
+        const parentRow = tbody.querySelector(`tr[data-row="${state.inlineSelections.screener}"]`);
+        if (parentRow) parentRow.after(inlineRow);
+      }
+
       updateTableSortHeaders();
       if (announceText) {
         const statusEl = document.getElementById('table-sort-status');
@@ -1929,11 +2265,17 @@
 
     function renderMarketTable(inPlaceOnly) {
       const tbody = document.getElementById('market-tbody');
+      const openScreenerSym = state.inlineSelections.screener;
+      const inlineExistsCorrectly = openScreenerSym
+        ? Boolean(tbody.querySelector(`tr[data-inline-chart-row="screener"][data-inline-for="${openScreenerSym}"]`))
+        : !tbody.querySelector('tr[data-inline-chart-row="screener"]');
 
-      if (inPlaceOnly && tbody.querySelector('[data-row]')) {
+      if (inPlaceOnly && inlineExistsCorrectly && tbody.querySelector('tr[data-row]')) {
         state.assets.filter(a => a.market !== 'INDEX').forEach(a => {
-          const row = tbody.querySelector(`[data-row="${a.symbol}"]`);
+          const row = tbody.querySelector(`tr[data-row="${a.symbol}"]`);
           if (!row) return;
+          const isSel = state.selectedSymbol === a.symbol;
+          row.className = `cursor-pointer transition ${isSel ? 'bg-[#D99B26]/10' : 'hover:bg-[#F7F5F0]'}`;
           const ch = fmtChange(a);
           const pricePill = row.querySelector('[data-cell-price]');
           const chBadge = row.querySelector('[data-cell-change]');
@@ -1950,6 +2292,7 @@
           }
           if (volCell) volCell.textContent = fmtVolume(a.volume);
         });
+        if (openScreenerSym) renderInlineChartCanvas('screener', openScreenerSym, true);
         return;
       }
 
@@ -1976,6 +2319,7 @@
       });
 
       updateTableSortHeaders();
+      destroyInlineChart('screener');
 
       if (list.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-xs text-[#0F1D2F]/50">No matching stocks found.</td></tr>`;
@@ -1986,6 +2330,7 @@
         const ch = fmtChange(a);
         const isWatched = state.watchlist.includes(a.symbol);
         const isSel = state.selectedSymbol === a.symbol;
+        const isOpen = openScreenerSym === a.symbol;
         const symEsc = escapeHtml(a.symbol);
         return `
           <tr data-row="${symEsc}" class="cursor-pointer transition ${isSel ? 'bg-[#D99B26]/10' : 'hover:bg-[#F7F5F0]'}">
@@ -1995,7 +2340,7 @@
               </button>
             </td>
             <th scope="row" class="py-3 px-3 text-left font-normal">
-              <button type="button" data-select-row="${symEsc}" class="text-left block w-full hover:underline focus:outline-none">
+              <button type="button" data-select-row="${symEsc}" aria-expanded="${isOpen}" class="text-left block w-full hover:underline focus:outline-none">
                 <span class="flex items-center gap-2">
                   <span class="font-extrabold text-[#0F1D2F] text-xs sm:text-sm">${symEsc}</span>
                   <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#F7F5F0] text-[#0F1D2F]/65 border border-[#E4DFD3]">${escapeHtml(a.exchange)}</span>
@@ -2014,13 +2359,14 @@
             <td data-cell-vol class="py-3 px-3 text-right text-xs text-[#0F1D2F]/75 tabular-nums hidden sm:table-cell">${fmtVolume(a.volume)}</td>
             <td class="py-3 pl-3 pr-4 text-right text-xs text-[#0F1D2F]/75 tabular-nums hidden md:table-cell">${a.pe != null ? a.pe.toFixed(1) : '—'}</td>
           </tr>
+          ${isOpen ? renderInlineChartMarkup('screener', a, 6) : ''}
         `;
       }).join('');
 
       tbody.querySelectorAll('[data-row]').forEach(row => {
         row.addEventListener('click', (e) => {
           if (e.target.closest('[data-star]')) return;
-          selectAssetSymbol(row.getAttribute('data-row'));
+          selectAssetSymbol(row.getAttribute('data-row'), { source: 'screener' });
         });
       });
 
@@ -2030,6 +2376,11 @@
           toggleWatchlist(btn.getAttribute('data-star'));
         });
       });
+
+      bindInlineChartControls(tbody);
+      if (openScreenerSym && list.some(s => s.symbol === openScreenerSym)) {
+        renderInlineChartCanvas('screener', openScreenerSym, false);
+      }
 
       safeCreateIcons();
     }
@@ -2162,7 +2513,7 @@
       applyAdsState();
       renderTickerStrip(true);
       renderIndices(false);
-      renderBreakouts();
+      renderBreakouts(false);
       renderDetailHeader(false);
       renderChart(false);
       renderNews();
@@ -2175,7 +2526,7 @@
     function renderTickUpdate() {
       renderTickerStrip(true);
       renderIndices(true);
-      renderBreakouts();
+      renderBreakouts(true);
       renderDetailHeader(true);
       renderChart(true);
       renderMarketTable(true);
@@ -2558,38 +2909,7 @@
     }
 
     function syncApiPanelInputs() {
-      const provEl = document.getElementById('panel-api-provider');
-      const credEl = document.getElementById('panel-api-credential');
-      const credWrap = document.getElementById('panel-api-cred-wrap');
-      const lblEl = document.getElementById('panel-api-cred-label');
-      const connectBtn = document.getElementById('btn-panel-api-connect');
-      if (!provEl || !credEl) return;
-      provEl.value = state.apiConfig.provider || 'bazaarbell-nse';
-      const p = provEl.value;
-      if (p === 'bazaarbell-nse') {
-        if (credWrap) credWrap.classList.add('hidden');
-        if (connectBtn) connectBtn.textContent = 'Sync Live NSE';
-      } else {
-        if (credWrap) credWrap.classList.remove('hidden');
-        if (connectBtn) connectBtn.textContent = 'Connect & Poll';
-        if (p === 'worker') {
-          lblEl.textContent = 'Custom Proxy HTTPS URL';
-          credEl.type = 'url';
-          credEl.placeholder = 'https://your-proxy.example.com/quotes';
-          credEl.value = state.apiConfig.workerUrl || (isValidWorkerEndpoint(state.apiConfig.credential) ? state.apiConfig.credential : '');
-        } else if (p === 'finnhub') {
-          lblEl.textContent = 'Finnhub API Key (US Stocks)';
-          credEl.type = 'password';
-          credEl.placeholder = 'Paste API key from finnhub.io...';
-          credEl.value = isValidWorkerEndpoint(state.apiConfig.credential) ? '' : (state.apiConfig.credential || '');
-        } else {
-          lblEl.textContent = 'Twelve Data API Key (NSE + US)';
-          credEl.type = 'password';
-          credEl.placeholder = 'Paste API key from twelvedata.com...';
-          credEl.value = isValidWorkerEndpoint(state.apiConfig.credential) ? '' : (state.apiConfig.credential || '');
-        }
-        state.apiConfig.credential = credEl.value.trim();
-      }
+      // API provider selection panel is hidden; fixed built-in Live NSE API runs automatically.
     }
 
     // =========================================================================
@@ -2600,12 +2920,8 @@
         setDemoSim(false);
         state.assets = cloneAssets();
         renderAll();
-        if (state.apiConfig.provider === 'bazaarbell-nse' || (state.apiConfig.credential || '').trim()) {
-          await pollLiveProviderOnce();
-          showToast('Refreshed live NSE market data.', 'info');
-        } else {
-          showToast('Reset to verified Dec 24, 2026 closing bell prices.', 'info');
-        }
+        await pollLiveProviderOnce();
+        showToast('Refreshed live NSE market data.', 'info');
       });
 
       document.getElementById('btn-toggle-ads').addEventListener('click', () => {
@@ -2621,14 +2937,14 @@
 
       document.getElementById('btn-sr-levels').addEventListener('click', () => {
         state.showSRPanel = !state.showSRPanel;
-        renderSRLevels();
+        renderSRLevels(false);
         if (state.showSRPanel) {
           document.getElementById('sr-levels-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
       });
 
       document.getElementById('chart-stock-select').addEventListener('change', (e) => {
-        selectAssetSymbol(e.target.value);
+        selectAssetSymbol(e.target.value, { source: 'dropdown' });
       });
 
       document.querySelectorAll('.ind-toggle-btn').forEach(btn => {
@@ -2659,7 +2975,7 @@
               ? 'breakout-scope-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition bg-[#0F1D2F] text-[#F7F5F0]'
               : 'breakout-scope-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition text-[#0F1D2F]/70 hover:text-[#0F1D2F]';
           });
-          renderBreakouts();
+          renderBreakouts(false);
         });
       });
 
@@ -2739,55 +3055,6 @@
         renderAlerts();
         showToast(`Bell alert set for ${symbol} ${cond} ${target}.`, 'info');
       });
-
-      // Live Market Data API Panel (Right Sidebar)
-      syncApiPanelInputs();
-
-      document.getElementById('panel-api-provider').addEventListener('change', (e) => {
-        state.apiConfig.provider = e.target.value;
-        syncApiPanelInputs();
-        persistApiConfig();
-        if (state.apiConfig.provider === 'bazaarbell-nse') {
-          setDemoSim(false);
-          pollLiveProviderOnce();
-        }
-      });
-
-      document.getElementById('btn-panel-api-connect').addEventListener('click', async () => {
-        setDemoSim(false);
-        state.apiConfig.provider = document.getElementById('panel-api-provider').value;
-        state.apiConfig.credential = document.getElementById('panel-api-credential').value.trim();
-        persistApiConfig();
-        updateApiPanelUI('snapshot', 'Syncing live NSE market quotes...');
-        const res = await pollLiveProviderOnce();
-        if (res.ok) {
-          showToast(`Live market feed synced (${res.count} tickers).`, 'info');
-        }
-      });
-
-      document.getElementById('btn-panel-api-demo').addEventListener('click', async () => {
-        if (!state.demoSimActive) {
-          setDemoSim(true);
-          showToast('Off-hours 1s demo ticks enabled.', 'info');
-        } else {
-          setDemoSim(false);
-          await pollLiveProviderOnce();
-          showToast('Resumed Live NSE API feed.', 'info');
-        }
-      });
-
-      // Top-bar Live NSE API button scrolls straight to the API panel and highlights it
-      document.getElementById('btn-open-api').addEventListener('click', () => {
-        const panel = document.getElementById('live-api-panel');
-        if (panel) {
-          panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          panel.classList.add('ring-2', 'ring-[#D99B26]');
-          setTimeout(() => panel.classList.remove('ring-2', 'ring-[#D99B26]'), 1600);
-          if (state.apiConfig.provider !== 'bazaarbell-nse') {
-            document.getElementById('panel-api-credential').focus();
-          }
-        }
-      });
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -2795,9 +3062,7 @@
       initListeners();
       renderAll();
       startFixedOneSecondLoop();
-      if (state.apiConfig.provider === 'bazaarbell-nse' || (state.apiConfig.credential || '').trim()) {
-        pollLiveProviderOnce();
-      }
+      pollLiveProviderOnce();
     });
   </script>
 </body>
